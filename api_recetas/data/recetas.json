@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "nombre": "Tortilla de papas",
+    "ingredientes": [
+      {
+        "nombre": "papas",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "huevos",
+        "cantidad": "6 unidades"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "nacionalidad": "Española",
+    "duracion": "30 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://ejemplo.com/tortilla-papas.jpg",
+    "pasos": [
+      "Pelar y cortar las papas en rodajas finas.",
+      "Freír las papas en aceite de oliva hasta que estén tiernas.",
+      "Batir los huevos en un bol grande.",
+      "Mezclar las papas fritas con los huevos batidos.",
+      "Calentar una sartén con un poco de aceite y verter la mezcla.",
+      "Cocinar a fuego medio hasta que esté dorada por ambos lados."
+    ],
+    "url": "https://ejemplo.com/receta/tortilla-papas",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 350,
+    "etiquetas": ["clásica", "rápida", "económica"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "bol", "batidor"],
+    "valoracion": 4.5,
+    "veces_preparada": 1200,
+    "tiempo_preparacion": "15 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": ["huevos"],
+    "notas": "Se puede añadir cebolla caramelizada para un toque dulce."
+  },
+  {
+    "id": 2,
+    "nombre": "Ensalada César",
+    "ingredientes": [
+      {
+        "nombre": "lechuga romana",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "pollo asado",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "pan tostado",
+        "cantidad": "2 rebanadas"
+      },
+      {
+        "nombre": "queso parmesano",
+        "cantidad": "50 g"
+      },
+      {
+        "nombre": "salsa César",
+        "cantidad": "al gusto"
+      }
+    ],
+    "nacionalidad": "Estadounidense",
+    "duracion": "20 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://ejemplo.com/ensalada-cesar.jpg",
+    "pasos": [
+      "Lavar y cortar la lechuga romana.",
+      "Cortar el pollo asado en tiras.",
+      "Tostar el pan y cortarlo en cubos.",
+      "Mezclar la lechuga, el pollo y los cubos de pan en un bol.",
+      "Espolvorear queso parmesano y añadir la salsa César al gusto."
+    ],
+    "url": "https://ejemplo.com/receta/ensalada-cesar",
+    "dificultad": "Fácil",
+    "tipo_comida": "Entrante",
+    "calorias": 250,
+    "etiquetas": ["fresca", "rápida", "light"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["verano"],
+    "equipamiento": ["bol", "cuchillo", "tabla de cortar"],
+    "valoracion": 4.7,
+    "veces_preparada": 950,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": ["gluten", "lácteos"],
+    "notas": "Se puede sustituir el pollo por tofu para una versión vegetariana."
+  }
+]
