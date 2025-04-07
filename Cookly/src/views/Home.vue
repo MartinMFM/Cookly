@@ -5,43 +5,320 @@
       <div class="container header-container">
         <h1 class="logo">Cook<span>ly</span></h1>
         <nav class="main-nav">
-          <a href="#" class="nav-link active">HOME</a>
-          <a href="#" class="nav-link">ABOUT</a>
-          <a href="#" class="nav-link">RECIPES</a>
-          <a href="#" class="nav-link">BLOG</a>
-          <a href="#" class="nav-link">CONTACT</a>
+          <a href="#" class="nav-link active">INICIO</a>
+          <a href="#" class="nav-link">RECETAS</a>
+          <a href="#" class="nav-link">SOBRE NOSOTROS</a>
+          <a href="#" class="nav-link">CONTACTO</a>
         </nav>
-        <div class="search-container">
-          <input type="text" placeholder="Search..." class="search-input" />
-          <button class="search-btn">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
-        </div>
       </div>
     </header>
-
     <!-- Hero Section -->
     <section class="hero">
+      <div class="hero-background">
+        <div class="hero-overlay"></div>
+        <div class="hero-pattern"></div>
+        <img
+          src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80"
+          alt="Ingredientes frescos"
+          class="hero-bg-image"
+          loading="lazy"
+        />
+      </div>
+
       <div class="container hero-container">
         <div class="hero-content">
-          <h2 class="hero-title">Explore <span>Culinary</span> Insights</h2>
+          <div class="hero-badge">
+            <span>✨ Más de 1 millón de recetas creadas</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-line">Descubre el placer de</span>
+            <span class="hero-title-line highlight"
+              >cocinar con lo que tienes</span
+            >
+          </h1>
+
           <p class="hero-subtitle">
-            Discover recipes that inspire your cooking journey
+            Transforma ingredientes simples en experiencias culinarias
+            extraordinarias con nuestro buscador de recetas personalizadas.
           </p>
+
+          <!-- Mejorado: Ingredient Search Form -->
+          <div class="ingredient-search">
+            <div class="search-header">
+              <h3 class="search-title">¿Qué ingredientes tienes?</h3>
+              <div class="search-tips">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Separa con comas o presiona Enter</span>
+              </div>
+            </div>
+
+            <div class="search-tags">
+              <span class="ingredient-tag">
+                Pollo
+                <button class="remove-tag">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </span>
+              <span class="ingredient-tag">
+                Arroz
+                <button class="remove-tag">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </span>
+            </div>
+
+            <div class="search-input-wrapper">
+              <div class="input-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"
+                  ></path>
+                  <path d="M8.5 8.5v.01"></path>
+                  <path d="M16 15.5v.01"></path>
+                  <path d="M12 12v.01"></path>
+                  <path d="M11 17v.01"></path>
+                  <path d="M7 14v.01"></path>
+                </svg>
+              </div>
+              <input
+                type="text"
+                placeholder="Ej: tomate, cebolla, pollo..."
+                class="ingredient-input"
+              />
+              <button class="search-recipe-btn">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Buscar Recetas
+              </button>
+            </div>
+
+            <div class="search-footer">
+              <div class="dietary-filters">
+                <label class="filter-option">
+                  <input type="checkbox" checked />
+                  <span class="custom-checkbox"></span>
+                  Vegetariano
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" />
+                  <span class="custom-checkbox"></span>
+                  Vegano
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" />
+                  <span class="custom-checkbox"></span>
+                  Sin gluten
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Ingredients mejorado -->
+          <div class="popular-ingredients">
+            <div class="popular-header">
+              <span class="popular-label">Ingredientes populares:</span>
+            </div>
+            <div class="ingredient-pills">
+              <a href="#" class="ingredient-pill">
+                <span class="pill-icon">🍅</span>
+                Tomate
+              </a>
+              <a href="#" class="ingredient-pill">
+                <span class="pill-icon">🧅</span>
+                Cebolla
+              </a>
+              <a href="#" class="ingredient-pill">
+                <span class="pill-icon">🧄</span>
+                Ajo
+              </a>
+              <a href="#" class="ingredient-pill">
+                <span class="pill-icon">🍝</span>
+                Pasta
+              </a>
+              <a href="#" class="ingredient-pill">
+                <span class="pill-icon">🧀</span>
+                Queso
+              </a>
+            </div>
+          </div>
         </div>
+
+        <div class="hero-image-container">
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1160&q=80"
+              alt="Delicioso plato preparado"
+              class="main-image"
+              loading="lazy"
+            />
+
+            <div class="image-overlay"></div>
+
+            <div class="recipe-count">
+              <div class="count-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  ></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <div class="count-content">
+                <span class="count-number">10,000+</span>
+                <span class="count-label">Recetas disponibles</span>
+              </div>
+            </div>
+
+            <div class="featured-tags">
+              <span class="featured-tag">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  ></polygon>
+                </svg>
+                Popular
+              </span>
+              <span class="featured-tag">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Facil
+              </span>
+              <span class="featured-tag">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                20 min
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <span>Explora más</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="7 13 12 18 17 13"></polyline>
+          <polyline points="7 6 12 11 17 6"></polyline>
+        </svg>
       </div>
     </section>
 
@@ -338,7 +615,7 @@ body {
 
 /* Header Styles */
 .header {
-  background: var(--white);
+  background: #ff9800;
   box-shadow: var(--shadow);
   position: sticky;
   top: 0;
@@ -346,6 +623,7 @@ body {
   height: 70px;
   display: flex;
   align-items: center;
+  color: white;
 }
 
 .header-container {
@@ -386,18 +664,22 @@ body {
   display: flex;
   align-items: center;
   background: var(--gray-light);
-  border-radius: 20px;
   overflow: hidden;
   width: 220px;
 }
 
 .search-input {
   background: transparent;
-  border: none;
+  border: 1px solid white;
+  border-radius: 5px;
   padding: 8px 12px;
   font-size: 14px;
   width: 100%;
   outline: none;
+  color: white;
+}
+.search-input::placeholder {
+  color: white;
 }
 
 .search-btn {
@@ -408,7 +690,7 @@ body {
   justify-content: center;
   padding: 8px 12px;
   cursor: pointer;
-  color: var(--text-light);
+  color: white;
   transition: var(--transition);
 }
 
@@ -418,42 +700,716 @@ body {
 
 /* Hero Section */
 .hero {
+  position: relative;
+  padding: 50px 0 120px;
+  overflow: hidden;
+  color: #2a2a2a;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: linear-gradient(
-      rgba(255, 255, 255, 0.85),
-      rgba(255, 255, 255, 0.85)
-    ),
-    url("https://source.unsplash.com/random/1200x600/?food,dish") no-repeat
-      center/cover;
-  padding: 80px 0;
-  margin-bottom: 60px;
+    135deg,
+    rgba(255, 249, 240, 0.95) 0%,
+    rgba(255, 243, 230, 0.9) 100%
+  );
+  z-index: 1;
+}
+
+.hero-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    rgba(255, 159, 28, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  z-index: 1;
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.15;
 }
 
 .hero-container {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
   align-items: center;
+  z-index: 2;
 }
 
 .hero-content {
-  max-width: 600px;
+  max-width: 580px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 159, 28, 0.2);
+  border-radius: 50px;
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ff9f1c;
+  box-shadow: 0 4px 15px rgba(255, 159, 28, 0.08);
 }
 
 .hero-title {
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 16px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: #2a2a2a;
 }
 
-.hero-title span {
-  color: var(--primary);
+.hero-title-line {
+  display: block;
+}
+
+.hero-title .highlight {
+  color: #ff9f1c;
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title .highlight::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 159, 28, 0.25);
+  z-index: -1;
+  border-radius: 4px;
 }
 
 .hero-subtitle {
   font-size: 18px;
-  color: var(--text-medium);
+  line-height: 1.6;
+  color: #5a5a5a;
   margin-bottom: 32px;
+  max-width: 90%;
+}
+.ingredient-search {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
+  padding: 24px;
+  margin-bottom: 32px;
+  border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2a2a2a;
+  margin: 0;
+}
+
+.search-tips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+.search-tips svg {
+  color: #c5c5c5;
+}
+
+.search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ingredient-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #ff9f1c;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 50px;
+  box-shadow: 0 2px 4px rgba(255, 159, 28, 0.2);
+}
+
+.remove-tag {
+  background: none;
+  border: none;
+  color: white;
+  margin-left: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+}
+
+.remove-tag:hover {
+  opacity: 1;
+}
+
+.remove-tag svg {
+  width: 12px;
+  height: 12px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c5c5c5;
+}
+
+.ingredient-input {
+  flex: 1;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 14px 16px 14px 44px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #fcfcfc;
+}
+
+.ingredient-input:focus {
+  border-color: #ff9f1c;
+  box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.15);
+  background: white;
+}
+
+.search-recipe-btn {
+  background: #ff9f1c;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 159, 28, 0.25);
+}
+
+.search-recipe-btn:hover {
+  background: #e78c0e;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 159, 28, 0.3);
+}
+
+.search-recipe-btn:active {
+  transform: translateY(0);
+}
+
+.search-footer {
+  margin-top: 16px;
+}
+
+.dietary-filters {
+  display: flex;
+  gap: 16px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6a6a6a;
+  cursor: pointer;
+  position: relative;
+}
+
+.filter-option input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-checkbox {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: white;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.filter-option input:checked ~ .custom-checkbox {
+  background: #ff9f1c;
+  border-color: #ff9f1c;
+}
+
+.filter-option input:checked ~ .custom-checkbox::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Popular Ingredients - Mejorado */
+.popular-ingredients {
+  margin-top: 8px;
+}
+
+.popular-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.popular-label {
+  font-size: 14px;
+  color: #6a6a6a;
+  font-weight: 500;
+}
+
+.see-all {
+  font-size: 13px;
+  color: #ff9f1c;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.see-all:hover {
+  color: #e78c0e;
+  text-decoration: underline;
+}
+
+.ingredient-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredient-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(255, 159, 28, 0.1);
+  border-radius: 50px;
+  font-size: 13px;
+  color: #ff9f1c;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 159, 28, 0.15);
+}
+
+.ingredient-pill:hover {
+  background: #ff9f1c;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 159, 28, 0.2);
+}
+
+.pill-icon {
+  font-size: 14px;
+}
+
+/* Hero Image - Mejorado */
+.hero-image-container {
+  position: relative;
+  perspective: 1000px;
+}
+
+.hero-image {
+  position: relative;
+  height: 550px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  transform-style: preserve-3d;
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  z-index: 1;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover .main-image {
+  transform: scale(1.03);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 159, 28, 0.15) 0%,
+    rgba(255, 159, 28, 0) 100%
+  );
+  z-index: 1;
+}
+
+.recipe-count {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+.count-icon {
+  width: 36px;
+  height: 36px;
+  background: #ff9f1c;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.count-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.count-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.count-number {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a2a2a;
+  line-height: 1;
+}
+
+.count-label {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-top: 4px;
+}
+
+.featured-tags {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.featured-tag {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 14px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2a2a2a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.user-testimonial {
+  position: absolute;
+  bottom: -60px;
+  right: 20px;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  z-index: 3;
+  display: flex;
+  gap: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid #fff8ee;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-content {
+  flex: 1;
+  top: 40px;
+}
+
+.user-rating {
+  color: #ff9f1c;
+  font-size: 15px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.testimonial-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5a5a5a;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8a8a8a;
+  display: block;
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #8a8a8a;
+  font-size: 14px;
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
+
+.hero-scroll-indicator svg {
+  color: #ff9f1c;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0) translateX(-50%);
+  }
+  40% {
+    transform: translateY(-10px) translateX(-50%);
+  }
+  60% {
+    transform: translateY(-5px) translateX(-50%);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .hero-container {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    padding: 80px 0;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ingredient-search {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .popular-ingredients {
+    justify-content: center;
+  }
+
+  .hero-image-container {
+    max-width: 600px;
+    margin: 40px auto 0;
+  }
+
+  .user-testimonial {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin: 30px auto 0;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 0 100px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .search-input-wrapper {
+    flex-direction: column;
+  }
+
+  .search-recipe-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dietary-filters {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-image {
+    height: 400px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 50px 0 80px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+  }
+
+  .recipe-count {
+    padding: 10px;
+  }
+
+  .count-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .count-number {
+    font-size: 16px;
+  }
+
+  .user-testimonial {
+    padding: 16px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .user-avatar {
+    margin-bottom: 12px;
+  }
+}
 /* Category Section */
 .category-section {
   margin-bottom: 60px;
