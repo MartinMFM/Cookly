@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import Home from "./views/Home.vue";
 import LoginView from "./views/Auth/LoginView.vue";
 import RegisterView from "./views/Auth/RegisterView.vue";
+import DetalleReceta from "./views/DetalleReceta.vue";
 import { auth } from './firebase';
 
 const routes = [
@@ -22,6 +23,12 @@ const routes = [
     component: RegisterView,
     meta: { hideNav: true }
   },
+  {
+    path: "/receta/:id",
+    name: "DetalleReceta",
+    component: DetalleReceta,
+    props: true
+  }
 ];
 
 const router = createRouter({
@@ -30,7 +37,6 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
-  // Esperar a que Firebase verifique el estado de autenticación
   await new Promise((resolve) => {
     const unsubscribe = auth.onAuthStateChanged(() => {
       resolve();

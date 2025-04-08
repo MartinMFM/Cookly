@@ -43,22 +43,12 @@
             extraordinarias con nuestro buscador de recetas personalizadas.
           </p>
 
-          <!-- Mejorado: Ingredient Search Form -->
-          <div class="ingredient-search">
-            <div class="search-header">
-              <h3 class="search-title">¿Qué ingredientes tienes?</h3>
-              <div class="search-tips">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+          <!-- Buscar Ingredientes -->
+          <div class="buscador-ingredientes">
+            <div class="encabezado-busqueda">
+              <h3 class="titulo-busqueda">¿Qué ingredientes tienes?</h3>
+              <div class="tips-busqueda">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="12" y1="16" x2="12" y2="12"></line>
                   <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -67,40 +57,11 @@
               </div>
             </div>
 
-            <div class="search-tags">
-              <span class="ingredient-tag">
-                Pollo
-                <button class="remove-tag">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              </span>
-              <span class="ingredient-tag">
-                Arroz
-                <button class="remove-tag">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
+            <div class="etiquetas-busqueda">
+              <span v-for="(ingredient, index) in ingredientes" :key="index" class="etiqueda-ingrediente">
+                {{ ingredient }}
+                <button class="remover-etiqueta" @click="removerIngredientes(index)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -108,22 +69,10 @@
               </span>
             </div>
 
-            <div class="search-input-wrapper">
-              <div class="input-icon">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"
-                  ></path>
+            <div class="cont-entrada-busqueda">
+              <div class="icono-entrada">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
                   <path d="M8.5 8.5v.01"></path>
                   <path d="M16 15.5v.01"></path>
                   <path d="M12 12v.01"></path>
@@ -133,26 +82,22 @@
               </div>
               <input
                 type="text"
+                v-model="ingredienteActual"
+                @keypress="handleKeyPress"
                 placeholder="Ej: tomate, cebolla, pollo..."
                 class="ingredient-input"
               />
-              <button class="search-recipe-btn">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+              <button class="btn-buscador-recetas" @click="buscarRecetas" :disabled="ingredientes.length === 0 || carga">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                Buscar Recetas
+                {{ carga ? 'Buscando...' : 'Buscar Recetas' }}
               </button>
+            </div>
+
+            <div v-if="error" class="error-message">
+              {{ error }}
             </div>
 
             <div class="search-footer">
@@ -172,6 +117,49 @@
                   <span class="custom-checkbox"></span>
                   Sin gluten
                 </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección de resultados -->
+          <div v-if="recetas.length > 0" class="recipes-section">
+            <h2 class="section-title">Recetas encontradas</h2>
+            
+            <div class="recipes-grid">
+              <div v-for="recipe in recetas" :key="recipe.id" class="recipe-card">
+                <div class="recipe-image" :style="{ backgroundImage: `url(${recipe.imagen})` }"></div>
+                <div class="recipe-content">
+                  <h3 class="recipe-title">{{ recipe.nombre }}</h3>
+                  <div class="recipe-meta">
+                    <span class="recipe-stat">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                      {{ recipe.duracion }}
+                    </span>
+                    <span class="recipe-stat">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                      </svg>
+                      {{ recipe.valoracion }}
+                    </span>
+                    <span class="recipe-stat">
+                      {{ recipe.dificultad }}
+                    </span>
+                  </div>
+                  <div class="recipe-ingredients">
+                    <h4>Ingredientes principales:</h4>
+                    <ul>
+                      <li v-for="(ingredient, index) in recipe.ingredientes.slice(0, 3)" :key="index">
+                        {{ ingredient.nombre }} ({{ ingredient.cantidad }})
+                      </li>
+                    </ul>
+                  </div>
+                  <button class="view-recipe-btn" @click="$router.push(`/receta/${recipe.id}`)">
+                    Ver receta completa
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -568,12 +556,55 @@
         <p>Privacy Policy | Terms and Condition</p>
       </div>
     </footer>
+
   </div>
 </template>
 
 <script>
+import api from '@/services/api';
+
 export default {
   name: "CooklyHome",
+  data() {
+    return {
+      ingredientes: [],
+      ingredienteActual: '',
+      recetas: [],
+      carga: false,
+      error: null
+    }
+  },
+  methods: {
+    agregarIngredientes() {
+      if (this.ingredienteActual.trim()) {
+        this.ingredientes.push(this.ingredienteActual.trim());
+        this.ingredienteActual = '';
+      }
+    },
+    removerIngredientes(index) {
+      this.ingredientes.splice(index, 1);
+    },
+    async buscarRecetas() {
+      if (this.ingredientes.length === 0) return;
+      
+      this.carga = true;
+      this.error = null;
+      
+      try {
+        this.recetas = await api.buscarRecetasPorIngrediente(this.ingredientes);
+      } catch (error) {
+        this.error = "Error al buscar recetas. Intenta nuevamente.";
+        console.error(error);
+      } finally {
+        this.carga = false;
+      }
+    },
+    handleKeyPress(e) {
+      if (e.key === 'Enter' && this.ingredienteActual.trim()) {
+        this.agregarIngredientes();
+      }
+    }
+  }
 };
 </script>
 
@@ -818,7 +849,7 @@ body {
   margin-bottom: 32px;
   max-width: 90%;
 }
-.ingredient-search {
+.buscador-ingredientes {
   background: white;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.02);
@@ -827,21 +858,21 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
-.search-header {
+.encabezado-busqueda {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
 }
 
-.search-title {
+.titulo-busqueda {
   font-size: 18px;
   font-weight: 600;
   color: #2a2a2a;
   margin: 0;
 }
 
-.search-tips {
+.tips-busqueda {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -849,18 +880,18 @@ body {
   color: #8a8a8a;
 }
 
-.search-tips svg {
+.tips-busqueda svg {
   color: #c5c5c5;
 }
 
-.search-tags {
+.etiquetas-busqueda {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
 }
 
-.ingredient-tag {
+.etiqueda-ingrediente {
   display: inline-flex;
   align-items: center;
   background: #ff9f1c;
@@ -872,7 +903,7 @@ body {
   box-shadow: 0 2px 4px rgba(255, 159, 28, 0.2);
 }
 
-.remove-tag {
+.remover-etiqueta {
   background: none;
   border: none;
   color: white;
@@ -885,22 +916,22 @@ body {
   transition: all 0.2s ease;
 }
 
-.remove-tag:hover {
+.remover-etiqueta:hover {
   opacity: 1;
 }
 
-.remove-tag svg {
+.remover-etiqueta svg {
   width: 12px;
   height: 12px;
 }
 
-.search-input-wrapper {
+.cont-entrada-busqueda {
   display: flex;
   gap: 12px;
   position: relative;
 }
 
-.input-icon {
+.icono-entrada {
   position: absolute;
   left: 16px;
   top: 50%;
@@ -925,7 +956,7 @@ body {
   background: white;
 }
 
-.search-recipe-btn {
+.btn-buscador-recetas {
   background: #ff9f1c;
   color: white;
   border: none;
@@ -942,13 +973,13 @@ body {
   box-shadow: 0 4px 12px rgba(255, 159, 28, 0.25);
 }
 
-.search-recipe-btn:hover {
+.btn-buscador-recetas:hover {
   background: #e78c0e;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(255, 159, 28, 0.3);
 }
 
-.search-recipe-btn:active {
+.btn-buscador-recetas:active {
   transform: translateY(0);
 }
 
@@ -1317,7 +1348,7 @@ body {
     margin-right: auto;
   }
 
-  .ingredient-search {
+  .buscador-ingredientes {
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
@@ -1355,11 +1386,11 @@ body {
     font-size: 16px;
   }
 
-  .search-input-wrapper {
+  .cont-entrada-busqueda {
     flex-direction: column;
   }
 
-  .search-recipe-btn {
+  .btn-buscador-recetas {
     width: 100%;
     justify-content: center;
   }
@@ -1787,6 +1818,130 @@ body {
   justify-content: space-between;
   color: rgba(255, 255, 255, 0.5);
   font-size: 12px;
+}
+
+/* Estilos nuevos para la cuestion del buscador y mostrar
+   resultados */
+/* Sección de recetas */
+.recipes-section {
+  margin-top: 60px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #2a2a2a;
+}
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.recipe-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.recipe-image {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.recipe-content {
+  padding: 20px;
+}
+
+.recipe-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2a2a2a;
+}
+
+.recipe-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.recipe-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #6a6a6a;
+}
+
+.recipe-stat svg {
+  color: #ff9f1c;
+}
+
+.recipe-ingredients {
+  margin-bottom: 16px;
+}
+
+.recipe-ingredients h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #4a4a4a;
+}
+
+.recipe-ingredients ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.recipe-ingredients li {
+  font-size: 13px;
+  color: #6a6a6a;
+  margin-bottom: 4px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.recipe-ingredients li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #ff9f1c;
+}
+
+.view-recipe-btn {
+  width: 100%;
+  padding: 12px;
+  background: #ff9f1c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-recipe-btn:hover {
+  background: #e78c0e;
+}
+
+.error-message {
+  color: #ff4444;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
 }
 
 /* Responsive Styles */
