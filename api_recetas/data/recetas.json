@@ -289,5 +289,280 @@
     "tiempo_coccion": "15 minutos",
     "alergenos": ["huevos", "mariscos", "frutos secos", "soja"],
     "notas": "Para versión vegana, omitir huevo y gambas, usar más tofu."
+  },
+  {
+    "id": 6,
+    "nombre": "Enchiladas Suizas",
+    "ingredientes": [
+      {
+        "nombre": "pechugas de pollo",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "tortillas de maíz",
+        "cantidad": "12 unidades"
+      },
+      {
+        "nombre": "crema ácida",
+        "cantidad": "250 ml"
+      },
+      {
+        "nombre": "salsa verde",
+        "cantidad": "500 ml"
+      },
+      {
+        "nombre": "queso manchego",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "caldo de pollo",
+        "cantidad": "250 ml"
+      },
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "2 cucharadas"
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "50 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://yosoyvendedor.com/source/56e48e308d1154c2a272085b9518139f/15_Enchiladas_verdes.jpg",
+    "pasos": [
+      "Cocinar el pollo en caldo hasta que esté tierno, desmenuzar.",
+      "Licuar la salsa verde con crema, cebolla y ajo.",
+      "Freír ligeramente las tortillas en aceite.",
+      "Rellenar cada tortilla con pollo y enrollar.",
+      "Colocar las enchiladas en un refractario y bañar con la salsa.",
+      "Espolvorear queso manchego encima.",
+      "Gratinar en horno a 180°C hasta que el queso se derrita."
+    ],
+    "url": "https://ejemplo.com/receta/enchiladas-suizas",
+    "dificultad": "Media",
+    "tipo_comida": "Principal",
+    "calorias": 420,
+    "etiquetas": ["cremosas", "horneadas", "clásica"],
+    "ocasion": ["comida", "fiesta"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "licuadora", "refractario"],
+    "valoracion": 4.6,
+    "veces_preparada": 1800,
+    "tiempo_preparacion": "30 minutos",
+    "tiempo_coccion": "20 minutos",
+    "alergenos": ["lácteos", "gluten"],
+    "notas": "Para versión vegana, sustituir pollo por soya texturizada y crema por crema vegetal."
+  },
+  {
+    "id": 7,
+    "nombre": "Mollete",
+    "ingredientes": [
+      {
+        "nombre": "bolillo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "frijoles refritos",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "queso Oaxaca",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "jitomate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/4 unidad"
+      },
+      {
+        "nombre": "chiles jalapeños",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "aguacate",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "mantequilla",
+        "cantidad": "2 cucharadas"
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "20 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://www.arrozprogreso.com/wp-content/uploads/2018/12/molletes-con-flijores.jpg",
+    "pasos": [
+      "Partir los bolillos por la mitad y tostar ligeramente.",
+      "Untar mantequilla en cada mitad y luego frijoles refritos.",
+      "Agregar queso Oaxaca deshebrado.",
+      "Gratinar en horno o tostador hasta que el queso se derrita.",
+      "Picar jitomate, cebolla y chiles para hacer pico de gallo.",
+      "Servir los molletes con pico de gallo y aguacate en cubos."
+    ],
+    "url": "https://ejemplo.com/receta/mollete",
+    "dificultad": "Fácil",
+    "tipo_comida": "Desayuno",
+    "calorias": 380,
+    "etiquetas": ["rápido", "económico", "satisfactorio"],
+    "ocasion": ["desayuno", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["horno", "cuchillo", "tabla"],
+    "valoracion": 4.4,
+    "veces_preparada": 2500,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": ["gluten", "lácteos"],
+    "notas": "Para versión vegana, omitir queso y usar queso vegetal."
+  },
+  {
+    "id": 8,
+    "nombre": "Torta de Cochinita",
+    "ingredientes": [
+      {
+        "nombre": "bolillo o telera",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "carne de cerdo (pierna)",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "achiote",
+        "cantidad": "50 g"
+      },
+      {
+        "nombre": "naranja agria",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "cebolla morada",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "chile habanero",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "hojas de plátano",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "vinagre blanca",
+        "cantidad": "2 cucharadas"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "4 horas (incluye marinado)",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://www.mexicoenmicocina.com/wp-content/uploads/2018/04/receta-de-cochinita-pibil-1.jpg",
+    "pasos": [
+      "Mezclar achiote con naranja agria, vinagre y sal para hacer la marinada.",
+      "Cubrir la carne con la marinada y dejar reposar 3 horas.",
+      "Forrar una vaporera con hojas de plátano y colocar la carne.",
+      "Cocinar a vapor por 1 hora o hasta que la carne esté tierna.",
+      "Deshebrar la carne y reservar el jugo de cocción.",
+      "Cortar los panes por la mitad y tostar ligeramente.",
+      "Rellenar con la cochinita, cebolla morada en rodajas y salsa de habanero."
+    ],
+    "url": "https://ejemplo.com/receta/torta-cochinita",
+    "dificultad": "Media",
+    "tipo_comida": "Principal",
+    "calorias": 550,
+    "etiquetas": ["tradicional", "yucateca", "sabrosa"],
+    "ocasion": ["comida", "fiesta"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["vaporera", "olla", "cuchillo"],
+    "valoracion": 4.8,
+    "veces_preparada": 3200,
+    "tiempo_preparacion": "30 minutos",
+    "tiempo_coccion": "90 minutos",
+    "alergenos": ["gluten"],
+    "notas": "Se puede cocinar en horno a 160°C por 2 horas si no se tiene vaporera."
+  },
+  {
+    "id": 9,
+    "nombre": "Nachos",
+    "ingredientes": [
+      {
+        "nombre": "totopos de maíz",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "queso cheddar",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "queso Monterey Jack",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "frijoles refritos",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "jalapeños en escabeche",
+        "cantidad": "50 g"
+      },
+      {
+        "nombre": "aguacate",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "crema ácida",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "salsa picante",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "cilantro",
+        "cantidad": "para decorar"
+      }
+    ],
+    "nacionalidad": "Mexicana-estadounidense",
+    "duracion": "25 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://lastaquerias.com/wp-content/uploads/2023/12/recetas-de-nachos-mexicanos-scaled.jpg",
+    "pasos": [
+      "Precalentar el horno a 180°C.",
+      "Colocar una capa de totopos en un refractario.",
+      "Agregar capas de quesos rallados y frijoles refritos.",
+      "Añadir jalapeños en rodajas.",
+      "Hornear por 10-15 minutos hasta que el queso se derrita.",
+      "Mientras, preparar guacamole con aguacate, limón y sal.",
+      "Servir los nachos con crema, guacamole, salsa picante y cilantro fresco."
+    ],
+    "url": "https://ejemplo.com/receta/nachos",
+    "dificultad": "Fácil",
+    "tipo_comida": "Aperitivo",
+    "calorias": 480,
+    "etiquetas": ["fiesta", "compartir", "crujiente"],
+    "ocasion": ["snack", "reunión"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["refractario", "horno", "bowl"],
+    "valoracion": 4.5,
+    "veces_preparada": 4100,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": ["lácteos", "gluten"],
+    "notas": "Para versión vegana, usar quesos vegetales y crema de soya."
   }
 ]
