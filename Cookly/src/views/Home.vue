@@ -302,6 +302,29 @@
               </button>
             </div>
           </div>
+          <button
+            class="btn-ver-todas"
+            @click="mostrarTodasLasRecetas"
+            v-if="!mostrandoTodas"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3h18v18H3z"></path>
+              <path d="M7 7h10"></path>
+              <path d="M7 12h10"></path>
+              <path d="M7 17h10"></path>
+            </svg>
+            Ver todas las recetas
+          </button>
         </div>
 
         <div class="hero-image-container">
@@ -338,7 +361,7 @@
                 </svg>
               </div>
               <div class="count-content">
-                <span class="count-number">10,000+</span>
+                <span class="count-number">{{ totalRecetas }}+</span>
                 <span class="count-label">Recetas disponibles</span>
               </div>
             </div>
@@ -421,11 +444,11 @@
     </section>
 
     <!-- Sección de resultados -->
-    <div v-if="ingredientes.length > 0" class="recipes-section">
+    <div class="recipes-section">
       <div class="container">
         <h2 class="section-title">
           <span class="results-count">{{ recetasFiltradas.length }}</span>
-          Recetas encontradas
+          {{ mostrandoTodas ? "Todas las recetas" : "Recetas encontradas" }}
         </h2>
 
         <div v-if="recetasFiltradas.length > 0" class="recipes-grid">
@@ -527,7 +550,7 @@
         </div>
 
         <!-- Mensaje cuando no se encuentran recetas -->
-        <div v-else class="no-results-container">
+        <div v-else-if="!carga" class="no-results-container">
           <div class="no-results-illustration">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -547,26 +570,11 @@
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
           </div>
-          <h3 class="no-results-title">
-            No encontramos recetas con estos ingredientes
-          </h3>
+          <h3 class="no-results-title">No hay recetas disponibles</h3>
           <p class="no-results-message">
-            Lo sentimos, no hemos encontrado recetas que coincidan con
-            <strong>{{ ingredientes.join(", ") }}</strong
-            >. Prueba con otros ingredientes o revisa la ortografía.
+            Lo sentimos, no hemos podido cargar las recetas en este momento.
           </p>
-          <div class="no-results-suggestions">
-            <p>Algunas sugerencias:</p>
-            <ul>
-              <li>Intenta con menos ingredientes</li>
-              <li>
-                Prueba términos más genéricos (ej: "queso" en lugar de "queso
-                cheddar")
-              </li>
-              <li>Revisa nuestros ingredientes populares</li>
-            </ul>
-          </div>
-          <button class="no-results-button" @click="ingredientes = []">
+          <button class="no-results-button" @click="obtenerTodasLasRecetas">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="18"
@@ -578,15 +586,22 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="M3 6h18"></path>
               <path
-                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
               ></path>
-              <line x1="10" y1="11" x2="10" y2="17"></line>
-              <line x1="14" y1="11" x2="14" y2="17"></line>
+              <path d="M3 3v5h5"></path>
+              <path
+                d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
+              ></path>
+              <path d="M16 16h5v5"></path>
             </svg>
-            Limpiar búsqueda
+            Reintentar
           </button>
+        </div>
+
+        <!-- Estado de carga -->
+        <div v-else class="loading-recipes">
+          <div v-for="n in 6" :key="n" class="loading-card"></div>
         </div>
       </div>
     </div>
@@ -604,7 +619,9 @@ export default {
     return {
       ingredientes: [],
       ingredienteActual: "",
-      recetas: [],
+      recetas: [], // Recetas encontradas en búsqueda
+      todasLasRecetas: [], // Todas las recetas disponibles
+      mostrandoTodas: true, // Mostrar todas las recetas por defecto
       carga: false,
       error: null,
       isAuthenticated: false,
@@ -629,11 +646,17 @@ export default {
         vegano: false,
         sinGluten: false,
       },
+      totalRecetas: 0, // Contador total de recetas
     };
   },
   computed: {
     recetasFiltradas() {
-      return this.recetas.filter((receta) => {
+      // Mostrar todas las recetas o las encontradas en búsqueda según el estado
+      const recetasAMostrar = this.mostrandoTodas
+        ? this.todasLasRecetas
+        : this.recetas;
+
+      return recetasAMostrar.filter((receta) => {
         // Filtro vegetariano
         if (this.filters.vegetariano && !receta.vegetariana) {
           return false;
@@ -684,6 +707,7 @@ export default {
   },
   created() {
     this.setupAuthListener();
+    this.obtenerTodasLasRecetas(); // Cargar todas las recetas al inicio
   },
   beforeUnmount() {
     if (this.authListener) {
@@ -691,6 +715,50 @@ export default {
     }
   },
   methods: {
+    async obtenerTodasLasRecetas() {
+      this.carga = true;
+      this.error = null;
+      try {
+        const todasLasRecetas = await api.obtenerRecetas();
+        this.todasLasRecetas = todasLasRecetas;
+        this.totalRecetas = todasLasRecetas.length;
+        this.mostrandoTodas = true; // Asegurarse de que se muestren todas
+      } catch (error) {
+        console.error("Error al obtener todas las recetas:", error);
+        this.error =
+          "No se pudieron cargar las recetas. Intenta nuevamente más tarde.";
+      } finally {
+        this.carga = false;
+      }
+    },
+    mostrarTodasLasRecetas() {
+      this.mostrandoTodas = true;
+      // Desplazarse a la sección de recetas
+      this.$nextTick(() => {
+        const section = document.querySelector(".recipes-section");
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    },
+    async buscarRecetas() {
+      this.carga = true;
+      this.error = null;
+      this.mostrandoTodas = false; // Cambiar a modo de búsqueda
+
+      try {
+        const recetasEncontradas = await api.buscarRecetasPorIngrediente(
+          this.ingredientes
+        );
+        this.recetas = recetasEncontradas;
+      } catch (error) {
+        console.error("Error al buscar recetas:", error);
+        this.error =
+          "Ocurrió un error al buscar recetas. Por favor intenta nuevamente.";
+      } finally {
+        this.carga = false;
+      }
+    },
     setupAuthListener() {
       const auth = getAuth();
       this.authListener = onAuthStateChanged(auth, async (user) => {
@@ -730,23 +798,6 @@ export default {
     },
     redirectToLogin() {
       this.$router.push("/login");
-    },
-    async buscarRecetas() {
-      this.carga = true;
-      this.error = null;
-
-      try {
-        const recetasEncontradas = await api.buscarRecetasPorIngrediente(
-          this.ingredientes
-        );
-        this.recetas = recetasEncontradas;
-      } catch (error) {
-        console.error("Error al buscar recetas:", error);
-        this.error =
-          "Ocurrió un error al buscar recetas. Por favor intenta nuevamente.";
-      } finally {
-        this.carga = false;
-      }
     },
     handleKeyPress(event) {
       if (event.key === "Enter" || event.key === ",") {
@@ -839,7 +890,6 @@ body {
   height: 70px;
   display: flex;
   align-items: center;
-
   color: white;
 }
 
@@ -1391,6 +1441,38 @@ body {
   border: solid white;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
+}
+
+.btn-ver-todas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 1px solid #ff9f1c;
+  border-radius: 8px;
+  color: #ff9f1c;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 16px;
+}
+
+.btn-ver-todas:hover {
+  background: rgba(255, 159, 28, 0.1);
+  transform: translateY(-1px);
+}
+
+.btn-ver-todas:active {
+  transform: translateY(0);
+}
+
+.btn-ver-todas svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-ver-todas:hover svg {
+  transform: scale(1.1);
 }
 
 /* Popular Ingredients - Mejorado */
@@ -2459,47 +2541,7 @@ body {
   }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 1.75rem;
-  }
-
-  .section-title .results-count {
-    font-size: 2rem;
-  }
-
-  .recipes-grid {
-    gap: 20px;
-  }
-
-  .recipe-content {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .recipes-section {
-    padding: 60px 0;
-  }
-
-  .section-title {
-    font-size: 1.5rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .recipe-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .recipe-difficulty {
-    align-self: flex-start;
-  }
-}
-/* Estilos para el mensaje de no resultados */
+/* Mensaje cuando no se encuentran recetas */
 .no-results-container {
   text-align: center;
   padding: 60px 20px;
