@@ -9,9 +9,118 @@
           <a href="#" class="nav-link">RECETAS</a>
           <a href="#" class="nav-link">SOBRE NOSOTROS</a>
           <a href="#" class="nav-link">CONTACTO</a>
+          <template v-if="!isAuthenticated">
+            <button class="login-btn" @click="redirectToLogin">
+              <span>Iniciar Sesión</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+            </button>
+          </template>
+
+          <template v-else>
+            <div class="user-dropdown">
+              <button class="user-btn" @click="toggleDropdown">
+                <img
+                  :src="
+                    userPhoto ||
+                    'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png'
+                  "
+                  alt="User"
+                  class="user-avatar"
+                />
+                <span class="user-name">{{
+                  userDisplayName || "Usuario"
+                }}</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  :class="{ 'dropdown-open': dropdownOpen }"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div v-if="dropdownOpen" class="dropdown-menu">
+                <router-link to="/profile" class="dropdown-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Mi Perfil
+                </router-link>
+                <router-link to="/saved" class="dropdown-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                    ></path>
+                  </svg>
+                  Guardados
+                </router-link>
+                <button class="dropdown-item" @click="handleLogout">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                  Cerrar Sesión
+                </button>
+              </div>
+            </div>
+          </template>
         </nav>
       </div>
     </header>
+
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-background">
@@ -48,7 +157,17 @@
             <div class="encabezado-busqueda">
               <h3 class="titulo-busqueda">¿Qué ingredientes tienes?</h3>
               <div class="tips-busqueda">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="12" y1="16" x2="12" y2="12"></line>
                   <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -58,10 +177,27 @@
             </div>
 
             <div class="etiquetas-busqueda">
-              <span v-for="(ingredient, index) in ingredientes" :key="index" class="etiqueda-ingrediente">
+              <span
+                v-for="(ingredient, index) in ingredientes"
+                :key="index"
+                class="etiqueda-ingrediente"
+              >
                 {{ ingredient }}
-                <button class="remover-etiqueta" @click="removerIngredientes(index)">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button
+                  class="remover-etiqueta"
+                  @click="removerIngredientes(index)"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -71,8 +207,20 @@
 
             <div class="cont-entrada-busqueda">
               <div class="icono-entrada">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"
+                  ></path>
                   <path d="M8.5 8.5v.01"></path>
                   <path d="M16 15.5v.01"></path>
                   <path d="M12 12v.01"></path>
@@ -87,12 +235,26 @@
                 placeholder="Ej: tomate, cebolla, pollo..."
                 class="ingredient-input"
               />
-              <button class="btn-buscador-recetas" @click="buscarRecetas" :disabled="ingredientes.length === 0 || carga">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button
+                class="btn-buscador-recetas"
+                @click="buscarRecetas"
+                :disabled="ingredientes.length === 0 || carga"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                {{ carga ? 'Buscando...' : 'Buscar Recetas' }}
+                {{ carga ? "Buscando..." : "Buscar Recetas" }}
               </button>
             </div>
 
@@ -103,63 +265,20 @@
             <div class="search-footer">
               <div class="dietary-filters">
                 <label class="filter-option">
-                  <input type="checkbox" checked />
+                  <input type="checkbox" v-model="filters.vegetariano" />
                   <span class="custom-checkbox"></span>
                   Vegetariano
                 </label>
                 <label class="filter-option">
-                  <input type="checkbox" />
+                  <input type="checkbox" v-model="filters.vegano" />
                   <span class="custom-checkbox"></span>
                   Vegano
                 </label>
                 <label class="filter-option">
-                  <input type="checkbox" />
+                  <input type="checkbox" v-model="filters.sinGluten" />
                   <span class="custom-checkbox"></span>
                   Sin gluten
                 </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sección de resultados -->
-          <div v-if="recetas.length > 0" class="recipes-section">
-            <h2 class="section-title">Recetas encontradas</h2>
-            
-            <div class="recipes-grid">
-              <div v-for="recipe in recetas" :key="recipe.id" class="recipe-card">
-                <div class="recipe-image" :style="{ backgroundImage: `url(${recipe.imagen})` }"></div>
-                <div class="recipe-content">
-                  <h3 class="recipe-title">{{ recipe.nombre }}</h3>
-                  <div class="recipe-meta">
-                    <span class="recipe-stat">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                      </svg>
-                      {{ recipe.duracion }}
-                    </span>
-                    <span class="recipe-stat">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                      </svg>
-                      {{ recipe.valoracion }}
-                    </span>
-                    <span class="recipe-stat">
-                      {{ recipe.dificultad }}
-                    </span>
-                  </div>
-                  <div class="recipe-ingredients">
-                    <h4>Ingredientes principales:</h4>
-                    <ul>
-                      <li v-for="(ingredient, index) in recipe.ingredientes.slice(0, 3)" :key="index">
-                        {{ ingredient.nombre }} ({{ ingredient.cantidad }})
-                      </li>
-                    </ul>
-                  </div>
-                  <button class="view-recipe-btn" @click="$router.push(`/receta/${recipe.id}`)">
-                    Ver receta completa
-                  </button>
-                </div>
               </div>
             </div>
           </div>
@@ -170,26 +289,17 @@
               <span class="popular-label">Ingredientes populares:</span>
             </div>
             <div class="ingredient-pills">
-              <a href="#" class="ingredient-pill">
-                <span class="pill-icon">🍅</span>
-                Tomate
-              </a>
-              <a href="#" class="ingredient-pill">
-                <span class="pill-icon">🧅</span>
-                Cebolla
-              </a>
-              <a href="#" class="ingredient-pill">
-                <span class="pill-icon">🧄</span>
-                Ajo
-              </a>
-              <a href="#" class="ingredient-pill">
-                <span class="pill-icon">🍝</span>
-                Pasta
-              </a>
-              <a href="#" class="ingredient-pill">
-                <span class="pill-icon">🧀</span>
-                Queso
-              </a>
+              <button
+                v-for="(ingredient, index) in popularIngredients"
+                :key="index"
+                class="ingredient-pill"
+                @click="addPopularIngredient(ingredient)"
+              >
+                <span class="pill-icon">{{
+                  getIngredientIcon(ingredient)
+                }}</span>
+                {{ ingredient }}
+              </button>
             </div>
           </div>
         </div>
@@ -310,301 +420,376 @@
       </div>
     </section>
 
-    <!-- Category Navigation -->
-    <section class="category-section">
+    <!-- Sección de resultados -->
+    <div v-if="ingredientes.length > 0" class="recipes-section">
       <div class="container">
-        <h2 class="section-title">What to <span>Cook</span>?</h2>
+        <h2 class="section-title">
+          <span class="results-count">{{ recetasFiltradas.length }}</span>
+          Recetas encontradas
+        </h2>
 
-        <div class="category-nav">
-          <button class="category-btn active">
-            <span class="category-icon">🍽️</span>
-            All Types
-          </button>
-          <button class="category-btn">
-            <span class="category-icon">🥗</span>
-            Appetizers
-          </button>
-          <button class="category-btn">
-            <span class="category-icon">🍲</span>
-            Main Courses
-          </button>
-          <button class="category-btn">
-            <span class="category-icon">🥬</span>
-            Salads & Sides
-          </button>
-          <button class="category-btn">
-            <span class="category-icon">🥦</span>
-            Vegetarian
-          </button>
-          <button class="category-btn">
-            <span class="category-icon">🌮</span>
-            International
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Recipes Carousel -->
-    <section class="recipes-carousel">
-      <div class="container">
-        <div class="carousel-header">
-          <h2 class="section-title">Popular Recipes</h2>
-          <div class="carousel-controls">
-            <button class="control-btn prev">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+        <div v-if="recetasFiltradas.length > 0" class="recipes-grid">
+          <div
+            v-for="recipe in recetasFiltradas"
+            :key="recipe.id"
+            class="recipe-card"
+          >
+            <div class="recipe-image-container">
+              <div
+                class="recipe-image"
+                :style="{ backgroundImage: `url(${recipe.imagen})` }"
               >
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <div class="pagination">1 / 3</div>
-            <button class="control-btn next">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                <div class="recipe-badges">
+                  <span class="badge-time">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    {{ recipe.duracion }}
+                  </span>
+                  <span class="badge-rating">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      ></polygon>
+                    </svg>
+                    {{ recipe.valoracion }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-content">
+              <div class="recipe-header">
+                <h3 class="recipe-title">{{ recipe.nombre }}</h3>
+                <span class="recipe-difficulty">
+                  {{ recipe.dificultad }}
+                </span>
+              </div>
+
+              <div class="recipe-ingredients">
+                <h4>Ingredientes principales:</h4>
+                <ul>
+                  <li
+                    v-for="(ingredient, index) in recipe.ingredientes.slice(
+                      0,
+                      3
+                    )"
+                    :key="index"
+                  >
+                    {{ ingredient.nombre }} ({{ ingredient.cantidad }})
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                class="view-recipe-btn"
+                @click="$router.push(`/receta/${recipe.id}`)"
               >
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="recipe-grid">
-          <!-- Recipe Card 1 -->
-          <div class="recipe-card">
-            <div class="recipe-image img1"></div>
-            <div class="recipe-content">
-              <h3 class="recipe-title">Fresh Salad with Tahini Sauce</h3>
-              <div class="recipe-meta">
-                <span class="recipe-stat">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                  25+ mins
-                </span>
-              </div>
-              <button class="view-recipe-btn">See Complete Recipe</button>
-            </div>
-          </div>
-
-          <!-- Recipe Card 2 -->
-          <div class="recipe-card">
-            <div class="recipe-image img2"></div>
-            <div class="recipe-content">
-              <h3 class="recipe-title">Chili con Carne with Nachos Chips</h3>
-              <div class="recipe-meta">
-                <span class="recipe-stat">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                  150+ mins
-                </span>
-              </div>
-              <button class="view-recipe-btn">See Complete Recipe</button>
-            </div>
-          </div>
-
-          <!-- Recipe Card 3 -->
-          <div class="recipe-card">
-            <div class="recipe-image img3"></div>
-            <div class="recipe-content">
-              <h3 class="recipe-title">Sour & Spicy Korean Kimchi</h3>
-              <div class="recipe-meta">
-                <span class="recipe-stat">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                  200+ mins
-                </span>
-              </div>
-              <button class="view-recipe-btn">See Complete Recipe</button>
+                Ver receta completa
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Featured Recipe -->
-    <section class="featured-recipe">
-      <div class="container">
-        <div class="featured-content">
-          <div class="featured-text">
-            <h2 class="featured-title">
-              Classic Italian <br />Beef Maltagliati
-            </h2>
-            <p class="featured-description">
-              Layers of spicy goodness, hearty meat, and savory sauces. A
-              timeless favorite with Maltagliati pasta.
-            </p>
-            <button class="primary-btn">View Recipe</button>
+        <!-- Mensaje cuando no se encuentran recetas -->
+        <div v-else class="no-results-container">
+          <div class="no-results-illustration">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="120"
+              height="120"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ff9f1c"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+              ></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
           </div>
-          <div class="featured-image"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Join Community Section -->
-    <section class="join-section">
-      <div class="container join-container">
-        <div class="join-card">
-          <h3 class="join-title">Join Our Community</h3>
-          <p class="join-stat">1,200+ Members</p>
-          <div class="members-avatars">
-            <div class="avatar"></div>
-            <div class="avatar"></div>
-            <div class="avatar"></div>
-            <div class="avatar more">+</div>
+          <h3 class="no-results-title">
+            No encontramos recetas con estos ingredientes
+          </h3>
+          <p class="no-results-message">
+            Lo sentimos, no hemos encontrado recetas que coincidan con
+            <strong>{{ ingredientes.join(", ") }}</strong
+            >. Prueba con otros ingredientes o revisa la ortografía.
+          </p>
+          <div class="no-results-suggestions">
+            <p>Algunas sugerencias:</p>
+            <ul>
+              <li>Intenta con menos ingredientes</li>
+              <li>
+                Prueba términos más genéricos (ej: "queso" en lugar de "queso
+                cheddar")
+              </li>
+              <li>Revisa nuestros ingredientes populares</li>
+            </ul>
           </div>
-        </div>
-        <div class="newsletter-container">
-          <div class="newsletter-content">
-            <h2 class="newsletter-logo">Cook<span>ly</span></h2>
-            <p class="newsletter-text">
-              Join Cookly now and embark on a culinary journey to explore,
-              create, and savor amazing recipes!
-            </p>
-            <div class="newsletter-form">
-              <input
-                type="email"
-                placeholder="Enter your email address..."
-                class="newsletter-input"
-              />
-              <button class="newsletter-btn">Subscribe</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer-container">
-        <div class="footer-group">
-          <h4 class="footer-title">Company</h4>
-          <a href="#" class="footer-link">About Us</a>
-          <a href="#" class="footer-link">Our Stories</a>
-          <a href="#" class="footer-link">Work with Us</a>
-          <a href="#" class="footer-link">User Testimonials</a>
-        </div>
-
-        <div class="footer-group">
-          <h4 class="footer-title">Support</h4>
-          <a href="#" class="footer-link">FAQ</a>
-          <a href="#" class="footer-link">Membership</a>
-          <a href="#" class="footer-link">User Policy</a>
-          <a href="#" class="footer-link">Customer Support</a>
-        </div>
-
-        <div class="footer-group">
-          <h4 class="footer-title">Contact</h4>
-          <a href="#" class="footer-link">Phone Number</a>
-          <a href="#" class="footer-link">Email Address</a>
-          <a href="#" class="footer-link">Social Media</a>
-          <a href="#" class="footer-link">Company Location</a>
+          <button class="no-results-button" @click="ingredientes = []">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18"></path>
+              <path
+                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+              ></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            Limpiar búsqueda
+          </button>
         </div>
       </div>
-      <div class="container copyright">
-        <p>Copyright © 2023 Cookly</p>
-        <p>Privacy Policy | Terms and Condition</p>
-      </div>
-    </footer>
-
+    </div>
   </div>
 </template>
 
 <script>
-import api from '@/services/api';
+import api from "@/services/api";
+import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+import { getFirestore, doc, getDoc } from "firebase/firestore";
 
 export default {
   name: "CooklyHome",
   data() {
     return {
       ingredientes: [],
-      ingredienteActual: '',
+      ingredienteActual: "",
       recetas: [],
       carga: false,
-      error: null
+      error: null,
+      isAuthenticated: false,
+      userDisplayName: "",
+      userPhoto: "",
+      dropdownOpen: false,
+      authListener: null,
+      popularIngredients: [
+        "Tomate",
+        "Cebolla",
+        "Ajo",
+        "Pasta",
+        "Queso",
+        "Pollo",
+        "Arroz",
+        "Huevo",
+        "Leche",
+        "Pan",
+      ],
+      filters: {
+        vegetariano: true,
+        vegano: false,
+        sinGluten: false,
+      },
+    };
+  },
+  computed: {
+    recetasFiltradas() {
+      return this.recetas.filter((receta) => {
+        // Filtro vegetariano
+        if (this.filters.vegetariano && !receta.vegetariana) {
+          return false;
+        }
+
+        // Filtro vegano
+        if (this.filters.vegano && !receta.vegana) {
+          return false;
+        }
+
+        // Filtro sin gluten
+        if (this.filters.sinGluten) {
+          // Verificar alergenos
+          if (
+            receta.alergenos &&
+            receta.alergenos.some((alergeno) =>
+              ["gluten", "trigo", "cebada", "centeno"].some((g) =>
+                alergeno.toLowerCase().includes(g)
+              )
+            )
+          ) {
+            return false;
+          }
+
+          // Verificar ingredientes problemáticos
+          const ingredientesConGluten = [
+            "trigo",
+            "cebada",
+            "centeno",
+            "pan",
+            "harina",
+            "pasta",
+          ];
+          if (
+            receta.ingredientes.some((ing) =>
+              ingredientesConGluten.some((gluten) =>
+                ing.nombre.toLowerCase().includes(gluten)
+              )
+            )
+          ) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+    },
+  },
+  created() {
+    this.setupAuthListener();
+  },
+  beforeUnmount() {
+    if (this.authListener) {
+      this.authListener();
     }
   },
   methods: {
-    agregarIngredientes() {
-      if (this.ingredienteActual.trim()) {
-        this.ingredientes.push(this.ingredienteActual.trim());
-        this.ingredienteActual = '';
+    setupAuthListener() {
+      const auth = getAuth();
+      this.authListener = onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          this.isAuthenticated = true;
+          this.userDisplayName = user.displayName || "Usuario";
+          this.userPhoto = user.photoURL;
+
+          if (!user.displayName) {
+            const db = getFirestore();
+            const userDoc = await getDoc(doc(db, "users", user.uid));
+            if (userDoc.exists()) {
+              this.userDisplayName = userDoc.data().name;
+            }
+          }
+        } else {
+          this.isAuthenticated = false;
+          this.userDisplayName = "";
+          this.userPhoto = "";
+        }
+      });
+    },
+    toggleDropdown() {
+      this.dropdownOpen = !this.dropdownOpen;
+    },
+    async handleLogout() {
+      try {
+        const auth = getAuth();
+        await signOut(auth);
+        this.dropdownOpen = false;
+        if (this.$route.path !== "/") {
+          this.$router.push("/");
+        }
+      } catch (error) {
+        console.error("Error al cerrar sesión:", error);
+      }
+    },
+    redirectToLogin() {
+      this.$router.push("/login");
+    },
+    async buscarRecetas() {
+      this.carga = true;
+      this.error = null;
+
+      try {
+        const recetasEncontradas = await api.buscarRecetasPorIngrediente(
+          this.ingredientes
+        );
+        this.recetas = recetasEncontradas;
+      } catch (error) {
+        console.error("Error al buscar recetas:", error);
+        this.error =
+          "Ocurrió un error al buscar recetas. Por favor intenta nuevamente.";
+      } finally {
+        this.carga = false;
+      }
+    },
+    handleKeyPress(event) {
+      if (event.key === "Enter" || event.key === ",") {
+        event.preventDefault();
+        this.agregarIngrediente();
+      }
+    },
+    agregarIngrediente() {
+      const ingrediente = this.ingredienteActual.trim();
+      if (ingrediente && !this.ingredientes.includes(ingrediente)) {
+        this.ingredientes.push(ingrediente);
+        this.ingredienteActual = "";
       }
     },
     removerIngredientes(index) {
       this.ingredientes.splice(index, 1);
     },
-    async buscarRecetas() {
-      if (this.ingredientes.length === 0) return;
-      
-      this.carga = true;
-      this.error = null;
-      
-      try {
-        this.recetas = await api.buscarRecetasPorIngrediente(this.ingredientes);
-      } catch (error) {
-        this.error = "Error al buscar recetas. Intenta nuevamente.";
-        console.error(error);
-      } finally {
-        this.carga = false;
+    addPopularIngredient(ingredient) {
+      if (!this.ingredientes.includes(ingredient)) {
+        this.ingredientes.push(ingredient);
+        const button = event.target.closest(".ingredient-pill");
+        if (button) {
+          button.classList.add("added");
+          setTimeout(() => button.classList.remove("added"), 300);
+        }
       }
     },
-    handleKeyPress(e) {
-      if (e.key === 'Enter' && this.ingredienteActual.trim()) {
-        this.agregarIngredientes();
-      }
-    }
-  }
+    getIngredientIcon(ingredient) {
+      const icons = {
+        Tomate: "🍅",
+        Cebolla: "🧅",
+        Ajo: "🧄",
+        Pasta: "🍝",
+        Queso: "🧀",
+        Pollo: "🍗",
+        Arroz: "🍚",
+        Huevo: "🥚",
+        Leche: "🥛",
+        Pan: "🍞",
+      };
+      return icons[ingredient] || "🌿";
+    },
+  },
 };
 </script>
 
@@ -654,6 +839,7 @@ body {
   height: 70px;
   display: flex;
   align-items: center;
+
   color: white;
 }
 
@@ -673,9 +859,180 @@ body {
   color: var(--primary);
 }
 
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+.login-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.login-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Efecto de hover sofisticado */
+.login-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.login-btn:hover::after {
+  left: 100%;
+}
+
+/* Para móviles */
+@media (max-width: 768px) {
+  .login-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .login-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.user-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.user-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.user-btn svg.dropdown-open {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 1000;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+  color: #ff9f1c;
+}
+
+.dropdown-item svg {
+  color: #666;
+}
+
+.dropdown-item:hover svg {
+  color: #ff9f1c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .user-name {
+    display: none;
+  }
+
+  .user-btn {
+    padding: 6px;
+  }
+
+  .dropdown-menu {
+    right: -10px;
+  }
+}
+
 .main-nav {
   display: flex;
   gap: 32px;
+  align-items: center;
+  height: 100%;
 }
 
 .nav-link {
@@ -1085,13 +1442,35 @@ body {
   text-decoration: none;
   transition: all 0.3s ease;
   border: 1px solid rgba(255, 159, 28, 0.15);
+  cursor: pointer;
+  margin: 2px;
+  border: none;
+  outline: none;
 }
 
 .ingredient-pill:hover {
   background: #ff9f1c;
   color: white;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(255, 159, 28, 0.2);
+}
+
+.ingredient-pill.added {
+  animation: pulse 0.3s ease;
+  background: #4caf50;
+  color: white;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .pill-icon {
@@ -1824,110 +2203,203 @@ body {
    resultados */
 /* Sección de recetas */
 .recipes-section {
-  margin-top: 60px;
+  padding: 60px 0 60px 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 249, 240, 0.95) 0%,
+    rgba(255, 243, 230, 0.9) 100%
+  );
+  position: relative;
+}
+.recipes-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    rgba(255, 159, 28, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  z-index: 0;
+}
+
+.recipes-section .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section-title {
-  font-size: 28px;
+  font-size: 2.25rem;
   font-weight: 700;
-  margin-bottom: 24px;
+  margin-bottom: 2.5rem;
   color: #2a2a2a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
+.section-title .results-count {
+  color: #ff9f1c;
+  font-size: 2.5rem;
+}
+
+/* Grid de recetas */
 .recipes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
-  margin-top: 20px;
+  gap: 30px;
 }
 
+/* Tarjeta de receta */
 .recipe-card {
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .recipe-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
 }
 
 .recipe-image {
-  height: 200px;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.recipe-card:hover .recipe-image {
+  transform: scale(1.05);
+}
+
+.recipe-badges {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.badge-time,
+.badge-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a4a4a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+}
+
+.badge-time svg,
+.badge-rating svg {
+  color: #ff9f1c;
+  flex-shrink: 0;
 }
 
 .recipe-content {
-  padding: 20px;
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-header {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .recipe-title {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
   color: #2a2a2a;
+  margin: 0;
+  flex: 1;
 }
 
-.recipe-meta {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.recipe-stat {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
+.recipe-difficulty {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #f5f5f5;
   color: #6a6a6a;
-}
-
-.recipe-stat svg {
-  color: #ff9f1c;
+  text-transform: capitalize;
 }
 
 .recipe-ingredients {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .recipe-ingredients h4 {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: #4a4a4a;
 }
 
 .recipe-ingredients ul {
   list-style: none;
-  padding-left: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .recipe-ingredients li {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #6a6a6a;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   padding-left: 16px;
   position: relative;
+  line-height: 1.5;
 }
 
 .recipe-ingredients li::before {
-  content: "•";
+  content: "";
   position: absolute;
   left: 0;
-  color: #ff9f1c;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  background: #ff9f1c;
+  border-radius: 50%;
 }
 
 .view-recipe-btn {
-  width: 100%;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 12px;
   background: #ff9f1c;
   color: white;
   border: none;
-  border-radius: 6px;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -1935,58 +2407,225 @@ body {
 
 .view-recipe-btn:hover {
   background: #e78c0e;
+  transform: translateY(-2px);
 }
 
-.error-message {
-  color: #ff4444;
-  margin-top: 16px;
-  text-align: center;
-  font-size: 14px;
+.view-recipe-btn svg {
+  transition: transform 0.3s ease;
 }
 
-/* Responsive Styles */
-@media (max-width: 992px) {
-  .recipe-grid {
-    grid-template-columns: repeat(2, 1fr);
+.view-recipe-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Estado de carga */
+.loading-recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.loading-card {
+  background: white;
+  border-radius: 12px;
+  height: 380px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
   }
-
-  .featured-content,
-  .join-container {
-    grid-template-columns: 1fr;
+  100% {
+    transform: translateX(100%);
   }
 }
 
+/* Responsive */
 @media (max-width: 768px) {
-  .recipe-grid {
-    grid-template-columns: 1fr;
+  .section-title {
+    font-size: 1.75rem;
   }
 
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
+  .section-title .results-count {
+    font-size: 2rem;
   }
 
-  .nav-link {
-    display: none;
+  .recipes-grid {
+    gap: 20px;
   }
 
-  .header-container {
-    justify-content: space-between;
+  .recipe-content {
+    padding: 20px;
   }
 }
 
-@media (max-width: 576px) {
-  .footer-container {
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  .recipes-section {
+    padding: 60px 0;
   }
 
-  .copyright {
+  .section-title {
+    font-size: 1.5rem;
     flex-direction: column;
-    gap: 10px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 4px;
   }
 
-  .hero-title {
-    font-size: 36px;
+  .recipe-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .recipe-difficulty {
+    align-self: flex-start;
+  }
+}
+/* Estilos para el mensaje de no resultados */
+.no-results-container {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.no-results-illustration {
+  margin-bottom: 30px;
+}
+
+.no-results-illustration svg {
+  opacity: 0.7;
+}
+
+.no-results-title {
+  font-size: 1.5rem;
+  color: #2a2a2a;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.no-results-message {
+  font-size: 1rem;
+  color: #6a6a6a;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.no-results-message strong {
+  color: #2a2a2a;
+  font-weight: 600;
+}
+
+.no-results-suggestions {
+  background: #fff8ee;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.no-results-suggestions p {
+  font-weight: 600;
+  color: #ff9f1c;
+  margin-bottom: 10px;
+}
+
+.no-results-suggestions ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.no-results-suggestions li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  color: #6a6a6a;
+}
+
+.no-results-suggestions li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: #ff9f1c;
+  border-radius: 50%;
+}
+
+.no-results-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #ff9f1c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.no-results-button:hover {
+  background: #e78c0e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 159, 28, 0.2);
+}
+
+.no-results-button:active {
+  transform: translateY(0);
+}
+
+/* Animación para el mensaje */
+.no-results-container {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .no-results-container {
+    padding: 40px 20px;
+  }
+
+  .no-results-title {
+    font-size: 1.25rem;
+  }
+
+  .no-results-message {
+    font-size: 0.9375rem;
   }
 }
 </style>

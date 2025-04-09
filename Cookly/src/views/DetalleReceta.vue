@@ -1,211 +1,777 @@
 <template>
-    <div class="cont-detalle-receta">
-      <div class="encabezado-receta">
-        <button class="boton-volver" @click="$router.go(-1)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <div class="recipe-detail-container">
+    <!-- Header con navegación -->
+    <header class="recipe-header">
+      <nav class="recipe-nav">
+        <button class="back-button" @click="$router.go(-1)">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
-          Volver
+          <span>Volver al listado</span>
         </button>
-        <h1 class="receta-titulo">{{ receta.nombre }}</h1>
-        <div class="meta-receta">
-          <span class="meta-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            {{ receta.duracion }}
-          </span>
-          <span class="meta-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-            </svg>
-            {{ receta.valoracion }}
-          </span>
-          <span class="meta-item">{{ receta.dificultad }}</span>
-          <span class="meta-item">{{ receta.nacionalidad }}</span>
+      </nav>
+
+      <!-- Información principal de la receta -->
+      <div class="recipe-hero">
+        <div class="recipe-meta-container">
+          <div class="recipe-badge">{{ receta.nacionalidad }}</div>
+          <h1 class="recipe-title">{{ receta.nombre }}</h1>
+
+          <div class="recipe-meta-grid">
+            <div class="meta-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <span class="meta-label">Tiempo</span>
+                <span class="meta-value">{{ receta.duracion }}</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                ></path>
+              </svg>
+              <div>
+                <span class="meta-label">Dificultad</span>
+                <span class="meta-value">{{ receta.dificultad }}</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                ></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+              <div>
+                <span class="meta-label">Valoración</span>
+                <span class="meta-value">{{ receta.valoracion }}/5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen como fondo del hero -->
+        <div class="recipe-image-container">
+          <img :src="receta.imagen" :alt="receta.nombre" class="recipe-image" />
         </div>
       </div>
-  
-      <div class="receta-contenido">
-        <div class="cont-receta-imagen">
-          <img :src="receta.imagen" :alt="receta.nombre" class="receta-imagen" />
-        </div>
-  
-        <div class="detalles-receta">
-          <div class="seccion-ingredientes">
-            <h2>Ingredientes</h2>
-            <ul class="lista-ingredientes">
-              <li v-for="(ingredient, index) in receta.ingredientes" :key="index">
-                {{ ingredient.nombre }} - {{ ingredient.cantidad }}
-              </li>
-            </ul>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="recipe-content">
+      <div class="recipe-columns">
+        <!-- Columna de ingredientes -->
+        <section class="ingredients-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2 2V6l-3-4z"
+                ></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              Ingredientes
+            </h2>
+            <p class="serving-size">
+              Para {{ receta.porciones || "4" }} personas
+            </p>
           </div>
-  
-          <div class="seccion-instrucciones">
-            <h2>Preparación</h2>
-            <ol class="lista-instrucciones">
-              <li v-for="(step, index) in receta.pasos" :key="index">
-                {{ step }}
-              </li>
-            </ol>
+
+          <div class="ingredients-table">
+            <div class="table-header">
+              <div class="header-cell quantity">Cantidad</div>
+              <div class="header-cell ingredient">Ingrediente</div>
+            </div>
+            <div class="table-body">
+              <div
+                v-for="(ingredient, index) in receta.ingredientes"
+                :key="index"
+                class="table-row"
+              >
+                <div class="cell quantity">{{ ingredient.cantidad }}</div>
+                <div class="cell ingredient">{{ ingredient.nombre }}</div>
+              </div>
+            </div>
           </div>
-        </div>
+
+          <button class="save-recipe-button">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+              ></path>
+            </svg>
+            Guardar receta
+          </button>
+        </section>
+
+        <!-- Columna de instrucciones -->
+        <section class="instructions-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2 2V8z"
+                ></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              Preparación
+            </h2>
+          </div>
+
+          <ol class="instructions-list">
+            <li
+              v-for="(step, index) in receta.pasos"
+              :key="index"
+              class="instruction-step"
+            >
+              <div class="step-number">{{ index + 1 }}</div>
+              <div class="step-content">
+                <p class="step-text">{{ step }}</p>
+                <ul class="step-points">
+                  <li
+                    v-for="(point, pointIndex) in getPointsFromStep(step)"
+                    :key="pointIndex"
+                    class="point-item"
+                  >
+                    {{ point }}
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="recipe-notes">
+            <h3 class="notes-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 20h9"></path>
+                <path
+                  d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+                ></path>
+              </svg>
+              Notas del chef
+            </h3>
+            <p class="notes-content">
+              Puedes añadir un toque de limón al final para realzar los sabores.
+              Sirve caliente.
+            </p>
+          </div>
+        </section>
       </div>
-    </div>
-  </template>
-  
-  <script>
-  import api from '@/services/api';
-  
-  export default {
-    name: 'RecipeDetail',
-    data() {
-      return {
-        receta: {},
-        loading: true,
-        error: null
-      }
+    </main>
+
+    <!-- Footer con acciones -->
+    <footer class="recipe-actions">
+      <button class="action-button print-button">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path
+            d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+          ></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Imprimir
+      </button>
+      <button class="action-button share-button">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        Compartir
+      </button>
+    </footer>
+  </div>
+</template>
+
+<script>
+import api from "@/services/api";
+
+export default {
+  name: "RecipeDetail",
+  data() {
+    return {
+      receta: {},
+      loading: true,
+      error: null,
+    };
+  },
+  methods: {
+    getPointsFromStep(step) {
+      // Dividir el paso en puntos usando algún delimitador (como - o •)
+      if (!step) return [];
+      return step.split("-").filter((point) => point.trim().length > 0);
     },
-    async created() {
-      try {
-        const recetaId = this.$route.params.id;
-        const todasRecetas = await api.obtenerRecetas();
-        this.receta = todasRecetas.find(r => r.id == recetaId) || {};
-        
-        if (!this.receta.id) {
-          this.error = 'Receta no encontrada';
-        }
-      } catch (error) {
-        this.error = 'Error al cargar la receta';
-        console.error(error);
-      } finally {
-        this.loading = false;
+  },
+  async created() {
+    try {
+      const recetaId = this.$route.params.id;
+      const todasRecetas = await api.obtenerRecetas();
+      this.receta = todasRecetas.find((r) => r.id == recetaId) || {};
+
+      if (!this.receta.id) {
+        this.error = "Receta no encontrada";
       }
+    } catch (error) {
+      this.error = "Error al cargar la receta";
+      console.error(error);
+    } finally {
+      this.loading = false;
     }
+  },
+};
+</script>
+
+<style scoped>
+/* Variables de diseño */
+:root {
+  --primary-color: #ff6b6b;
+  --secondary-color: #4ecdc4;
+  --accent-color: #ff9f1c;
+  --dark-color: #2a2a2a;
+  --light-color: #f7fff7;
+  --gray-color: #6a6a6a;
+  --light-gray: #f0f0f0;
+  --lighter-gray: #f8f8f8;
+  --border-radius: 12px;
+  --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+}
+
+/* Estilos base */
+.recipe-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+/* Header y navegación */
+.recipe-header {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.recipe-nav {
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 16px 10px 12px;
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.back-button:hover {
+  background: white;
+  transform: translateX(-4px);
+}
+
+.back-button svg {
+  stroke-width: 2.5;
+}
+
+/* Hero section */
+.recipe-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+}
+
+.recipe-meta-container {
+  background: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.recipe-badge {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.recipe-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: var(--dark-color);
+}
+
+.recipe-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta-item svg {
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.meta-label {
+  display: block;
+  font-size: 12px;
+  color: var(--gray-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.recipe-image-container {
+  position: relative;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Contenido principal */
+.recipe-content {
+  padding: 0 20px;
+}
+
+.recipe-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+
+/* Sección de ingredientes */
+.ingredients-section {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: var(--box-shadow);
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+
+.section-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--light-gray);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.section-title svg {
+  color: var(--accent-color);
+}
+
+.serving-size {
+  color: var(--gray-color);
+  font-size: 14px;
+}
+
+/* Tabla de ingredientes */
+.ingredients-table {
+  margin-bottom: 24px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  border: 1px solid var(--light-gray);
+}
+
+.table-header {
+  display: flex;
+  background: var(--lighter-gray);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--gray-color);
+}
+
+.header-cell {
+  padding: 12px 16px;
+}
+
+.header-cell.quantity {
+  width: 120px;
+  border-right: 1px solid var(--light-gray);
+}
+
+.header-cell.ingredient {
+  flex: 1;
+}
+
+.table-body {
+  background: white;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.cell {
+  padding: 12px 16px;
+}
+
+.cell.quantity {
+  width: 120px;
+  border-right: 1px solid var(--light-gray);
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.cell.ingredient {
+  flex: 1;
+}
+
+.save-recipe-button {
+  width: 100%;
+  background: #fac881;
+  color: black;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.save-recipe-button:hover {
+  background: #ff9f1c;
+  transform: translateY(-2px);
+}
+
+/* Sección de instrucciones */
+.instructions-section {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: var(--box-shadow);
+}
+
+.instructions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  counter-reset: step-counter;
+}
+
+.instruction-step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  counter-increment: step-counter;
+  position: relative;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.step-content {
+  padding-top: 4px;
+  flex: 1;
+}
+
+.step-text {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.step-points {
+  list-style-type: none;
+  padding-left: 0;
+  margin-top: 8px;
+}
+
+.point-item {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.point-item::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+  font-size: 1.2em;
+}
+
+.recipe-notes {
+  background: #fff9f0;
+  border-left: 4px solid var(--accent-color);
+  padding: 16px 20px;
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+.notes-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--dark-color);
+}
+
+.notes-title svg {
+  color: var(--accent-color);
+}
+
+.notes-content {
+  color: var(--gray-color);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Footer de acciones */
+.recipe-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 0;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid var(--light-gray);
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.action-button:hover {
+  background: var(--light-gray);
+}
+
+.action-button svg {
+  color: var(--gray-color);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .recipe-hero {
+    grid-template-columns: 1fr;
   }
-  </script>
-  
-  <style scoped>
-  .cont-detalle-receta {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
+
+  .recipe-meta-container {
+    order: 2;
+    padding: 30px 20px;
   }
-  
-  .boton-volver {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: none;
-    border: none;
-    color: #ff9f1c;
-    font-size: 16px;
-    cursor: pointer;
-    margin-bottom: 20px;
-    padding: 8px 0;
+
+  .recipe-image-container {
+    order: 1;
+    height: 300px;
   }
-  
-  .encabezado-receta {
-    margin-bottom: 40px;
-  }
-  
-  .receta-titulo {
-    font-size: 36px;
-    font-weight: 700;
-    color: #2a2a2a;
-    margin-bottom: 16px;
-  }
-  
-  .meta-receta {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  
-  .meta-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 16px;
-    color: #6a6a6a;
-  }
-  
-  .meta-item svg {
-    color: #ff9f1c;
-  }
-  
-  .receta-contenido {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  
-  .cont-receta-imagen {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    height: 400px;
-  }
-  
-  .receta-imagen {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  
-  .detalles-receta {
-    display: flex;
-    flex-direction: column;
+
+  .recipe-columns {
+    grid-template-columns: 1fr;
     gap: 30px;
   }
-  
-  .seccion-ingredientes, .seccion-instrucciones {
-    background: white;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  .ingredients-section {
+    position: static;
   }
-  
-  h2 {
-    font-size: 24px;
-    font-weight: 600;
-    color: #2a2a2a;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #ff9f1c;
+}
+
+@media (max-width: 768px) {
+  .recipe-title {
+    font-size: 2rem;
   }
-  
-  .lista-ingredientes {
-    list-style: none;
-    padding-left: 0;
+
+  .recipe-meta-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .lista-ingredientes li {
-    padding: 8px 0;
-    border-bottom: 1px solid #f0f0f0;
-    display: flex;
-    justify-content: space-between;
+
+  .recipe-actions {
+    flex-direction: column;
+    align-items: center;
   }
-  
-  .lista-instrucciones {
-    padding-left: 20px;
+
+  .action-button {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
   }
-  
-  .lista-instrucciones li {
-    margin-bottom: 12px;
-    line-height: 1.6;
+
+  .header-cell.quantity,
+  .cell.quantity {
+    width: 100px;
   }
-  
-  @media (max-width: 768px) {
-    .receta-contenido {
-      grid-template-columns: 1fr;
-    }
-    
-    .receta-titulo {
-      font-size: 28px;
-    }
-  }
-  </style>
+}
+</style>

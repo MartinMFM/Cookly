@@ -28,7 +28,7 @@
     "duracion": "30 minutos",
     "vegana": false,
     "vegetariana": true,
-    "imagen": "https://ejemplo.com/tortilla-papas.jpg",
+    "imagen": "https://resizer.glanacion.com/resizer/v2/tortilla-de-OGZW2PTYC5G6BESKCCDVFU3SDA.jpg?auth=3fba4327702c5439286db1f399c437a61c2c77afba59e23816800e6ceb27e85f&width=1280&height=854&quality=70&smart=true",
     "pasos": [
       "Pelar y cortar las papas en rodajas finas.",
       "Freír las papas en aceite de oliva hasta que estén tiernas.",
@@ -81,7 +81,7 @@
     "duracion": "20 minutos",
     "vegana": false,
     "vegetariana": false,
-    "imagen": "https://ejemplo.com/ensalada-cesar.jpg",
+    "imagen": "https://newmansown.com/wp-content/uploads/2022/03/Caesar-salad-with-croutons.jpg",
     "pasos": [
       "Lavar y cortar la lechuga romana.",
       "Cortar el pollo asado en tiras.",
@@ -103,5 +103,192 @@
     "tiempo_coccion": "10 minutos",
     "alergenos": ["gluten", "lácteos"],
     "notas": "Se puede sustituir el pollo por tofu para una versión vegetariana."
-  }
+  },
+  {
+    "id": 3,
+    "nombre": "Pasta Carbonara",
+    "ingredientes": [
+      {
+        "nombre": "spaghetti",
+        "cantidad": "400 g"
+      },
+      {
+        "nombre": "panceta",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "huevos",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "queso pecorino",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "pimienta negra",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      }
+    ],
+    "nacionalidad": "Italiana",
+    "duracion": "25 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/recipe-image-legacy-id-1001491_11-2e0fa5c.jpg",
+    "pasos": [
+      "Cocinar la pasta en agua con sal al dente.",
+      "Freír la panceta hasta que esté crujiente.",
+      "Batir los huevos con el queso pecorino rallado.",
+      "Escurrir la pasta y mezclar inmediatamente con la panceta y su grasa.",
+      "Retirar del fuego y agregar la mezcla de huevo, revolviendo rápidamente.",
+      "Servir con pimienta negra recién molida."
+    ],
+    "url": "https://ejemplo.com/receta/pasta-carbonara",
+    "dificultad": "Media",
+    "tipo_comida": "Principal",
+    "calorias": 550,
+    "etiquetas": ["clásica", "cremosa", "sabrosa"],
+    "ocasion": ["cena", "especial"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["olla", "sartén", "batidor"],
+    "valoracion": 4.8,
+    "veces_preparada": 1800,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": ["huevos", "gluten", "lácteos"],
+    "notas": "No usar crema para una auténtica carbonara."
+  },
+  {
+    "id": 4,
+    "nombre": "Brownie de Chocolate",
+    "ingredientes": [
+      {
+        "nombre": "chocolate negro",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "mantequilla",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "huevos",
+        "cantidad": "3 unidades"
+      },
+      {
+        "nombre": "azúcar",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "harina",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "nueces",
+        "cantidad": "100 g (opcional)"
+      }
+    ],
+    "nacionalidad": "Estadounidense",
+    "duracion": "45 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://images.aws.nestle.recipes/original/2024_10_28T12_26_14_badun_images.badun.es_42c16b87405b_brownie_de_chocolate_con_leche.jpg",
+    "pasos": [
+      "Precalentar el horno a 180°C y engrasar un molde cuadrado.",
+      "Derretir el chocolate con la mantequilla a baño María.",
+      "Batir los huevos con el azúcar hasta que doblen su volumen.",
+      "Incorporar la mezcla de chocolate derretido.",
+      "Agregar la harina tamizada y mezclar suavemente.",
+      "Añadir las nueces picadas (opcional).",
+      "Hornear por 25-30 minutos hasta que esté firme por fuera pero húmedo por dentro.",
+      "Dejar enfriar antes de cortar."
+    ],
+    "url": "https://ejemplo.com/receta/brownie-chocolate",
+    "dificultad": "Media",
+    "tipo_comida": "Postre",
+    "calorias": 450,
+    "etiquetas": ["chocolate", "dulce", "clásico"],
+    "ocasion": ["postre", "merienda"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["molde", "batidora", "cuenco"],
+    "valoracion": 4.7,
+    "veces_preparada": 3200,
+    "tiempo_preparacion": "15 minutos",
+    "tiempo_coccion": "30 minutos",
+    "alergenos": ["huevos", "gluten", "lácteos", "frutos secos"],
+    "notas": "Para un brownie más esponjoso, hornear 5 minutos más."
+  },
+  {
+    "id": 5,
+    "nombre": "Pad Thai",
+    "ingredientes": [
+      {
+        "nombre": "fideos de arroz",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "tofu",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "gambas",
+        "cantidad": "100 g (opcional)"
+      },
+      {
+        "nombre": "huevo",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "brotes de soja",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "cebollino",
+        "cantidad": "3 tallos"
+      },
+      {
+        "nombre": "salsa de tamarindo",
+        "cantidad": "3 cucharadas"
+      },
+      {
+        "nombre": "maní tostado",
+        "cantidad": "50 g"
+      },
+      {
+        "nombre": "lima",
+        "cantidad": "1 unidad"
+      }
+    ],
+    "nacionalidad": "Tailandesa",
+    "duracion": "35 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://www.recipetineats.com/wp-content/uploads/2020/01/Chicken-Pad-Thai_9-SQ.jpg",
+    "pasos": [
+      "Hidratar los fideos de arroz en agua tibia por 15 minutos.",
+      "Cortar el tofu en cubos y dorar en un wok con aceite.",
+      "Agregar las gambas (si se usan) y cocinar hasta que cambien de color.",
+      "Empujar los ingredientes a un lado y freír el huevo batido.",
+      "Añadir los fideos escurridos y la salsa de tamarindo.",
+      "Incorporar los brotes de soja y mezclar bien.",
+      "Servir con maní triturado, cebollino picado y gajos de lima."
+    ],
+    "url": "https://ejemplo.com/receta/pad-thai",
+    "dificultad": "Media",
+    "tipo_comida": "Principal",
+    "calorias": 480,
+    "etiquetas": ["asiática", "sabrosa", "fideos"],
+    "ocasion": ["cena", "especial"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["wok", "espátula", "cuenco"],
+    "valoracion": 4.6,
+    "veces_preparada": 1400,
+    "tiempo_preparacion": "20 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": ["huevos", "mariscos", "frutos secos", "soja"],
+    "notas": "Para versión vegana, omitir huevo y gambas, usar más tofu."
+  },
+  {}
 ]
