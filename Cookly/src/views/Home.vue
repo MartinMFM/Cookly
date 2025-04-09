@@ -283,7 +283,7 @@
             </div>
           </div>
 
-          <!-- Popular Ingredients mejorado -->
+          <!-- Popular Ingredients -->
           <div class="popular-ingredients">
             <div class="popular-header">
               <span class="popular-label">Ingredientes populares:</span>
@@ -625,7 +625,7 @@ export default {
         "Pan",
       ],
       filters: {
-        vegetariano: true,
+        vegetariano: false,
         vegano: false,
         sinGluten: false,
       },

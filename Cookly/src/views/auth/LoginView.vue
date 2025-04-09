@@ -2,62 +2,51 @@
   <div class="auth-container">
     <div class="auth-card">
       <h1 class="auth-title">INICIO DE SESIÓN</h1>
-
+      
       <form @submit.prevent="handleLogin" class="auth-form">
         <div class="form-group">
           <label for="email">Correo Electrónico</label>
-          <input
-            type="email"
-            id="email"
-            v-model="loginForm.email"
+          <input 
+            type="email" 
+            id="email" 
+            v-model="loginForm.email" 
             placeholder="Ingresa tu correo"
             required
-            :class="{ 'input-error': errors.email }"
-            @input="clearError('email')"
           />
-          <span v-if="errors.email" class="field-error">{{
-            errors.email
-          }}</span>
         </div>
-
+        
         <div class="form-group">
           <label for="password">Contraseña</label>
           <div class="password-input-wrapper">
-            <input
+            <input 
               :type="showPassword ? 'text' : 'password'"
-              id="password"
-              v-model="loginForm.password"
+              id="password" 
+              v-model="loginForm.password" 
               placeholder="Ingresa tu contraseña"
               required
-              :class="{ 'input-error': errors.password }"
-              @input="clearError('password')"
             />
             <span class="password-toggle" @click="showPassword = !showPassword">
               <i v-if="showPassword" class="fas fa-eye-slash"></i>
               <i v-else class="fas fa-eye"></i>
             </span>
           </div>
-          <span v-if="errors.password" class="field-error">{{
-            errors.password
-          }}</span>
         </div>
-
-        <div v-if="authError" class="error-message">
-          <i class="fas fa-exclamation-circle"></i>
-          {{ authError }}
+        
+        <div v-if="authStore.error" class="error-message">
+          {{ authStore.error }}
         </div>
-
-        <button type="submit" class="auth-button" :disabled="loading">
-          <span v-if="!loading">Iniciar Sesión</span>
-          <span v-else>
-            <i class="fas fa-spinner fa-spin"></i> Procesando...
-          </span>
+        
+        <button 
+          type="submit" 
+          class="auth-button"
+          :disabled="authStore.loading"
+        >
+          <span v-if="!authStore.loading">Iniciar Sesión</span>
+          <span v-else>Procesando...</span>
         </button>
-
+        
         <div class="auth-links">
-          <router-link to="/register"
-            >¿No tienes cuenta? Regístrate</router-link
-          >
+          <router-link to="/register">¿No tienes cuenta? Regístrate</router-link>
           <router-link to="/forgot-password">Recuperar Contraseña</router-link>
         </div>
       </form>
@@ -66,113 +55,36 @@
 </template>
 
 <script>
-import { useAuthStore } from "@/stores/auth";
-import { mapStores } from "pinia";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { useAuthStore } from '@/stores/auth';
+import { mapStores } from 'pinia';
 
 export default {
-  name: "LoginView",
+  name: 'LoginView',
   data() {
     return {
       loginForm: {
-        email: "",
-        password: "",
+        email: '',
+        password: ''
       },
-      showPassword: false,
-      loading: false,
-      authError: "",
-      errors: {
-        email: "",
-        password: "",
-      },
-    };
+      showPassword: false
+    }
   },
   computed: {
-    ...mapStores(useAuthStore),
+    ...mapStores(useAuthStore)
   },
   methods: {
     async handleLogin() {
-      // Validación básica del formulario
-      if (!this.validateForm()) return;
-
-      this.loading = true;
-      this.authError = "";
-
       try {
-        const auth = getAuth();
-        await signInWithEmailAndPassword(
-          auth,
-          this.loginForm.email,
-          this.loginForm.password
-        );
-
-        // Si es exitoso, redirigir
-        this.$router.push("/");
+        const success = await this.authStore.login(this.loginForm);
+        if (success) {
+          this.$router.push('/');
+        }
       } catch (error) {
-        this.handleAuthError(error);
-      } finally {
-        this.loading = false;
+        console.error('Error de autenticación:', error);
       }
-    },
-
-    validateForm() {
-      let isValid = true;
-      this.errors = { email: "", password: "" };
-
-      if (!this.loginForm.email) {
-        this.errors.email = "El correo electrónico es requerido";
-        isValid = false;
-      } else if (!/\S+@\S+\.\S+/.test(this.loginForm.email)) {
-        this.errors.email = "Ingresa un correo electrónico válido";
-        isValid = false;
-      }
-
-      if (!this.loginForm.password) {
-        this.errors.password = "La contraseña es requerida";
-        isValid = false;
-      } else if (this.loginForm.password.length < 6) {
-        this.errors.password = "La contraseña debe tener al menos 6 caracteres";
-        isValid = false;
-      }
-
-      return isValid;
-    },
-
-    handleAuthError(error) {
-      switch (error.code) {
-        case "auth/invalid-email":
-          this.errors.email = "Ingresa un correo electrónico válido";
-          break;
-        case "auth/user-disabled":
-          this.authError = "Esta cuenta ha sido deshabilitada";
-          break;
-        case "auth/user-not-found":
-          this.authError = "No existe una cuenta con este correo";
-          break;
-        case "auth/wrong-password":
-          this.authError = "Correo o contraseña incorrectos";
-          break;
-        case "auth/too-many-requests":
-          this.authError =
-            "Demasiados intentos fallidos. Intenta más tarde o restablece tu contraseña";
-          break;
-        case "auth/network-request-failed":
-          this.authError = "Error de conexión. Verifica tu internet";
-          break;
-        default:
-          this.authError = "Error al iniciar sesión. Intenta nuevamente";
-          console.error("Error de autenticación:", error);
-      }
-    },
-
-    clearError(field) {
-      this.errors[field] = "";
-      if (field === "email" || field === "password") {
-        this.authError = "";
-      }
-    },
-  },
-};
+    }
+  }
+}
 </script>
 
 <style scoped>
@@ -311,7 +223,7 @@ export default {
 
 .password-input-wrapper {
   position: relative;
-  width: 100%; /* Asegura que el ancho sea igual al del input de correo */
+  width: 100%; 
 }
 
 .password-input-wrapper input {

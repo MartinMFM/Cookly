@@ -2,87 +2,95 @@
   <div class="auth-container">
     <div class="auth-card">
       <h1 class="auth-title">REGISTRAR</h1>
+      
+      <form @submit.prevent="handleRegister" class="auth-form">
+        <div class="form-group">
+          <label for="name">Nombre</label>
+          <input 
+            type="text" 
+            id="name" 
+            v-model="registerForm.name" 
+            placeholder="Ingresa tu nombre completo"
+            required
+          />
+        </div>
         
-        <form @submit.prevent="handleRegister" class="auth-form">
-          <div class="form-group">
-            <label for="name">Nombre</label>
+        <div class="form-group">
+          <label for="email">Correo Electrónico</label>
+          <input 
+            type="email" 
+            id="email" 
+            v-model="registerForm.email" 
+            placeholder="Ingresa tu correo"
+            required
+          />
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <div class="password-input-wrapper">
             <input 
-              type="text" 
-              id="name" 
-              v-model="registerForm.name" 
-              placeholder="Ingresa tu nombre completo"
+              :type="showPassword ? 'text' : 'password'"
+              id="password" 
+              v-model="registerForm.password" 
+              placeholder="Crea una contraseña (mínimo 6 caracteres)"
               required
+              minlength="6"
             />
+            <span class="password-toggle" @click="showPassword = !showPassword">
+              <i v-if="showPassword" class="fas fa-eye-slash"></i>
+              <i v-else class="fas fa-eye"></i>
+            </span>
           </div>
-          
-          <div class="form-group">
-            <label for="email">Correo Electrónico</label>
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmPassword">Confirmar Contraseña</label>
+          <div class="password-input-wrapper">
             <input 
-              type="email" 
-              id="email" 
-              v-model="registerForm.email" 
-              placeholder="Ingresa tu correo"
+              :type="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword" 
+              v-model="registerForm.confirmPassword" 
+              placeholder="Confirma tu contraseña"
               required
+              minlength="6"
             />
+            <span class="password-toggle" @click="showConfirmPassword = !showConfirmPassword">
+              <i v-if="showConfirmPassword" class="fas fa-eye-slash"></i>
+              <i v-else class="fas fa-eye"></i>
+            </span>
           </div>
-          
-          <div class="form-group">
-            <label for="password">Contraseña</label>
-            <div class="password-input-wrapper">
-              <input 
-                :type="showPassword ? 'text' : 'password'"
-                id="password" 
-                v-model="registerForm.password" 
-                placeholder="Crea una contraseña (mínimo 6 caracteres)"
-                required
-                minlength="6"
-              />
-              <span class="password-toggle" @click="showPassword = !showPassword">
-                <i v-if="showPassword" class="fas fa-eye-slash"></i>
-                <i v-else class="fas fa-eye"></i>
-              </span>
-            </div>
-          </div>
-          
-          <div class="form-group">
-            <label for="confirmPassword">Confirmar Contraseña</label>
-            <div class="password-input-wrapper">
-              <input 
-                :type="showConfirmPassword ? 'text' : 'password'"
-                id="confirmPassword" 
-                v-model="registerForm.confirmPassword" 
-                placeholder="Confirma tu contraseña"
-                required
-                minlength="6"
-              />
-              <span class="password-toggle" @click="showConfirmPassword = !showConfirmPassword">
-                <i v-if="showConfirmPassword" class="fas fa-eye-slash"></i>
-                <i v-else class="fas fa-eye"></i>
-              </span>
-            </div>
-          </div>
-          
-          <div v-if="authStore.error" class="error-message">
-            {{ authStore.error }}
-          </div>
-          
-          <button 
-            type="submit" 
-            class="auth-button"
-            :disabled="authStore.loading"
-          >
-            <span v-if="!authStore.loading">Registrarse</span>
-            <span v-else>Creando cuenta...</span>
+        </div>
+        
+        <div v-if="authStore.error" class="error-message">
+          {{ authStore.error }}
+        </div>
+        
+        <div v-if="showVerificationMessage" class="verification-message">
+          <p>✅ Hemos enviado un correo de verificación a <strong>{{ registerForm.email }}</strong></p>
+          <p>Por favor revisa tu bandeja de entrada y haz clic en el enlace para verificar tu cuenta.</p>
+          <button type="button" class="resend-button" @click="resendVerificationEmail">
+            Reenviar correo de verificación
           </button>
-          
-          <div class="auth-links">
-            <router-link to="/login">¿Ya tienes cuenta? Inicia sesión</router-link>
-          </div>
-        </form>
-      </div>
+        </div>
+        
+        <button 
+          type="submit" 
+          class="auth-button"
+          :disabled="authStore.loading || showVerificationMessage"
+        >
+          <span v-if="!authStore.loading">Registrarse</span>
+          <span v-else>Creando cuenta...</span>
+        </button>
+        
+        <div class="auth-links">
+          <router-link to="/login">¿Ya tienes cuenta? Inicia sesión</router-link>
+        </div>
+      </form>
     </div>
-  </template>
-  
+  </div>
+</template>
+
 <script>
 import { useAuthStore } from '@/stores/auth';
 import { mapStores } from 'pinia';
@@ -98,7 +106,8 @@ export default {
         confirmPassword: ''
       },
       showPassword: false,
-      showConfirmPassword: false
+      showConfirmPassword: false,
+      showVerificationMessage: false
     }
   },
   computed: {
@@ -118,15 +127,28 @@ export default {
           password: this.registerForm.password
         });
         
-        this.$router.push('/');
+        this.showVerificationMessage = true;
+        this.authStore.error = null;
         
       } catch (error) {
         console.error('Error de registro:', error);
+      }
+    },
+    
+    async resendVerificationEmail() {
+      try {
+        await this.authStore.sendVerificationEmail();
+        this.authStore.error = null;
+        alert('Correo de verificación reenviado con éxito');
+      } catch (error) {
+        this.authStore.error = 'Error al reenviar el correo. Intenta nuevamente.';
+        console.error('Error al reenviar correo:', error);
       }
     }
   }
 }
 </script>
+
 
 <style scoped>
   .auth-container {
@@ -239,6 +261,7 @@ export default {
   .password-input-wrapper input {
     padding-right: 35px;
     width: 100%;
+    box-sizing: border-box;
   }
 
   .password-toggle {
@@ -259,6 +282,34 @@ export default {
     display: block;
     width: 20px;
     height: 20px;
+  }
+
+  .verification-message {
+  background-color: #f0f8ff;
+  border: 1px solid #d0e3ff;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  }
+
+  .verification-message p {
+    margin: 8px 0;
+    color: #2a2a2a;
+  }
+
+  .resend-button {
+    background: none;
+    border: none;
+    color: #ff9f1c;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .resend-button:hover {
+    color: #e78c0e;
   }
   
   @media (max-width: 480px) {
