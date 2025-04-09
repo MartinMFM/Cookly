@@ -47,7 +47,7 @@ app.get("/recetas/filtrar", (req, res) => {
       const ingredientesReceta = receta.ingredientes.map(
         (ing) => normalizarIngrediente(ing.nombre) // Normalizar ingredientes de la receta
       );
-      return ingredientesArray.every((ingrediente) =>
+      return ingredientesArray.some((ingrediente) =>
         ingredientesReceta.includes(ingrediente)
       );
     });
