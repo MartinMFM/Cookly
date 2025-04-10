@@ -70,6 +70,16 @@ export default {
       this.activeTab = this.recipes[0].tipo;
     }
   },
+  watch: {
+    recipes: {
+      immediate: true,
+      handler(newRecipes) {
+        if (newRecipes.length > 0 && !this.activeTab) {
+          this.activeTab = newRecipes[0].tipo; // Selecciona la primera pestaña si no hay una activa
+        }
+      },
+    },
+  },
   methods: {
     formatLabel(tipo) {
       const labels = {
@@ -124,7 +134,7 @@ export default {
 
 .recipes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
   margin-bottom: 20px;
 }

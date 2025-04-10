@@ -84,18 +84,6 @@
           </div>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <p class="copyright">© 2023 Cookly. Todos los derechos reservados.</p>
-        <div class="footer-lang">
-          <select class="lang-select">
-            <option value="es">Español</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-          </select>
-        </div>
-      </div>
     </div>
   </footer>
 </template>

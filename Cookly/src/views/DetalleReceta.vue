@@ -199,27 +199,28 @@
             </h2>
           </div>
 
-          <ol class="instructions-list">
-            <li
+          <div class="steps-container">
+            <div
               v-for="(step, index) in receta.pasos"
               :key="index"
-              class="instruction-step"
+              class="step-card"
+              :style="{ '--delay': index * 0.1 + 's' }"
             >
-              <div class="step-number">{{ index + 1 }}</div>
-              <div class="step-content">
-                <p class="step-text">{{ step }}</p>
-                <ul class="step-points">
-                  <li
-                    v-for="(point, pointIndex) in getPointsFromStep(step)"
-                    :key="pointIndex"
-                    class="point-item"
-                  >
-                    {{ point }}
-                  </li>
-                </ul>
+              <div class="step-header">
+                <div class="step-number">{{ index + 1 }}</div>
+                <h3 class="step-title">Paso {{ index + 1 }}</h3>
               </div>
-            </li>
-          </ol>
+              <div class="step-content">
+                <p
+                  v-for="(point, pointIndex) in getPointsFromStep(step)"
+                  :key="pointIndex"
+                  class="step-text"
+                >
+                  {{ point }}
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div class="recipe-notes">
             <h3 class="notes-title">
@@ -307,6 +308,9 @@ export default {
       loading: true,
       error: null,
     };
+  },
+  mounted() {
+    window.scrollTo(0, 0); // Desplaza la página al inicio (arriba)
   },
   methods: {
     getPointsFromStep(step) {
@@ -690,6 +694,135 @@ export default {
   left: 0;
   color: var(--accent-color);
   font-size: 1.2em;
+}
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.step-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid var(--accent-color);
+  transition: all 0.4s ease;
+  animation: fadeInUp 0.6s ease-out both;
+  animation-delay: var(--delay);
+  border: 1px solid #f1f0f0;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px dashed var(--light-gray);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--accent-color);
+  color: black;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(255, 159, 28, 0.3);
+}
+
+.step-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark-color);
+  margin: 0;
+}
+
+.step-content {
+  padding-left: 52px; /* Alineación con el número */
+}
+
+.step-text {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 20px;
+}
+
+.step-text:last-child {
+  margin-bottom: 0;
+}
+
+.step-text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-color);
+  border-radius: 50%;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .step-header {
+    gap: 12px;
+  }
+
+  .step-number {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .step-title {
+    font-size: 1rem;
+  }
+
+  .step-content {
+    padding-left: 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .step-card {
+    padding: 16px;
+  }
+
+  .step-content {
+    padding-left: 0;
+  }
+
+  .step-text {
+    padding-left: 24px;
+  }
+
+  .step-text::before {
+    top: 8px;
+  }
 }
 
 .recipe-notes {
