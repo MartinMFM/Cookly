@@ -564,5 +564,669 @@
     "tiempo_coccion": "15 minutos",
     "alergenos": ["lácteos", "gluten"],
     "notas": "Para versión vegana, usar quesos vegetales y crema de soya."
+  },
+  {
+    "id": 10,
+    "nombre": "Arroz con leche",
+    "ingredientes": [
+      { 
+        "nombre": "arroz", 
+        "cantidad": "1 taza" 
+      },
+      { 
+        "nombre": "agua", 
+        "cantidad": "2 tazas" 
+      },
+      { 
+        "nombre": "canela en rama", 
+        "cantidad": "1 pieza" 
+      },
+      { 
+        "nombre": "leche entera", 
+        "cantidad": "4 tazas" 
+      },
+      { 
+        "nombre": "leche condensada", 
+        "cantidad": "1 lata" 
+      },
+      { 
+        "nombre": "leche evaporada", 
+        "cantidad": "1 lata" 
+      },
+      { 
+        "nombre": "pasas", 
+        "cantidad": "1/4 taza" 
+      },
+      { 
+        "nombre": "canela en polvo", 
+        "cantidad": "al gusto" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "1 hora",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://www.bekiacocina.com/images/cocina/0000/96-h.jpg",
+    "pasos": [
+      "Cocer el arroz con el agua y la canela en rama hasta que esté suave.",
+      "Agregar la leche entera, evaporada y condensada, mezclando constantemente.",
+      "Cocinar a fuego bajo, revolviendo para evitar que se pegue.",
+      "Agregar las pasas y cocinar 10 minutos más.",
+      "Servir tibio o frío, espolvoreado con canela en polvo."
+    ],
+    "url": "https://ejemplo.com/receta/arroz-con-leche",
+    "dificultad": "Media",
+    "tipo_comida": "Postre",
+    "calorias": 350,
+    "etiquetas": ["dulce", "tradicional", "infantil"],
+    "ocasion": ["postre", "merienda"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["olla", "cuchara de madera"],
+    "valoracion": 4.7,
+    "veces_preparada": 2100,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "50 minutos",
+    "alergenos": "lácteos",
+    "notas": "Se puede sustituir la leche por opciones vegetales para una versión vegana."
+  },
+  {
+    "id": 11,
+    "nombre": "Enchiladas verdes con pollo",
+    "ingredientes": [
+      {
+        "nombre": "pollo cocido y deshebrado",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "tomatillo",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "chile serrano",
+        "cantidad": "2 piezas"
+      },
+      {
+        "nombre": "ajo",
+        "cantidad": "1 diente"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "cilantro",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "crema",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "queso fresco",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "tortillas de maíz",
+        "cantidad": "10 piezas"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "2 cucharadas"
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "40 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://editorialtelevisa.brightspotcdn.com/wp-content/uploads/2019/05/enchiladas-verdes.png",
+    "pasos": [
+      "Cocer los tomatillos y los chiles en agua hasta que estén blandos.",
+      "Licuar con ajo, cebolla, sal y cilantro para hacer la salsa.",
+      "Freír ligeramente las tortillas en aceite y escurrir.",
+      "Rellenar cada tortilla con pollo y enrollar.",
+      "Colocar en un refractario y cubrir con la salsa verde caliente.",
+      "Añadir crema y queso encima.",
+      "Hornear o calentar ligeramente hasta que el queso se derrita un poco."
+    ],
+    "url": "https://ejemplo.com/receta/enchiladas-verdes-pollo",
+    "dificultad": "Media",
+    "tipo_comida": "Principal",
+    "calorias": 430,
+    "etiquetas": ["tradicional", "picante", "con pollo"],
+    "ocasion": ["comida familiar", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["licuadora", "olla", "sartén", "horno (opcional)"],
+    "valoracion": 4.8,
+    "veces_preparada": 1700,
+    "tiempo_preparacion": "15 minutos",
+    "tiempo_coccion": "25 minutos",
+    "alergenos": "lácteos",
+    "notas": "Puedes usar queso rallado en lugar de queso fresco si lo prefieres."
+  },
+  {
+    "id": 12,
+    "nombre": "Tacos de jamaica",
+    "ingredientes": [
+      { 
+        "nombre": "flor de jamaica seca", 
+        "cantidad": "2 tazas" 
+      },
+      { 
+        "nombre": "cebolla", 
+        "cantidad": "1/2 unidad" 
+      },
+      { 
+        "nombre": "ajo", 
+        "cantidad": "1 diente" 
+      },
+      { 
+        "nombre": "jitomate", 
+        "cantidad": "2 piezas" 
+      },
+      { 
+        "nombre": "tortillas de maíz", 
+        "cantidad": "12 piezas" 
+      },
+      { 
+        "nombre": "aceite vegetal", 
+        "cantidad": "2 cucharadas" 
+      },
+      { 
+        "nombre": "sal y pimienta", 
+        "cantidad": "al gusto" 
+      },
+      { 
+        "nombre": "limón", 
+        "cantidad": "al gusto" 
+      },
+      { 
+        "nombre": "cilantro", 
+        "cantidad": "al gusto" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "40 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://www.maricruzavalos.com/wp-content/uploads/2023/11/tacos-de-jamaica-recipe.jpg",
+    "pasos": [
+      "Hervir la flor de jamaica por 10 minutos, escurrir y reservar.",
+      "Picar finamente la cebolla, ajo y jitomate.",
+      "Sofreír la cebolla y ajo en aceite, agregar jitomate y cocinar 5 minutos.",
+      "Añadir la jamaica picada, salpimentar y cocinar 10 minutos más.",
+      "Servir en tortillas calientes y decorar con cilantro y limón."
+    ],
+    "url": "https://ejemplo.com/receta/tacos-de-jamaica",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 200,
+    "etiquetas": ["tacos", "vegano", "rápido", "ligero"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["olla", "sartén"],
+    "valoracion": 4.6,
+    "veces_preparada": 760,
+    "tiempo_preparacion": "15 minutos",
+    "tiempo_coccion": "25 minutos",
+    "alergenos": "ninguno",
+    "notas": "Puedes reutilizar el agua de jamaica para hacer una bebida."
+  },
+  {
+    "id": 13,
+    "nombre": "Atole de avena vegano",
+    "ingredientes": [
+      { 
+        "nombre": "avena", 
+        "cantidad": "1/2 taza" 
+      },
+      { 
+        "nombre": "agua", 
+        "cantidad": "2 tazas" 
+      },
+      { 
+        "nombre": "leche vegetal (almendra, soya, etc.)", 
+        "cantidad": "2 tazas" 
+      },
+      { 
+        "nombre": "canela en rama", 
+        "cantidad": "1 pieza" 
+      },
+      { 
+        "nombre": "piloncillo o azúcar morena", 
+        "cantidad": "al gusto" 
+      },
+      { 
+        "nombre": "extracto de vainilla", 
+        "cantidad": "1 cucharadita" 
+      },
+      { 
+        "nombre": "sal", 
+        "cantidad": "una pizca" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "25 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://d1uz88p17r663j.cloudfront.net/original/7d0f5747223118df60f2bd7d51937278_ATOLE_DE_AVENA_-_ALMENDRA_150.jpg",
+    "pasos": [
+      "Licuar la avena con una taza de agua hasta obtener una mezcla suave.",
+      "Colar si deseas una textura más fina.",
+      "En una olla, calentar el resto del agua con la canela y el piloncillo.",
+      "Agregar la mezcla de avena y la leche vegetal.",
+      "Cocinar a fuego medio, moviendo constantemente hasta espesar.",
+      "Agregar vainilla y una pizca de sal antes de servir."
+    ],
+    "url": "https://ejemplo.com/receta/atole-avena-vegano",
+    "dificultad": "Fácil",
+    "tipo_comida": "Bebida",
+    "calorias": 180,
+    "etiquetas": ["bebida caliente", "desayuno", "vegano"],
+    "ocasion": ["desayuno", "invierno"],
+    "temporada": ["invierno", "otoño"],
+    "equipamiento": ["licuadora", "olla"],
+    "valoracion": 4.8,
+    "veces_preparada": 1200,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": "ninguno",
+    "notas": "Puedes ajustar la dulzura a tu gusto o usar dátiles como endulzante natural."
+  },
+  {
+    "id": 14,
+    "nombre": "Sopa de fideo",
+    "ingredientes": [
+      { 
+        "nombre": "pasta de fideo", 
+        "cantidad": "1 taza" 
+      },
+      { 
+        "nombre": "jitomates", 
+        "cantidad": "3 piezas" 
+      },
+      { 
+        "nombre": "ajo", 
+        "cantidad": "1 diente" 
+      },
+      { 
+        "nombre": "agua o caldo", 
+        "cantidad": "4 tazas" 
+      },
+      { 
+        "nombre": "aceite vegetal", 
+        "cantidad": "1 cucharada" 
+      },
+      { 
+        "nombre": "sal", 
+        "cantidad": "al gusto" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "20 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://mmmole.com/wp-content/uploads/2021/10/sopa-de-fideo-5-1.jpg",
+    "pasos": [
+      "Licuar los jitomates con ajo y un poco de agua.",
+      "En una olla, calentar aceite y freír el fideo hasta dorado.",
+      "Agregar el jitomate licuado colado y cocinar unos minutos.",
+      "Añadir agua o caldo, sal y cocinar a fuego medio por 10-15 minutos.",
+      "Servir caliente."
+    ],
+    "url": "https://ejemplo.com/receta/sopa-fideo",
+    "dificultad": "Fácil",
+    "tipo_comida": "Sopa",
+    "calorias": 180,
+    "etiquetas": ["económica", "clásica", "rápida"],
+    "ocasion": ["comida", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["licuadora", "olla"],
+    "valoracion": 4.7,
+    "veces_preparada": 2200,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": "ninguno",
+    "notas": "Puedes agregar verduras si quieres enriquecerla un poco más."
+  },
+  {
+    "id": 15,
+    "nombre": "Huevos a la mexicana",
+    "ingredientes": [
+      { 
+        "nombre": "huevos", 
+        "cantidad": "2 piezas" 
+      },
+      { 
+        "nombre": "jitomate", 
+        "cantidad": "1 pieza" 
+      },
+      { 
+        "nombre": "cebolla", 
+        "cantidad": "1/4 pieza" 
+      },
+      { 
+        "nombre": "chile verde", 
+        "cantidad": "1 pieza" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "10 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://conave.org/wp-content/uploads/2020/03/huevos-mexicana.jpg",
+    "pasos": [
+      "Picar jitomate, cebolla y chile finamente.",
+      "Saltear en sartén con un poco de aceite hasta que se suavicen.",
+      "Agregar los huevos y mezclar hasta cocer.",
+      "Servir caliente con tortillas o pan."
+    ],
+    "url": "https://ejemplo.com/receta/huevos-a-la-mexicana",
+    "dificultad": "Fácil",
+    "tipo_comida": "Desayuno",
+    "calorias": 250,
+    "etiquetas": ["rápido", "clásico", "desayuno mexicano"],
+    "ocasion": ["desayuno", "brunch"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén"],
+    "valoracion": 4.6,
+    "veces_preparada": 1700,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "5 minutos",
+    "alergenos": "huevo",
+    "notas": "Puedes acompañar con aguacate o frijoles para hacerlo más completo."
+  },
+  {
+    "id": 16,
+    "nombre": "Tostadas de aguacate con frijoles",
+    "ingredientes": [
+      { 
+        "nombre": "tostadas", 
+        "cantidad": "2 piezas" 
+      },
+      { 
+        "nombre": "aguacate", 
+        "cantidad": "1/2 pieza" 
+      },
+      { 
+        "nombre": "frijoles refritos", 
+        "cantidad": "1/2 taza" 
+      },
+      { 
+        "nombre": "limón", 
+        "cantidad": "al gusto" 
+      },
+      { 
+        "nombre": "sal", 
+        "cantidad": "al gusto" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "10 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://cdn-cciif.nitrocdn.com/GPPohTYPNHYTtHqiUmAFrEQnzFJoGejr/assets/images/optimized/rev-9c0aca3/afm-6b83.kxcdn.com/wp-content/uploads/2018/09/Pic-897-Black-Bean-Avocado-Tostadas-Final-low-1.jpg",
+    "pasos": [
+      "Calienta ligeramente los frijoles si lo deseas.",
+      "Unta los frijoles sobre las tostadas.",
+      "Machaca el aguacate con un poco de sal y limón.",
+      "Coloca el aguacate sobre los frijoles.",
+      "Sirve inmediatamente."
+    ],
+    "url": "https://ejemplo.com/receta/tostadas-veganas",
+    "dificultad": "Muy fácil",
+    "tipo_comida": "Desayuno",
+    "calorias": 300,
+    "etiquetas": ["vegano", "rápido", "saludable", "pocos ingredientes"],
+    "ocasion": ["desayuno", "brunch"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["ninguno"],
+    "valoracion": 4.9,
+    "veces_preparada": 1600,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "5 minutos",
+    "alergenos": "ninguno",
+    "notas": "Puedes agregar jitomate o chile en rodajas si deseas más sabor."
+  },
+  {
+    "id": 17,
+    "nombre": "Avena rápida con canela y plátano",
+    "ingredientes": [
+      { 
+        "nombre": "avena", 
+        "cantidad": "1/2 taza" 
+      },
+      { 
+        "nombre": "leche vegetal", 
+        "cantidad": "1 taza" 
+      },
+      { 
+        "nombre": "plátano", 
+        "cantidad": "1 pieza" 
+      },
+      { 
+        "nombre": "canela en polvo", 
+        "cantidad": "1 pizca" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "7 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://myplate-prod.azureedge.us/sites/default/files/styles/large/public/2020-11/BananaWalnutOatmeal_527x323.jpg?itok=JFi4TCvG",
+    "pasos": [
+      "Calienta la leche vegetal con la avena por 5 minutos.",
+      "Sirve en un tazón.",
+      "Agrega el plátano en rodajas y espolvorea canela.",
+      "Listo para disfrutar."
+    ],
+    "url": "https://ejemplo.com/receta/avena-vegana",
+    "dificultad": "Muy fácil",
+    "tipo_comida": "Desayuno",
+    "calorias": 280,
+    "etiquetas": ["vegano", "rápido", "saludable", "dulce"],
+    "ocasion": ["desayuno"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["olla o microondas"],
+    "valoracion": 4.7,
+    "veces_preparada": 1400,
+    "tiempo_preparacion": "2 minutos",
+    "tiempo_coccion": "5 minutos",
+    "alergenos": "puede contener avena con trazas de gluten",
+    "notas": "Puedes añadir nueces o semillas si deseas más energía."
+  }, 
+  {
+    "id": 18,
+    "nombre": "Chiles en nogada",
+    "ingredientes": [
+      { 
+        "nombre": "chiles poblanos", 
+        "cantidad": "6 piezas" 
+      },
+      { 
+        "nombre": "carne molida de res y cerdo", 
+        "cantidad": "500 g" 
+      },
+      { 
+        "nombre": "jitomate", 
+        "cantidad": "2 piezas" 
+      },
+      { 
+        "nombre": "cebolla", 
+        "cantidad": "1/2 unidad" 
+      },
+      { 
+        "nombre": "ajo", 
+        "cantidad": "1 diente" 
+      },
+      { 
+        "nombre": "manzana", 
+        "cantidad": "1 unidad" 
+      },
+      { 
+        "nombre": "pera", 
+        "cantidad": "1 unidad" 
+      },
+      { 
+        "nombre": "plátano macho", 
+        "cantidad": "1/2 unidad" 
+      },
+      { 
+        "nombre": "nuez de castilla", 
+        "cantidad": "1 taza" 
+      },
+      {
+         "nombre": "leche", 
+         "cantidad": "1 taza" 
+        },
+      { 
+        "nombre": "queso crema", 
+        "cantidad": "100 g" 
+      },
+      { 
+        "nombre": "granada", 
+        "cantidad": "1 unidad" 
+      },
+      { 
+        "nombre": "perejil", 
+        "cantidad": "al gusto" 
+      },
+      { 
+        "nombre": "sal y pimienta", 
+        "cantidad": "al gusto" 
+      },
+      { 
+        "nombre": "aceite vegetal", 
+        "cantidad": "2 cucharadas" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "1 hora 30 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/5B1D3306-E933-46DF-A54A-EEDEBA750E34/Derivates/89E9127B-6326-4FAB-BE4D-ECB6947A3DC9.jpg",
+    "pasos": [
+      "Asar, pelar y desvenar los chiles poblanos.",
+      "Saltear la cebolla y el ajo, agregar jitomate picado, luego la carne.",
+      "Añadir las frutas picadas y cocinar hasta que se integren los sabores.",
+      "Rellenar los chiles con el picadillo.",
+      "Licuar nuez, leche y queso crema para hacer la nogada.",
+      "Bañar los chiles con la nogada y decorar con granada y perejil."
+    ],
+    "url": "https://ejemplo.com/receta/chiles-en-nogada",
+    "dificultad": "Alta",
+    "tipo_comida": "Principal",
+    "calorias": 600,
+    "etiquetas": ["festivo", "tradicional", "poblano"],
+    "ocasion": ["fiestas patrias", "ocasión especial"],
+    "temporada": ["agosto", "septiembre"],
+    "equipamiento": ["sartén", "licuadora", "olla"],
+    "valoracion": 4.9,
+    "veces_preparada": 950,
+    "tiempo_preparacion": "45 minutos",
+    "tiempo_coccion": "45 minutos",
+    "alergenos": "lácteos, nueces",
+    "notas": "Usa nuez de castilla fresca para una mejor textura."
+  }, 
+  {
+    "id": 19,
+    "nombre": "Nopales asados con salsa",
+    "ingredientes": [
+      { 
+        "nombre": "nopales", 
+        "cantidad": "2 piezas grandes" 
+      },
+      { 
+        "nombre": "jitomate", 
+        "cantidad": "2 piezas" 
+      },
+      { 
+        "nombre": "chile serrano", 
+        "cantidad": "1 pieza" 
+      },
+      { 
+        "nombre": "ajo", 
+        "cantidad": "1 diente" 
+      },
+      { 
+        "nombre": "sal", 
+        "cantidad": "al gusto" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "15 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "hhttps://www.recetasnestle.com.mx/sites/default/files/srh_recipes/0e8ea50f22ee3922bce94c9ed59857d6.jpg",
+    "pasos": [
+      "Asa los nopales en un sartén hasta que estén cocidos y con marcas de la parrilla.",
+      "Asa los jitomates, chile y ajo.",
+      "Licúa los jitomates, chile, ajo y sal para hacer una salsa.",
+      "Sirve los nopales con la salsa encima o a un lado."
+    ],
+    "url": "https://ejemplo.com/receta/nopales-asados",
+    "dificultad": "Fácil",
+    "tipo_comida": "Comida",
+    "calorias": 120,
+    "etiquetas": ["vegano", "ligero", "rápido", "saludable"],
+    "ocasion": ["comida", "cena ligera"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén o comal", "licuadora"],
+    "valoracion": 4.6,
+    "veces_preparada": 1200,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": "ninguno",
+    "notas": "Puedes acompañarlos con arroz o tortillas para una comida más completa."
+  }, 
+  {
+    "id": 20,
+    "nombre": "Tacos de papa",
+    "ingredientes": [
+      { 
+        "nombre": "papas", 
+        "cantidad": "2 medianas" 
+      },
+      { 
+        "nombre": "tortillas de maíz", 
+        "cantidad": "4 piezas" 
+      },
+      { 
+        "nombre": "aceite vegetal", 
+        "cantidad": "2 cucharadas" 
+      },
+      { 
+        "nombre": "sal", 
+        "cantidad": "al gusto" 
+      }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "20 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://www.recetasnestle.com.mx/sites/default/files/srh_recipes/1eaebadfb077e6a739ad5e6494ad75be.png",
+    "pasos": [
+      "Hierve las papas, pélalas y hazlas puré con sal.",
+      "Rellena las tortillas con puré de papa y enrollarlas.",
+      "Fríelas ligeramente en una sartén con aceite hasta que estén doradas.",
+      "Sirve con salsa, lechuga o guacamole si lo deseas."
+    ],
+    "url": "https://ejemplo.com/receta/tacos-de-papa",
+    "dificultad": "Fácil",
+    "tipo_comida": "Comida o cena",
+    "calorias": 350,
+    "etiquetas": ["vegano", "económico", "tradicional", "crujiente"],
+    "ocasion": ["comida", "antojito"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["olla", "sartén"],
+    "valoracion": 4.8,
+    "veces_preparada": 2000,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": "ninguno",
+    "notas": "Puedes agregar un poco de cebolla o ajo al puré para más sabor."
   }
 ]
