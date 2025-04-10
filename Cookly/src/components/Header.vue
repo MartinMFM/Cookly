@@ -206,7 +206,7 @@ export default {
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 34px;
   font-weight: 700;
   color: white;
 }

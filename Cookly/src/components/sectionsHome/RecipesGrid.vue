@@ -67,7 +67,7 @@
 </template>
 
 <script>
-import RecipeCard from "./RecipeCard.vue";
+import RecipeCard from "../RecipeCard.vue";
 
 export default {
   name: "RecipesGrid",

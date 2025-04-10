@@ -401,6 +401,7 @@ export default {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 400px;
+  max-height: 600px;
   border-radius: var(--border-radius);
   overflow: hidden;
   box-shadow: var(--box-shadow);
@@ -463,17 +464,40 @@ export default {
   font-weight: 600;
   color: var(--dark-color);
 }
-
 .recipe-image-container {
   position: relative;
+  border-radius: var(--border-radius); /* Bordes redondeados */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación suave */
+}
+
+.recipe-image-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .recipe-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease; /* Animación de escala */
 }
 
+.recipe-image-container:hover .recipe-image {
+  transform: scale(1.1); /* Efecto de zoom al pasar el cursor */
+}
+
+.recipe-image-container:hover {
+  transform: translateY(-5px); /* Elevar ligeramente el contenedor */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Sombra más intensa al pasar el cursor */
+}
 /* Contenido principal */
 .recipe-content {
   padding: 0 20px;

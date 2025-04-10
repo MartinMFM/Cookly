@@ -8,31 +8,35 @@
 </template>
 
 <script>
-import { auth } from './firebase';
+import { auth } from "./firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
 export default {
   name: "App",
   data() {
     return {
-      authStateLoaded: false
-    }
+      authStateLoaded: false,
+    };
   },
   created() {
     onAuthStateChanged(auth, (user) => {
       this.authStateLoaded = true;
-      if (!user && this.$route.path !== '/login' && this.$route.path !== '/register') {
-        this.$router.push('/login');
+      if (
+        !user &&
+        this.$route.path !== "/login" &&
+        this.$route.path !== "/register"
+      ) {
+        this.$router.push("/login");
       }
     });
-  }
+  },
 };
 </script>
 
 <style>
 /* Estilos globales */
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   margin: 0;
   padding: 0;
   background-color: #f8f9fa;
@@ -55,7 +59,11 @@ body {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>
