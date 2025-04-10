@@ -172,6 +172,15 @@ export default {
       },
     };
   },
+  watch: {
+    // Watch for changes in filters and trigger a new search
+    filters: {
+      handler() {
+        this.buscarRecetas();
+      },
+      deep: true, // Watch nested properties in the filters object
+    },
+  },
   methods: {
     handleKeyPress(event) {
       if (event.key === "Enter" || event.key === ",") {
@@ -220,7 +229,8 @@ export default {
 
       try {
         const recetasEncontradas = await api.buscarRecetasPorIngrediente(
-          this.ingredientes
+          this.ingredientes,
+          this.filters // Pasar los filtros al servicio API
         );
         this.$emit("search", recetasEncontradas);
       } catch (error) {

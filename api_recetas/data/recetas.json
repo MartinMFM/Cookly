@@ -569,37 +569,37 @@
     "id": 10,
     "nombre": "Arroz con leche",
     "ingredientes": [
-      { 
-        "nombre": "arroz", 
-        "cantidad": "1 taza" 
+      {
+        "nombre": "arroz",
+        "cantidad": "1 taza"
       },
-      { 
-        "nombre": "agua", 
-        "cantidad": "2 tazas" 
+      {
+        "nombre": "agua",
+        "cantidad": "2 tazas"
       },
-      { 
-        "nombre": "canela en rama", 
-        "cantidad": "1 pieza" 
+      {
+        "nombre": "canela en rama",
+        "cantidad": "1 pieza"
       },
-      { 
-        "nombre": "leche entera", 
-        "cantidad": "4 tazas" 
+      {
+        "nombre": "leche entera",
+        "cantidad": "4 tazas"
       },
-      { 
-        "nombre": "leche condensada", 
-        "cantidad": "1 lata" 
+      {
+        "nombre": "leche condensada",
+        "cantidad": "1 lata"
       },
-      { 
-        "nombre": "leche evaporada", 
-        "cantidad": "1 lata" 
+      {
+        "nombre": "leche evaporada",
+        "cantidad": "1 lata"
       },
-      { 
-        "nombre": "pasas", 
-        "cantidad": "1/4 taza" 
+      {
+        "nombre": "pasas",
+        "cantidad": "1/4 taza"
       },
-      { 
-        "nombre": "canela en polvo", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "canela en polvo",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -711,41 +711,41 @@
     "id": 12,
     "nombre": "Tacos de jamaica",
     "ingredientes": [
-      { 
-        "nombre": "flor de jamaica seca", 
-        "cantidad": "2 tazas" 
+      {
+        "nombre": "flor de jamaica seca",
+        "cantidad": "2 tazas"
       },
-      { 
-        "nombre": "cebolla", 
-        "cantidad": "1/2 unidad" 
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
       },
-      { 
-        "nombre": "ajo", 
-        "cantidad": "1 diente" 
+      {
+        "nombre": "ajo",
+        "cantidad": "1 diente"
       },
-      { 
-        "nombre": "jitomate", 
-        "cantidad": "2 piezas" 
+      {
+        "nombre": "jitomate",
+        "cantidad": "2 piezas"
       },
-      { 
-        "nombre": "tortillas de maíz", 
-        "cantidad": "12 piezas" 
+      {
+        "nombre": "tortillas de maíz",
+        "cantidad": "12 piezas"
       },
-      { 
-        "nombre": "aceite vegetal", 
-        "cantidad": "2 cucharadas" 
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "2 cucharadas"
       },
-      { 
-        "nombre": "sal y pimienta", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "sal y pimienta",
+        "cantidad": "al gusto"
       },
-      { 
-        "nombre": "limón", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "limón",
+        "cantidad": "al gusto"
       },
-      { 
-        "nombre": "cilantro", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "cilantro",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -779,33 +779,33 @@
     "id": 13,
     "nombre": "Atole de avena vegano",
     "ingredientes": [
-      { 
-        "nombre": "avena", 
-        "cantidad": "1/2 taza" 
+      {
+        "nombre": "avena",
+        "cantidad": "1/2 taza"
       },
-      { 
-        "nombre": "agua", 
-        "cantidad": "2 tazas" 
+      {
+        "nombre": "agua",
+        "cantidad": "2 tazas"
       },
-      { 
-        "nombre": "leche vegetal (almendra, soya, etc.)", 
-        "cantidad": "2 tazas" 
+      {
+        "nombre": "leche vegetal (almendra, soya, etc.)",
+        "cantidad": "2 tazas"
       },
-      { 
-        "nombre": "canela en rama", 
-        "cantidad": "1 pieza" 
+      {
+        "nombre": "canela en rama",
+        "cantidad": "1 pieza"
       },
-      { 
-        "nombre": "piloncillo o azúcar morena", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "piloncillo o azúcar morena",
+        "cantidad": "al gusto"
       },
-      { 
-        "nombre": "extracto de vainilla", 
-        "cantidad": "1 cucharadita" 
+      {
+        "nombre": "extracto de vainilla",
+        "cantidad": "1 cucharadita"
       },
-      { 
-        "nombre": "sal", 
-        "cantidad": "una pizca" 
+      {
+        "nombre": "sal",
+        "cantidad": "una pizca"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -840,29 +840,29 @@
     "id": 14,
     "nombre": "Sopa de fideo",
     "ingredientes": [
-      { 
-        "nombre": "pasta de fideo", 
-        "cantidad": "1 taza" 
+      {
+        "nombre": "pasta de fideo",
+        "cantidad": "1 taza"
       },
-      { 
-        "nombre": "jitomates", 
-        "cantidad": "3 piezas" 
+      {
+        "nombre": "jitomates",
+        "cantidad": "3 piezas"
       },
-      { 
-        "nombre": "ajo", 
-        "cantidad": "1 diente" 
+      {
+        "nombre": "ajo",
+        "cantidad": "1 diente"
       },
-      { 
-        "nombre": "agua o caldo", 
-        "cantidad": "4 tazas" 
+      {
+        "nombre": "agua o caldo",
+        "cantidad": "4 tazas"
       },
-      { 
-        "nombre": "aceite vegetal", 
-        "cantidad": "1 cucharada" 
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "1 cucharada"
       },
-      { 
-        "nombre": "sal", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -896,21 +896,21 @@
     "id": 15,
     "nombre": "Huevos a la mexicana",
     "ingredientes": [
-      { 
-        "nombre": "huevos", 
-        "cantidad": "2 piezas" 
+      {
+        "nombre": "huevos",
+        "cantidad": "2 piezas"
       },
-      { 
-        "nombre": "jitomate", 
-        "cantidad": "1 pieza" 
+      {
+        "nombre": "jitomate",
+        "cantidad": "1 pieza"
       },
-      { 
-        "nombre": "cebolla", 
-        "cantidad": "1/4 pieza" 
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/4 pieza"
       },
-      { 
-        "nombre": "chile verde", 
-        "cantidad": "1 pieza" 
+      {
+        "nombre": "chile verde",
+        "cantidad": "1 pieza"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -943,25 +943,25 @@
     "id": 16,
     "nombre": "Tostadas de aguacate con frijoles",
     "ingredientes": [
-      { 
-        "nombre": "tostadas", 
-        "cantidad": "2 piezas" 
+      {
+        "nombre": "tostadas",
+        "cantidad": "2 piezas"
       },
-      { 
-        "nombre": "aguacate", 
-        "cantidad": "1/2 pieza" 
+      {
+        "nombre": "aguacate",
+        "cantidad": "1/2 pieza"
       },
-      { 
-        "nombre": "frijoles refritos", 
-        "cantidad": "1/2 taza" 
+      {
+        "nombre": "frijoles refritos",
+        "cantidad": "1/2 taza"
       },
-      { 
-        "nombre": "limón", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "limón",
+        "cantidad": "al gusto"
       },
-      { 
-        "nombre": "sal", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -995,21 +995,21 @@
     "id": 17,
     "nombre": "Avena rápida con canela y plátano",
     "ingredientes": [
-      { 
-        "nombre": "avena", 
-        "cantidad": "1/2 taza" 
+      {
+        "nombre": "avena",
+        "cantidad": "1/2 taza"
       },
-      { 
-        "nombre": "leche vegetal", 
-        "cantidad": "1 taza" 
+      {
+        "nombre": "leche vegetal",
+        "cantidad": "1 taza"
       },
-      { 
-        "nombre": "plátano", 
-        "cantidad": "1 pieza" 
+      {
+        "nombre": "plátano",
+        "cantidad": "1 pieza"
       },
-      { 
-        "nombre": "canela en polvo", 
-        "cantidad": "1 pizca" 
+      {
+        "nombre": "canela en polvo",
+        "cantidad": "1 pizca"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -1037,70 +1037,70 @@
     "tiempo_coccion": "5 minutos",
     "alergenos": "puede contener avena con trazas de gluten",
     "notas": "Puedes añadir nueces o semillas si deseas más energía."
-  }, 
+  },
   {
     "id": 18,
     "nombre": "Chiles en nogada",
     "ingredientes": [
-      { 
-        "nombre": "chiles poblanos", 
-        "cantidad": "6 piezas" 
-      },
-      { 
-        "nombre": "carne molida de res y cerdo", 
-        "cantidad": "500 g" 
-      },
-      { 
-        "nombre": "jitomate", 
-        "cantidad": "2 piezas" 
-      },
-      { 
-        "nombre": "cebolla", 
-        "cantidad": "1/2 unidad" 
-      },
-      { 
-        "nombre": "ajo", 
-        "cantidad": "1 diente" 
-      },
-      { 
-        "nombre": "manzana", 
-        "cantidad": "1 unidad" 
-      },
-      { 
-        "nombre": "pera", 
-        "cantidad": "1 unidad" 
-      },
-      { 
-        "nombre": "plátano macho", 
-        "cantidad": "1/2 unidad" 
-      },
-      { 
-        "nombre": "nuez de castilla", 
-        "cantidad": "1 taza" 
+      {
+        "nombre": "chiles poblanos",
+        "cantidad": "6 piezas"
       },
       {
-         "nombre": "leche", 
-         "cantidad": "1 taza" 
-        },
-      { 
-        "nombre": "queso crema", 
-        "cantidad": "100 g" 
+        "nombre": "carne molida de res y cerdo",
+        "cantidad": "500 g"
       },
-      { 
-        "nombre": "granada", 
-        "cantidad": "1 unidad" 
+      {
+        "nombre": "jitomate",
+        "cantidad": "2 piezas"
       },
-      { 
-        "nombre": "perejil", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
       },
-      { 
-        "nombre": "sal y pimienta", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "ajo",
+        "cantidad": "1 diente"
       },
-      { 
-        "nombre": "aceite vegetal", 
-        "cantidad": "2 cucharadas" 
+      {
+        "nombre": "manzana",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "pera",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "plátano macho",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "nuez de castilla",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "leche",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "queso crema",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "granada",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "perejil",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "sal y pimienta",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "2 cucharadas"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -1130,37 +1130,37 @@
     "tiempo_coccion": "45 minutos",
     "alergenos": "lácteos, nueces",
     "notas": "Usa nuez de castilla fresca para una mejor textura."
-  }, 
+  },
   {
     "id": 19,
     "nombre": "Nopales asados con salsa",
     "ingredientes": [
-      { 
-        "nombre": "nopales", 
-        "cantidad": "2 piezas grandes" 
+      {
+        "nombre": "nopales",
+        "cantidad": "2 piezas grandes"
       },
-      { 
-        "nombre": "jitomate", 
-        "cantidad": "2 piezas" 
+      {
+        "nombre": "jitomate",
+        "cantidad": "2 piezas"
       },
-      { 
-        "nombre": "chile serrano", 
-        "cantidad": "1 pieza" 
+      {
+        "nombre": "chile serrano",
+        "cantidad": "1 pieza"
       },
-      { 
-        "nombre": "ajo", 
-        "cantidad": "1 diente" 
+      {
+        "nombre": "ajo",
+        "cantidad": "1 diente"
       },
-      { 
-        "nombre": "sal", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",
     "duracion": "15 minutos",
     "vegana": true,
     "vegetariana": true,
-    "imagen": "hhttps://www.recetasnestle.com.mx/sites/default/files/srh_recipes/0e8ea50f22ee3922bce94c9ed59857d6.jpg",
+    "imagen": "https://www.recetasnestle.com.mx/sites/default/files/srh_recipes/0e8ea50f22ee3922bce94c9ed59857d6.jpg",
     "pasos": [
       "Asa los nopales en un sartén hasta que estén cocidos y con marcas de la parrilla.",
       "Asa los jitomates, chile y ajo.",
@@ -1181,26 +1181,26 @@
     "tiempo_coccion": "10 minutos",
     "alergenos": "ninguno",
     "notas": "Puedes acompañarlos con arroz o tortillas para una comida más completa."
-  }, 
+  },
   {
     "id": 20,
     "nombre": "Tacos de papa",
     "ingredientes": [
-      { 
-        "nombre": "papas", 
-        "cantidad": "2 medianas" 
+      {
+        "nombre": "papas",
+        "cantidad": "2 medianas"
       },
-      { 
-        "nombre": "tortillas de maíz", 
-        "cantidad": "4 piezas" 
+      {
+        "nombre": "tortillas de maíz",
+        "cantidad": "4 piezas"
       },
-      { 
-        "nombre": "aceite vegetal", 
-        "cantidad": "2 cucharadas" 
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "2 cucharadas"
       },
-      { 
-        "nombre": "sal", 
-        "cantidad": "al gusto" 
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",

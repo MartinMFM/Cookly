@@ -15,15 +15,43 @@ export default {
       return [];
     }
   },
-  async buscarRecetasPorIngrediente(ingredients) {
+  async buscarRecetasPorIngrediente(ingredients, filters) {
     try {
       const response = await api.get("/recetas/filtrar", {
         params: {
           ingredientes: ingredients.join(","),
         },
       });
-      console.log("Response data:", response); // Log the response data
-      return response.data;
+
+      const recetas = response.data;
+
+      // Aplicar los filtros localmente
+      return recetas.filter((receta) => {
+        // Filtro vegetariano
+        if (filters.vegetariano && !receta.vegetariana) {
+          return false;
+        }
+
+        // Filtro vegano
+        if (filters.vegano && !receta.vegana) {
+          return false;
+        }
+
+        // Filtro sin gluten
+        if (filters.sinGluten) {
+          // Verificar alergenos
+          if (
+            Array.isArray(receta.alergenos) && // Verificar que alergenos sea un array
+            receta.alergenos.some(
+              (alergeno) => alergeno.toLowerCase().includes("gluten") // Verificar si contiene "gluten"
+            )
+          ) {
+            return false;
+          }
+        }
+
+        return true;
+      });
     } catch (error) {
       console.error("Error al buscar recetas:", error);
       return [];
