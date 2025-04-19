@@ -152,7 +152,7 @@
             </div>
           </div>
 
-          <button class="save-recipe-button">
+          <button class="save-recipe-button" @click="handleSaveRecipe">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="20"
@@ -164,11 +164,9 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path
-                d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
-              ></path>
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
             </svg>
-            Guardar receta
+            {{ userIsPremium ? 'Guardar receta' : 'Guardar receta (Premium)' }}
           </button>
         </section>
 
@@ -299,6 +297,8 @@
 
 <script>
 import api from "@/services/api";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { getFirestore, doc, getDoc } from "firebase/firestore";
 
 export default {
   name: "RecipeDetail",
@@ -307,10 +307,9 @@ export default {
       receta: {},
       loading: true,
       error: null,
+      userIsPremium: false,
+      authListener: null
     };
-  },
-  mounted() {
-    window.scrollTo(0, 0); // Desplaza la página al inicio (arriba)
   },
   methods: {
     getPointsFromStep(step) {
@@ -318,13 +317,39 @@ export default {
       if (!step) return [];
       return step.split("-").filter((point) => point.trim().length > 0);
     },
+    handleSaveRecipe() {
+      if (!this.userIsPremium) {
+        alert('Necesitas ser usuario Premium para guardar recetas. Actualiza tu cuenta en la sección "Guardados".');
+        this.$router.push('/saved');
+        return;
+      }
+      
+      // Aquí iría la lógica para guardar la receta
+      console.log('Guardando receta:', this.receta.id);
+      alert('Receta guardada correctamente');
+    },
+    
+    setupAuthListener() {
+      const auth = getAuth();
+      this.authListener = onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const db = getFirestore();
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists()) {
+            this.userIsPremium = userDoc.data().isPremium || false;
+          }
+        } else {
+          this.userIsPremium = false;
+        }
+      });
+    }
   },
   async created() {
     try {
       const recetaId = this.$route.params.id;
       const todasRecetas = await api.obtenerRecetas();
       this.receta = todasRecetas.find((r) => r.id == recetaId) || {};
-
+      
       if (!this.receta.id) {
         this.error = "Receta no encontrada";
       }
@@ -334,7 +359,7 @@ export default {
     } finally {
       this.loading = false;
     }
-  },
+  }
 };
 </script>
 
@@ -878,6 +903,27 @@ export default {
 
 .action-button svg {
   color: var(--gray-color);
+}
+
+.save-recipe-button {
+  width: 100%;
+  background: #fac881;
+  color: black;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.save-recipe-button:hover {
+  background: #ff9f1c;
+  transform: translateY(-2px);
 }
 
 /* Responsive */

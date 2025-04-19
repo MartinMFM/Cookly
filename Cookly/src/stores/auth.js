@@ -7,7 +7,8 @@ import {
   sendEmailVerification,
   onAuthStateChanged
 } from "firebase/auth";
-import { doc, setDoc, getFirestore } from "firebase/firestore";
+import { doc, setDoc, getFirestore, serverTimestamp } from "firebase/firestore";
+import { db } from "@/firebase";
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -28,15 +29,24 @@ export const useAuthStore = defineStore('auth', {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         this.user = userCredential.user;
         
-        await this.sendVerificationEmail();
-
-        await this.saveUserData({
-          uid: this.user.uid,
-          name,
-          email,
-          emailVerified: false,
-          createdAt: new Date()
+        // Añade esta parte para crear el documento en Firestore
+        await setDoc(doc(db, "users", userCredential.user.uid), {
+          name: name,
+          email: email,
+          premium: {
+            active: false,
+            type: null,
+            startDate: null,
+            endDate: null,
+            stripeSubscriptionId: null
+          },
+          savedRecipes: [],
+          favorites: [],
+          createdAt: serverTimestamp()
         });
+    
+        await this.sendVerificationEmail();
+        return true;
         
       } catch (error) {
         this.error = this.getFirebaseError(error.code);
@@ -123,6 +133,32 @@ export const useAuthStore = defineStore('auth', {
         this.error = this.getFirebaseError(error.code);
       } finally {
         this.loading = false;
+      }
+    },
+
+    async cancelPremiumSubscription() {
+      try {
+        if (!this.user?.premium?.stripeSubscriptionId) return;
+        
+        const response = await fetch('https://us-central1-TU_PROYECTO.cloudfunctions.net/cancelSubscription', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${await getAuth().currentUser.getIdToken()}`
+          },
+          body: JSON.stringify({
+            subscriptionId: this.user.premium.stripeSubscriptionId
+          })
+        });
+        
+        if (!response.ok) throw new Error('Error al cancelar');
+        
+        // Actualiza el estado local
+        this.user.premium.active = false;
+        return true;
+      } catch (error) {
+        console.error(error);
+        throw error;
       }
     },
 

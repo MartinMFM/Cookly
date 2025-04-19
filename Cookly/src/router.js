@@ -3,6 +3,7 @@ import Home from "./views/Home.vue";
 import LoginView from "./views/Auth/LoginView.vue";
 import RegisterView from "./views/Auth/RegisterView.vue";
 import DetalleReceta from "./views/DetalleReceta.vue";
+import SavedView from '@/views/Saved.vue';
 import { auth } from './firebase';
 
 const routes = [
@@ -28,7 +29,13 @@ const routes = [
     name: "DetalleReceta",
     component: DetalleReceta,
     props: true
-  }
+  },
+  {
+    path: '/saved',
+    name: 'saved',
+    component: SavedView,
+    meta: { requiresAuth: true }
+  },
 ];
 
 const router = createRouter({
@@ -37,19 +44,13 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
-  await new Promise((resolve) => {
-    const unsubscribe = auth.onAuthStateChanged(() => {
-      resolve();
-      unsubscribe();
-    });
-  });
-
-  const isAuthenticated = !!auth.currentUser;
-
-  if (to.meta.requiresAuth && !isAuthenticated) {
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
+  const requiresPremium = to.matched.some(record => record.meta.requiresPremium);
+  
+  if (requiresAuth && !auth.currentUser) {
     next('/login');
-  } else if (to.meta.requiresGuest && isAuthenticated) {
-    next('/');
+  } else if (requiresPremium && (!auth.currentUser || !auth.currentUser.premium?.active)) {
+    next('/subscribe');
   } else {
     next();
   }
