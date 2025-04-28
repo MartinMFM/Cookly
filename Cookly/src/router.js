@@ -4,6 +4,7 @@ import LoginView from "./views/Auth/LoginView.vue";
 import RegisterView from "./views/Auth/RegisterView.vue";
 import DetalleReceta from "./views/DetalleReceta.vue";
 import SavedView from '@/views/Saved.vue';
+import PagosPaypal from '@/views/PagosPaypal.vue';
 import { auth } from './firebase';
 
 const routes = [
@@ -36,6 +37,12 @@ const routes = [
     component: SavedView,
     meta: { requiresAuth: true }
   },
+  {
+    path: '/pagos-paypal',
+    name: 'pagos-paypal',
+    component: PagosPaypal,
+    meta: { requiresAuth: true }
+  },
 ];
 
 const router = createRouter({
@@ -45,12 +52,10 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
-  const requiresPremium = to.matched.some(record => record.meta.requiresPremium);
+  const user = auth.currentUser;
   
-  if (requiresAuth && !auth.currentUser) {
+  if (requiresAuth && !user) {
     next('/login');
-  } else if (requiresPremium && (!auth.currentUser || !auth.currentUser.premium?.active)) {
-    next('/subscribe');
   } else {
     next();
   }

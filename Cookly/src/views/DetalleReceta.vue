@@ -298,7 +298,7 @@
 <script>
 import api from "@/services/api";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { getFirestore, doc, getDoc } from "firebase/firestore";
+import { getFirestore, doc, getDoc, setDoc, collection } from "firebase/firestore";
 
 export default {
   name: "RecipeDetail",
@@ -308,35 +308,73 @@ export default {
       loading: true,
       error: null,
       userIsPremium: false,
-      authListener: null
+      authListener: null,
+      user: null
     };
   },
   methods: {
     getPointsFromStep(step) {
-      // Dividir el paso en puntos usando algún delimitador (como - o •)
       if (!step) return [];
       return step.split("-").filter((point) => point.trim().length > 0);
     },
-    handleSaveRecipe() {
-      if (!this.userIsPremium) {
-        alert('Necesitas ser usuario Premium para guardar recetas. Actualiza tu cuenta en la sección "Guardados".');
-        this.$router.push('/saved');
-        return;
+    
+    async handleSaveRecipe() {
+      try {
+        if (!this.user) {
+          alert('Debes iniciar sesión para guardar recetas');
+          this.$router.push('/login');
+          return;
+        }
+        
+        if (!this.userIsPremium) {
+          alert('Necesitas ser usuario Premium para guardar recetas. Actualiza tu cuenta en la sección "Guardados".');
+          this.$router.push('/saved');
+          return;
+        }
+        
+        const db = getFirestore();
+        const savedRecipeRef = doc(collection(db, "savedRecipes"));
+        
+        const recipeData = {
+              id: this.receta.id || '',
+              nombre: this.receta.nombre || 'Sin nombre',
+              imagen: this.receta.imagen || '',
+              nacionalidad: this.receta.nacionalidad || '',
+              duracion: this.receta.duracion || '',
+              dificultad: this.receta.dificultad || '',
+              ingredientes: this.receta.ingredientes || [],
+              pasos: this.receta.pasos || [],
+              porciones: this.receta.porciones || 4 
+        };
+        
+        await setDoc(savedRecipeRef, {
+          userId: this.user.uid,
+          recipe: recipeData,
+          savedAt: new Date()
+        });
+        
+        alert('✅ Receta guardada correctamente');
+      } catch (error) {
+        console.error('Error detallado al guardar:', error);
+        alert(`Error al guardar: ${error.message || 'Por favor intenta nuevamente'}`);
       }
-      
-      // Aquí iría la lógica para guardar la receta
-      console.log('Guardando receta:', this.receta.id);
-      alert('Receta guardada correctamente');
     },
     
-    setupAuthListener() {
+    async setupAuthListener() {
       const auth = getAuth();
       this.authListener = onAuthStateChanged(auth, async (user) => {
+        this.user = user;
         if (user) {
           const db = getFirestore();
           const userDoc = await getDoc(doc(db, "users", user.uid));
           if (userDoc.exists()) {
             this.userIsPremium = userDoc.data().isPremium || false;
+          } else {
+            await setDoc(doc(db, "users", user.uid), {
+              isPremium: false,
+              createdAt: new Date()
+            });
+            this.userIsPremium = false;
           }
         } else {
           this.userIsPremium = false;
@@ -345,6 +383,8 @@ export default {
     }
   },
   async created() {
+    this.setupAuthListener();
+    
     try {
       const recetaId = this.$route.params.id;
       const todasRecetas = await api.obtenerRecetas();
@@ -358,6 +398,11 @@ export default {
       console.error(error);
     } finally {
       this.loading = false;
+    }
+  },
+  beforeUnmount() {
+    if (this.authListener) {
+      this.authListener();
     }
   }
 };
