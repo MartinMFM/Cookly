@@ -3,9 +3,10 @@ import Home from "./views/Home.vue";
 import LoginView from "./views/Auth/LoginView.vue";
 import RegisterView from "./views/Auth/RegisterView.vue";
 import DetalleReceta from "./views/DetalleReceta.vue";
-import SavedView from '@/views/Saved.vue';
-import PagosPaypal from '@/views/PagosPaypal.vue';
-import { auth } from './firebase';
+import SavedView from "@/views/Saved.vue";
+import PagosPaypal from "@/views/PagosPaypal.vue";
+import { auth } from "./firebase";
+import PerfilUsuario from "./views/PerfilUsuario.vue";
 
 const routes = [
   {
@@ -17,31 +18,41 @@ const routes = [
     path: "/login",
     name: "Login",
     component: LoginView,
-    meta: { hideNav: true } 
+    meta: { hideNav: true },
   },
   {
     path: "/register",
     name: "Register",
     component: RegisterView,
-    meta: { hideNav: true }
+    meta: { hideNav: true },
   },
   {
     path: "/receta/:id",
     name: "DetalleReceta",
     component: DetalleReceta,
-    props: true
+    props: true,
   },
   {
-    path: '/saved',
-    name: 'saved',
+    path: "/saved",
+    name: "saved",
     component: SavedView,
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: true },
   },
   {
-    path: '/pagos-paypal',
-    name: 'pagos-paypal',
+    path: "/pagos-paypal",
+    name: "pagos-paypal",
     component: PagosPaypal,
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: true },
+  },
+  {
+    path: "/perfil",
+    name: "perfil",
+    component: PerfilUsuario,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: "/:pathMatch(.*)*",
+    redirect: "/",
   },
 ];
 
@@ -51,11 +62,11 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
-  const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
+  const requiresAuth = to.matched.some((record) => record.meta.requiresAuth);
   const user = auth.currentUser;
-  
+
   if (requiresAuth && !user) {
-    next('/login');
+    next("/login");
   } else {
     next();
   }

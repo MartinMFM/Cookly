@@ -1,5 +1,5 @@
 <template>
-  <section class="nationality-section">
+  <section class="nationality-section" id="recetas-nacionalidad">
     <div class="container">
       <h2 class="section-title">Recetas por Nacionalidad</h2>
       <div class="nationality-grid">

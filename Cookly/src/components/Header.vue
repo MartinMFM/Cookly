@@ -1,10 +1,14 @@
 <template>
   <header class="header">
     <div class="container header-container">
-      <h1 class="logo">Cook<span>ly</span></h1>
+      <h1 class="logo" style="cursor: pointer" @click="$router.push('/')">
+        Cook<span>ly</span>
+      </h1>
       <nav class="main-nav">
-        <a href="#" class="nav-link active">INICIO</a>
-        <a href="#" class="nav-link">RECETAS</a>
+        <router-link to="/" class="nav-link active">INICIO</router-link>
+        <router-link to="#" class="nav-link" @click.prevent="scrollToRecetas"
+          >RECETAS</router-link
+        >
         <a href="#" class="nav-link">SOBRE NOSOTROS</a>
         <a href="#" class="nav-link">CONTACTO</a>
         <template v-if="!isAuthenticated">
@@ -57,7 +61,7 @@
             </button>
 
             <div v-if="dropdownOpen" class="dropdown-menu">
-              <router-link to="/profile" class="dropdown-item">
+              <router-link to="/perfil" class="dropdown-item">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="16"
@@ -75,18 +79,20 @@
                 Mi Perfil
               </router-link>
               <router-link to="/saved" class="dropdown-item">
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  width="16" 
-                  height="16" 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  stroke-width="2" 
-                  stroke-linecap="round" 
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  <path
+                    d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                  ></path>
                 </svg>
                 Guardados
               </router-link>
@@ -119,6 +125,7 @@
 <script>
 import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 import { getFirestore, doc, getDoc } from "firebase/firestore";
+import Home from "../views/Home.vue";
 
 export default {
   name: "AppHeader",
@@ -162,6 +169,14 @@ export default {
         }
       });
     },
+    scrollToRecetas() {
+      const section = document.getElementById("recetas-nacionalidad");
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+      } else {
+        this.$router.push({ name: "Home" });
+      }
+    },
     toggleDropdown() {
       this.dropdownOpen = !this.dropdownOpen;
     },
@@ -204,7 +219,7 @@ export default {
 }
 
 .logo {
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 700;
   color: white;
 }
@@ -300,7 +315,8 @@ export default {
 }
 
 .user-name {
-  font-size: 14px;
+  font-size: 18px;
+  text-transform: uppercase;
   font-weight: 500;
 }
 
@@ -377,7 +393,7 @@ export default {
 .nav-link {
   color: white;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   transition: all 0.3s ease;
 }
