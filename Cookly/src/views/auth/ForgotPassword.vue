@@ -87,7 +87,6 @@ export default {
 </script>
 
 <style scoped>
-/* Usa los mismos estilos que en LoginView y RegisterView */
 .success-message {
   color: #4CAF50;
   margin: 10px 0;
