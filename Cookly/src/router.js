@@ -27,6 +27,12 @@ const routes = [
     meta: { hideNav: true },
   },
   {
+    path: "/forgot-password",
+    name: "ForgotPassword",
+    component: () => import('./views/auth/ForgotPassword.vue'),
+    meta: { hideNav: true }
+  },
+  {
     path: "/receta/:id",
     name: "DetalleReceta",
     component: DetalleReceta,
