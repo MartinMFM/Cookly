@@ -50,7 +50,12 @@
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "15 minutos",
     "alergenos": ["huevos"],
-    "notas": "Se puede añadir cebolla caramelizada para un toque dulce."
+    "notas": "Se puede añadir cebolla caramelizada para un toque dulce.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=ULle2vGte8k&ab_channel=KatastrofaLaCocina",
+      "https://www.youtube.com/watch?v=THkedZNqAyU&t=7s&ab_channel=ELPA%C3%8DS",
+      "https://www.youtube.com/watch?v=nyMyLwHwJ9c&ab_channel=LACOCINADELILA"
+    ]
   },
   {
     "id": 2,

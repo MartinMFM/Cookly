@@ -164,9 +164,11 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              <path
+                d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+              ></path>
             </svg>
-            {{ userIsPremium ? 'Guardar receta' : 'Guardar receta (Premium)' }}
+            {{ userIsPremium ? "Guardar receta" : "Guardar receta (Premium)" }}
           </button>
         </section>
 
@@ -247,6 +249,140 @@
           </div>
         </section>
       </div>
+      <!-- Sección de videos - NUEVA ESTRUCTURA -->
+      <section
+        class="video-gallery-section"
+        v-if="receta.youtube && receta.youtube.length > 0"
+      >
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+              Tutoriales en Video
+            </h2>
+            <p class="section-subtitle">
+              Aprende diferentes técnicas para preparar esta receta
+            </p>
+          </div>
+
+          <div class="video-carousel">
+            <div class="video-viewport">
+              <div
+                class="video-slide"
+                v-for="(video, index) in receta.youtube"
+                :key="index"
+                :class="{ active: currentVideoIndex === index }"
+              >
+                <div class="video-wrapper">
+                  <iframe
+                    :src="getEmbedUrl(video)"
+                    frameborder="0"
+                    allowfullscreen
+                    referrerpolicy="origin"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-controls">
+              <button
+                class="control-button prev"
+                @click="prevVideo"
+                :disabled="currentVideoIndex === 0"
+                aria-label="Video anterior"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <div class="video-pagination">
+                <span class="current-index">{{ currentVideoIndex + 1 }}</span>
+                <span class="divider">/</span>
+                <span class="total-videos">{{ receta.youtube.length }}</span>
+              </div>
+
+              <button
+                class="control-button next"
+                @click="nextVideo"
+                :disabled="currentVideoIndex === receta.youtube.length - 1"
+                aria-label="Siguiente video"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="video-thumbnails">
+              <button
+                v-for="(video, index) in receta.youtube"
+                :key="index"
+                class="thumbnail-button"
+                :class="{ active: currentVideoIndex === index }"
+                @click="currentVideoIndex = index"
+                :aria-label="'Ver video ' + (index + 1)"
+              >
+                <img
+                  :src="getThumbnailUrl(video)"
+                  :alt="'Miniatura del video ' + (index + 1)"
+                  class="thumbnail-image"
+                />
+                <div class="play-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer con acciones -->
@@ -298,7 +434,13 @@
 <script>
 import api from "@/services/api";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { getFirestore, doc, getDoc, setDoc, collection } from "firebase/firestore";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+} from "firebase/firestore";
 
 export default {
   name: "RecipeDetail",
@@ -309,57 +451,88 @@ export default {
       error: null,
       userIsPremium: false,
       authListener: null,
-      user: null
+      user: null,
+      currentVideoIndex: 0,
     };
   },
   methods: {
+    getEmbedUrl(url) {
+      const videoId = url.split("v=")[1]?.split("&")[0];
+      if (!videoId) return "";
+
+      // Parámetros para minimizar errores CORS y mejorar privacidad
+      return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&enablejsapi=0&origin=${encodeURIComponent(
+        window.location.origin
+      )}&widgetid=1&iv_load_policy=3`;
+    },
+
+    getThumbnailUrl(url) {
+      const videoId = url.split("v=")[1]?.split("&")[0];
+      return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+    },
+
+    nextVideo() {
+      if (this.currentVideoIndex < this.receta.youtube.length - 1) {
+        this.currentVideoIndex++;
+      }
+    },
+
+    prevVideo() {
+      if (this.currentVideoIndex > 0) {
+        this.currentVideoIndex--;
+      }
+    },
     getPointsFromStep(step) {
       if (!step) return [];
       return step.split("-").filter((point) => point.trim().length > 0);
     },
-    
+
     async handleSaveRecipe() {
       try {
         if (!this.user) {
-          alert('Debes iniciar sesión para guardar recetas');
-          this.$router.push('/login');
+          alert("Debes iniciar sesión para guardar recetas");
+          this.$router.push("/login");
           return;
         }
-        
+
         if (!this.userIsPremium) {
-          alert('Necesitas ser usuario Premium para guardar recetas. Actualiza tu cuenta en la sección "Guardados".');
-          this.$router.push('/saved');
+          alert(
+            'Necesitas ser usuario Premium para guardar recetas. Actualiza tu cuenta en la sección "Guardados".'
+          );
+          this.$router.push("/saved");
           return;
         }
-        
+
         const db = getFirestore();
         const savedRecipeRef = doc(collection(db, "savedRecipes"));
-        
+
         const recipeData = {
-              id: this.receta.id || '',
-              nombre: this.receta.nombre || 'Sin nombre',
-              imagen: this.receta.imagen || '',
-              nacionalidad: this.receta.nacionalidad || '',
-              duracion: this.receta.duracion || '',
-              dificultad: this.receta.dificultad || '',
-              ingredientes: this.receta.ingredientes || [],
-              pasos: this.receta.pasos || [],
-              porciones: this.receta.porciones || 4 
+          id: this.receta.id || "",
+          nombre: this.receta.nombre || "Sin nombre",
+          imagen: this.receta.imagen || "",
+          nacionalidad: this.receta.nacionalidad || "",
+          duracion: this.receta.duracion || "",
+          dificultad: this.receta.dificultad || "",
+          ingredientes: this.receta.ingredientes || [],
+          pasos: this.receta.pasos || [],
+          porciones: this.receta.porciones || 4,
         };
-        
+
         await setDoc(savedRecipeRef, {
           userId: this.user.uid,
           recipe: recipeData,
-          savedAt: new Date()
+          savedAt: new Date(),
         });
-        
-        alert('✅ Receta guardada correctamente');
+
+        alert("✅ Receta guardada correctamente");
       } catch (error) {
-        console.error('Error detallado al guardar:', error);
-        alert(`Error al guardar: ${error.message || 'Por favor intenta nuevamente'}`);
+        console.error("Error detallado al guardar:", error);
+        alert(
+          `Error al guardar: ${error.message || "Por favor intenta nuevamente"}`
+        );
       }
     },
-    
+
     async setupAuthListener() {
       const auth = getAuth();
       this.authListener = onAuthStateChanged(auth, async (user) => {
@@ -372,7 +545,7 @@ export default {
           } else {
             await setDoc(doc(db, "users", user.uid), {
               isPremium: false,
-              createdAt: new Date()
+              createdAt: new Date(),
             });
             this.userIsPremium = false;
           }
@@ -380,16 +553,16 @@ export default {
           this.userIsPremium = false;
         }
       });
-    }
+    },
   },
   async created() {
     this.setupAuthListener();
-    
+
     try {
       const recetaId = this.$route.params.id;
       const todasRecetas = await api.obtenerRecetas();
       this.receta = todasRecetas.find((r) => r.id == recetaId) || {};
-      
+
       if (!this.receta.id) {
         this.error = "Receta no encontrada";
       }
@@ -404,7 +577,7 @@ export default {
     if (this.authListener) {
       this.authListener();
     }
-  }
+  },
 };
 </script>
 
@@ -491,8 +664,8 @@ export default {
 
 .recipe-badge {
   display: inline-block;
-  background: var(--accent-color);
-  color: white;
+  background: #fce297;
+  color: black;
   padding: 6px 12px;
   border-radius: 50px;
   font-size: 14px;
@@ -590,7 +763,6 @@ export default {
   padding: 30px;
   box-shadow: var(--box-shadow);
   align-self: start;
-  position: sticky;
   top: 20px;
 }
 
@@ -1020,6 +1192,286 @@ export default {
   .header-cell.quantity,
   .cell.quantity {
     width: 100px;
+  }
+}
+.video-gallery-section {
+  margin: 80px 0;
+  padding: 30px;
+  background: white;
+}
+
+.video-gallery-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.video-gallery-section .section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.video-gallery-section .section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2rem;
+  color: var(--dark-color);
+  margin-bottom: 12px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.video-gallery-section .section-title:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--accent-color);
+}
+
+.video-gallery-section .section-title svg {
+  color: #ff0000;
+}
+
+.video-gallery-section .section-subtitle {
+  color: var(--gray-color);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Carrusel de videos */
+.video-carousel {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+.video-viewport {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  margin-bottom: 30px;
+}
+
+.video-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.video-slide.active {
+  opacity: 1;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Controles del carrusel */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.control-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.control-button:hover:not(:disabled) {
+  background: #f8f8f8;
+  transform: scale(1.1);
+}
+
+.control-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-button svg {
+  stroke-width: 2.5;
+}
+
+.video-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 1.2rem;
+  color: var(--dark-color);
+}
+
+.video-pagination .current-index {
+  font-weight: 700;
+  color: #ff0000;
+}
+
+.video-pagination .divider {
+  opacity: 0.6;
+}
+
+/* Miniaturas de videos */
+.video-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.thumbnail-button {
+  position: relative;
+  width: 120px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.thumbnail-button:hover {
+  transform: translateY(-5px);
+}
+
+.thumbnail-button.active {
+  box-shadow: 0 0 0 3px #ff0000;
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.thumbnail-button:hover .play-icon {
+  opacity: 1;
+}
+
+.play-icon svg {
+  color: #ff0000;
+  margin-left: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .video-viewport {
+    max-width: 800px;
+    margin: 0 auto 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-gallery-section {
+    margin: 60px 0;
+  }
+
+  .video-gallery-section .section-title {
+    font-size: 1.8rem;
+  }
+
+  .thumbnail-button {
+    width: 100px;
+    height: 75px;
+  }
+
+  .carousel-controls {
+    gap: 20px;
+  }
+
+  .control-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-gallery-section .section-title {
+    font-size: 1.5rem;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .video-gallery-section .section-title:after {
+    width: 60px;
+  }
+
+  .video-gallery-section .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .thumbnail-button {
+    width: 80px;
+    height: 60px;
+  }
+
+  .video-pagination {
+    font-size: 1rem;
+  }
+
+  .play-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .play-icon svg {
+    width: 14px;
+    height: 14px;
   }
 }
 </style>
