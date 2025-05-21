@@ -252,7 +252,7 @@
       <!-- Sección de videos - CARRUSEL MEJORADO UX/UI -->
       <section
         class="video-gallery-section"
-        v-if="receta.youtube && receta.youtube.length > 0"
+        v-if="receta.youtube && receta.youtube.length > 0 && userIsPremium"
       >
         <div class="container">
           <div class="section-header">
@@ -455,6 +455,84 @@
                   </svg>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+        <!-- Mensaje para no premium -->
+      <section 
+        class="premium-message" 
+        v-if="receta.youtube && receta.youtube.length > 0 && !userIsPremium && user"
+      >
+        <div class="container">
+          <div class="message-content">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="premium-icon"
+            >
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"></path>
+            </svg>
+            <h3>Videos tutoriales Premium</h3>
+            <p>Accede a videos paso a paso exclusivos y muchas más ventajas con una cuenta Premium.</p>
+            <button @click="$router.push('/saved')" class="upgrade-button">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Actualizar a Premium
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mensaje para no logueados -->
+      <section 
+        class="premium-message" 
+        v-if="receta.youtube && receta.youtube.length > 0 && !user"
+      >
+        <div class="container">
+          <div class="message-content">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="premium-icon"
+            >
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"></path>
+            </svg>
+            <h3>Contenido exclusivo</h3>
+            <p>Inicia sesión y actualiza a Premium para acceder a los videos tutoriales de esta receta.</p>
+            <div class="auth-buttons">
+              <button @click="$router.push('/login')" class="login-button">
+                Iniciar sesión
+              </button>
+              <button @click="$router.push('/register')" class="register-button">
+                Registrarse
+              </button>
             </div>
           </div>
         </div>
@@ -1822,6 +1900,133 @@ export default {
   font-weight: 500;
   letter-spacing: 0.3px;
   text-transform: lowercase;
+}
+
+.premium-message {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 40px 30px;
+  margin: 60px 0;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  border-top: 4px solid var(--accent-color);
+}
+
+.premium-message .container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.premium-icon {
+  color: var(--accent-color);
+  margin-bottom: 20px;
+}
+
+.premium-message h3 {
+  font-size: 1.5rem;
+  color: var(--dark-color);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.premium-message p {
+  color: var(--gray-color);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  max-width: 80%;
+}
+
+.upgrade-button {
+  background: var(--accent-color);
+  color: white !important;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3);
+}
+
+.upgrade-button:hover {
+  background: #ff6b6b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.upgrade-button svg {
+  stroke-width: 2.5;
+  stroke: white !important;
+  fill: none;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-button {
+  background: white;
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.login-button:hover {
+  background: rgba(255, 159, 28, 0.1);
+}
+
+.register-button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.register-button:hover {
+  background: #ff8c00;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .premium-message {
+    padding: 30px 20px;
+    margin: 40px 0;
+  }
+  
+  .premium-message p {
+    max-width: 100%;
+  }
+  
+  .auth-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .login-button,
+  .register-button {
+    width: 100%;
+  }
 }
 
 /* Responsive */

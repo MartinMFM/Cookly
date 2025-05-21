@@ -149,7 +149,7 @@
             }
           }
         });
-        alert('Pago simulado con éxito. Ahora tienes acceso Premium.');
+        alert('Pago con éxito. Ahora tienes acceso Premium.');
         this.$router.push('/saved');
       }
     }
