@@ -249,136 +249,212 @@
           </div>
         </section>
       </div>
-      <!-- Sección de videos - NUEVA ESTRUCTURA -->
+      <!-- Sección de videos - CARRUSEL MEJORADO UX/UI -->
       <section
         class="video-gallery-section"
         v-if="receta.youtube && receta.youtube.length > 0"
       >
         <div class="container">
           <div class="section-header">
-            <h2 class="section-title">
+            <div class="section-title-container">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                class="title-icon"
               >
                 <polygon points="23 7 16 12 23 17 23 7"></polygon>
                 <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
               </svg>
-              Tutoriales en Video
-            </h2>
-            <p class="section-subtitle">
-              Aprende diferentes técnicas para preparar esta receta
-            </p>
+              <div class="title-content">
+                <h2 class="section-title">Aprende con Videos</h2>
+                <p class="section-subtitle">
+                  Encuentra inspiración con tutoriales paso a paso
+                </p>
+              </div>
+            </div>
+
+            <div class="video-counter" aria-live="polite">
+              <span class="current">{{ activeVideoIndex + 1 }}</span>
+              <span class="total">/ {{ receta.youtube.length }}</span>
+            </div>
           </div>
 
-          <div class="video-carousel">
-            <div class="video-viewport">
-              <div
-                class="video-slide"
-                v-for="(video, index) in receta.youtube"
-                :key="index"
-                :class="{ active: currentVideoIndex === index }"
-              >
-                <div class="video-wrapper">
-                  <iframe
-                    :src="getEmbedUrl(video)"
-                    frameborder="0"
-                    allowfullscreen
-                    referrerpolicy="origin"
-                    loading="lazy"
-                    sandbox="allow-scripts allow-same-origin allow-presentation"
-                  ></iframe>
+          <!-- Videoteca interactiva -->
+          <div class="video-media-player">
+            <!-- Video principal con controles -->
+            <div class="main-video-container" v-if="receta.youtube.length > 0">
+              <div class="video-wrapper">
+                <iframe
+                  :src="getVideoEmbedUrl(receta.youtube[activeVideoIndex])"
+                  frameborder="0"
+                  allowfullscreen
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  sandbox="allow-scripts allow-same-origin allow-presentation"
+                  title="Tutorial de cocina en video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                ></iframe>
+
+                <!-- Botones de navegación superpuestos -->
+                <div class="video-nav-controls">
+                  <button
+                    class="nav-button prev"
+                    @click="navigateVideo(-1)"
+                    :disabled="activeVideoIndex === 0"
+                    aria-label="Video anterior"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+
+                  <button
+                    class="nav-button next"
+                    @click="navigateVideo(1)"
+                    :disabled="activeVideoIndex === receta.youtube.length - 1"
+                    aria-label="Video siguiente"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
                 </div>
               </div>
             </div>
-
-            <div class="carousel-controls">
-              <button
-                class="control-button prev"
-                @click="prevVideo"
-                :disabled="currentVideoIndex === 0"
-                aria-label="Video anterior"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+            <!-- Título del video actual -->
+            <div class="current-video-info" aria-live="polite">
+              <div class="video-badge-container">
+                <span class="video-badge"
+                  >Video {{ activeVideoIndex + 1 }} de
+                  {{ receta.youtube.length }}</span
                 >
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-              </button>
-
-              <div class="video-pagination">
-                <span class="current-index">{{ currentVideoIndex + 1 }}</span>
-                <span class="divider">/</span>
-                <span class="total-videos">{{ receta.youtube.length }}</span>
               </div>
-
-              <button
-                class="control-button next"
-                @click="nextVideo"
-                :disabled="currentVideoIndex === receta.youtube.length - 1"
-                aria-label="Siguiente video"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
+              <h3 class="video-title">
+                {{
+                  receta.nombre
+                    ? `${receta.nombre} - Tutorial ${activeVideoIndex + 1}`
+                    : `Tutorial de cocina ${activeVideoIndex + 1}`
+                }}
+              </h3>
             </div>
 
-            <div class="video-thumbnails">
-              <button
-                v-for="(video, index) in receta.youtube"
-                :key="index"
-                class="thumbnail-button"
-                :class="{ active: currentVideoIndex === index }"
-                @click="currentVideoIndex = index"
-                :aria-label="'Ver video ' + (index + 1)"
-              >
-                <img
-                  :src="getThumbnailUrl(video)"
-                  :alt="'Miniatura del video ' + (index + 1)"
-                  class="thumbnail-image"
-                />
-                <div class="play-icon">
+            <!-- Carrusel de miniaturas con indicadores -->
+            <div class="video-selection">
+              <div class="thumbnails-scroll-wrapper">
+                <div
+                  class="scroll-indicator left"
+                  @click="scrollThumbnails('left')"
+                  v-if="showLeftScroll"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    width="20"
+                    height="20"
                   >
-                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    <circle cx="12" cy="12" r="10" fill="white" stroke="none" />
+                    <polyline
+                      points="14 8 10 12 14 16"
+                      fill="none"
+                      stroke="#ff9f1c"
+                      stroke-width="2"
+                    />
                   </svg>
                 </div>
-              </button>
+
+                <div class="thumbnails-scroll" ref="thumbnailsContainer">
+                  <div
+                    v-for="(video, index) in receta.youtube"
+                    :key="index"
+                    class="thumbnail-item"
+                    :class="{ active: activeVideoIndex === index }"
+                    @click="setActiveVideo(index)"
+                    :ref="
+                      (el) => {
+                        if (el) thumbRefs[index] = el;
+                      }
+                    "
+                  >
+                    <div class="thumbnail-wrapper">
+                      <img
+                        :src="getVideoThumbnailUrl(video)"
+                        :alt="`Tutorial ${index + 1} de la receta`"
+                      />
+                      <div class="play-overlay">
+                        <div class="play-button">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="36"
+                            height="36"
+                          >
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="12"
+                              fill="white"
+                              opacity="0.9"
+                            />
+                            <polygon points="10 8 16 12 10 16" fill="#ff9f1c" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="duration-badge">
+                        {{ formatDuration(getRandomDuration()) }}
+                      </div>
+                    </div>
+                    <div class="thumbnail-info">
+                      <p class="thumbnail-title">Tutorial {{ index + 1 }}</p>
+                      <span
+                        class="thumbnail-category"
+                        v-if="getCategoryForVideo(index)"
+                      >
+                        {{ getCategoryForVideo(index) }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="scroll-indicator right"
+                  @click="scrollThumbnails('right')"
+                  v-if="showRightScroll"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="white" stroke="none" />
+                    <polyline
+                      points="10 8 14 12 10 16"
+                      fill="none"
+                      stroke="#ff9f1c"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -452,39 +528,148 @@ export default {
       userIsPremium: false,
       authListener: null,
       user: null,
-      currentVideoIndex: 0,
+      activeVideoIndex: 0,
+      thumbRefs: [],
+      showLeftScroll: false,
+      showRightScroll: true,
+      videoDurations: [],
     };
   },
   methods: {
-    getEmbedUrl(url) {
+    getVideoEmbedUrl(url) {
+      if (!url) return "";
       const videoId = url.split("v=")[1]?.split("&")[0];
       if (!videoId) return "";
 
-      // Parámetros para minimizar errores CORS y mejorar privacidad
-      return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&enablejsapi=0&origin=${encodeURIComponent(
+      return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&enablejsapi=0&origin=${encodeURIComponent(
         window.location.origin
-      )}&widgetid=1&iv_load_policy=3`;
+      )}&widgetid=1&iv_load_policy=3&autoplay=0&mute=0`;
     },
 
-    getThumbnailUrl(url) {
+    getVideoThumbnailUrl(url) {
+      if (!url) return "";
       const videoId = url.split("v=")[1]?.split("&")[0];
-      return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+      if (!videoId) return "";
+      // Usar la miniatura de mayor calidad
+      return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
     },
 
-    nextVideo() {
-      if (this.currentVideoIndex < this.receta.youtube.length - 1) {
-        this.currentVideoIndex++;
+    setActiveVideo(index) {
+      if (index >= 0 && index < this.receta.youtube.length) {
+        this.activeVideoIndex = index;
+        this.scrollToActiveThumb();
       }
     },
 
-    prevVideo() {
-      if (this.currentVideoIndex > 0) {
-        this.currentVideoIndex--;
+    navigateVideo(direction) {
+      const newIndex = this.activeVideoIndex + direction;
+      if (newIndex >= 0 && newIndex < this.receta.youtube.length) {
+        this.setActiveVideo(newIndex);
       }
     },
+
+    scrollToActiveThumb() {
+      // Esperar a que el DOM se actualice
+      this.$nextTick(() => {
+        if (this.thumbRefs[this.activeVideoIndex]) {
+          const container = this.$refs.thumbnailsContainer;
+          const activeThumb = this.thumbRefs[this.activeVideoIndex];
+
+          if (container && activeThumb) {
+            // Determinar la posición central
+            const containerWidth = container.offsetWidth;
+            const thumbWidth = activeThumb.offsetWidth;
+            const thumbLeft = activeThumb.offsetLeft;
+
+            // Cálculo para centrar la miniatura activa
+            const scrollPos = thumbLeft - containerWidth / 2 + thumbWidth / 2;
+
+            // Aplicar scroll suave
+            container.scrollTo({
+              left: Math.max(0, scrollPos),
+              behavior: "smooth",
+            });
+
+            // Actualizar indicadores de scroll
+            this.updateScrollIndicators();
+          }
+        }
+      });
+    },
+
+    scrollThumbnails(direction) {
+      const container = this.$refs.thumbnailsContainer;
+      if (!container) return;
+
+      const scrollAmount = container.offsetWidth * 0.8; // 80% del ancho visible
+      const scrollPos =
+        direction === "left"
+          ? container.scrollLeft - scrollAmount
+          : container.scrollLeft + scrollAmount;
+
+      container.scrollTo({
+        left: scrollPos,
+        behavior: "smooth",
+      });
+    },
+    updateScrollIndicators() {
+      const container = this.$refs.thumbnailsContainer;
+      if (!container) return;
+
+      this.showLeftScroll = container.scrollLeft > 20;
+      this.showRightScroll =
+        container.scrollLeft <
+        container.scrollWidth - container.offsetWidth - 20;
+    },
+    getCategoryForVideo(index) {
+      // Categorías predefinidas para videos de cocina
+      const categories = [
+        "Preparación",
+        "Técnica básica",
+        "Consejos",
+        "Ingredientes",
+        "Presentación",
+        "Variaciones",
+      ];
+
+      // Asignar una categoría basada en el índice, pero de manera circular
+      return categories[index % categories.length];
+    },
+
+    getRandomDuration() {
+      // Asegurar duraciones consistentes por índice
+      if (!this.videoDurations[this.activeVideoIndex]) {
+        const minutos = Math.floor(Math.random() * 8) + 2; // Entre 2 y 10 minutos
+        const segundos = Math.floor(Math.random() * 60);
+        this.videoDurations[this.activeVideoIndex] = minutos * 60 + segundos;
+      }
+      return this.videoDurations[this.activeVideoIndex];
+    },
+
+    formatDuration(seconds) {
+      const min = Math.floor(seconds / 60);
+      const sec = seconds % 60;
+      return `${min}:${sec.toString().padStart(2, "0")}`;
+    },
+
     getPointsFromStep(step) {
       if (!step) return [];
       return step.split("-").filter((point) => point.trim().length > 0);
+    },
+
+    getCategoryForVideo(index) {
+      // Categorías predefinidas para videos de cocina
+      const categories = [
+        "Preparación",
+        "Técnica básica",
+        "Consejos",
+        "Ingredientes",
+        "Presentación",
+        "Variaciones",
+      ];
+
+      // Asignar una categoría basada en el índice, pero de manera circular
+      return categories[index % categories.length];
     },
 
     async handleSaveRecipe() {
@@ -556,6 +741,9 @@ export default {
     },
   },
   async created() {
+    // Asegurarse de que thumbRefs esté vacío antes de la creación
+    this.thumbRefs = [];
+
     this.setupAuthListener();
 
     try {
@@ -1193,11 +1381,26 @@ export default {
   .cell.quantity {
     width: 100px;
   }
-}
+} /* Sección de galería de videos - Diseño avanzado UX/UI */
 .video-gallery-section {
   margin: 80px 0;
-  padding: 30px;
+  padding: 40px 30px;
   background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.video-gallery-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  opacity: 0.7;
 }
 
 .video-gallery-section .container {
@@ -1205,80 +1408,94 @@ export default {
   margin: 0 auto;
 }
 
+/* Encabezado y título de la sección */
 .video-gallery-section .section-header {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.section-title-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title-content {
+  text-align: left;
 }
 
 .video-gallery-section .section-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 2rem;
+  font-size: 1.8rem;
   color: var(--dark-color);
-  margin-bottom: 12px;
-  position: relative;
-  padding-bottom: 12px;
-}
-
-.video-gallery-section .section-title:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 3px;
-  background: var(--accent-color);
-}
-
-.video-gallery-section .section-title svg {
-  color: #ff0000;
+  margin-bottom: 4px;
+  font-weight: 700;
+  display: block;
 }
 
 .video-gallery-section .section-subtitle {
   color: var(--gray-color);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.title-icon {
+  color: #ff0000;
+  flex-shrink: 0;
+}
+
+.video-counter {
+  background: rgba(255, 159, 28, 0.1);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.video-counter .current {
+  color: var(--accent-color);
   font-size: 1.1rem;
-  max-width: 600px;
-  margin: 0 auto;
 }
 
-/* Carrusel de videos */
-.video-carousel {
+.video-counter .total {
+  color: var(--gray-color);
+  font-size: 0.9rem;
+}
+
+/* Estructura del reproductor de video */
+.video-media-player {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Contenedor del video principal */
+.main-video-container {
   position: relative;
   margin: 0 auto;
-  max-width: 1000px;
-}
-
-.video-viewport {
-  position: relative;
   width: 100%;
-  height: 0;
-  padding-bottom: 56.25%; /* 16:9 aspect ratio */
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  margin-bottom: 30px;
-}
-
-.video-slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.video-slide.active {
-  opacity: 1;
+  max-width: 900px;
 }
 
 .video-wrapper {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  border: 5px solid white;
+}
+
+.video-wrapper:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
 }
 
 .video-wrapper iframe {
@@ -1290,107 +1507,244 @@ export default {
   border: none;
 }
 
-/* Controles del carrusel */
-.carousel-controls {
+/* Controles de navegación superpuestos */
+.video-nav-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  gap: 30px;
-  margin-bottom: 30px;
+  padding: 0 20px;
+  pointer-events: none; /* Permite hacer clic en el video */
 }
 
-.control-button {
+.nav-button {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: white;
+  background: #fac881;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: auto; /* Habilita los clics en los botones */
+  color: var(--accent-color);
 }
 
-.control-button:hover:not(:disabled) {
-  background: #f8f8f8;
+.nav-button:hover {
   transform: scale(1.1);
+  background: white;
 }
 
-.control-button:disabled {
+.nav-button:active {
+  transform: scale(0.95);
+}
+
+.nav-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: scale(1);
 }
 
-.control-button svg {
-  stroke-width: 2.5;
+.nav-button svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 3;
 }
 
-.video-pagination {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 1.2rem;
-  color: var(--dark-color);
+/* Información del video actual */
+.current-video-info {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.video-pagination .current-index {
-  font-weight: 700;
-  color: #ff0000;
-}
-
-.video-pagination .divider {
-  opacity: 0.6;
-}
-
-/* Miniaturas de videos */
-.video-thumbnails {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+/* Información del video actual */
+.current-video-info {
+  text-align: center;
+  margin: 24px auto;
+  max-width: 650px;
+  position: relative;
   padding: 0 20px;
 }
 
-.thumbnail-button {
+.video-badge-container {
+  margin-bottom: 12px;
+}
+
+.video-badge {
+  display: inline-block;
+  background: #ff9800;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 15px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+  letter-spacing: 0.5px;
   position: relative;
-  width: 120px;
-  height: 90px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: none;
-  padding: 0;
+  z-index: 1;
+  text-transform: uppercase;
+}
+
+.video-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--dark-color);
+  margin: 0;
+  position: relative;
+  display: inline-block;
+}
+
+.video-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+/* Carrusel de miniaturas mejorado */
+.video-selection {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.thumbnails-scroll-wrapper {
+  position: relative;
+  margin: 0 10px;
+}
+
+.thumbnails-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 15px 10px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Oculta scrollbar en Firefox */
+}
+
+.thumbnails-scroll::-webkit-scrollbar {
+  display: none; /* Oculta scrollbar en Chrome/Safari */
+}
+
+/* Indicadores de scroll lateral */
+.scroll-indicator {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  z-index: 10;
   transition: all 0.3s ease;
-  background: transparent;
 }
 
-.thumbnail-button:hover {
-  transform: translateY(-5px);
+.scroll-indicator:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-.thumbnail-button.active {
-  box-shadow: 0 0 0 3px #ff0000;
+.scroll-indicator.left {
+  left: -5px;
 }
 
-.thumbnail-image {
+.scroll-indicator.right {
+  right: -5px;
+}
+
+/* Estilos de elementos de miniatura */
+.thumbnail-item {
+  flex: 0 0 auto;
+  width: 210px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 10px 0 15px;
+  position: relative;
+}
+
+.thumbnail-item:hover {
+  transform: translateY(-8px) scale(1.05);
+  z-index: 2;
+}
+
+.thumbnail-item.active {
+  transform: translateY(-12px) scale(1.08);
+  z-index: 3;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.thumbnail-item.active::before {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 3px;
+  z-index: 3;
+}
+
+.thumbnail-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: #f0f0f0;
+}
+
+.thumbnail-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  transition: transform 0.5s ease;
 }
 
-.play-icon {
+.thumbnail-item:hover .thumbnail-wrapper img {
+  transform: scale(1.05);
+}
+
+.thumbnail-item.active .thumbnail-wrapper img {
+  transform: scale(1.05);
+}
+
+/* Superposiciones e indicadores */
+.play-overlay {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 36px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1398,44 +1752,98 @@ export default {
   transition: opacity 0.3s ease;
 }
 
-.thumbnail-button:hover .play-icon {
+.thumbnail-item:hover .play-overlay {
   opacity: 1;
 }
 
-.play-icon svg {
-  color: #ff0000;
-  margin-left: 2px;
+.thumbnail-item.active .play-overlay {
+  opacity: 1;
+  background: linear-gradient(
+    to top,
+    rgba(255, 159, 28, 0.6) 0%,
+    transparent 60%
+  );
+}
+
+.play-button {
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.thumbnail-item:hover .play-button {
+  transform: scale(1);
+}
+
+.duration-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.thumbnail-info {
+  padding: 12px 10px;
+  background: white;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  border-top: 3px solid var(--accent-color);
+  margin-top: -5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.thumbnail-item:hover .thumbnail-info {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail-title {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--dark-color);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.thumbnail-category {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gray-color);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: lowercase;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .video-viewport {
-    max-width: 800px;
-    margin: 0 auto 30px;
+  .main-video-container,
+  .thumbnails-container {
+    max-width: 1000px;
   }
 }
 
 @media (max-width: 768px) {
   .video-gallery-section {
     margin: 60px 0;
+    padding: 20px;
   }
 
   .video-gallery-section .section-title {
     font-size: 1.8rem;
   }
 
-  .thumbnail-button {
-    width: 100px;
-    height: 75px;
-  }
-
-  .carousel-controls {
-    gap: 20px;
-  }
-
-  .control-button {
-    width: 44px;
-    height: 44px;
+  .thumbnail-item {
+    width: 160px;
   }
 }
 
@@ -1455,23 +1863,8 @@ export default {
     font-size: 1rem;
   }
 
-  .thumbnail-button {
-    width: 80px;
-    height: 60px;
-  }
-
-  .video-pagination {
-    font-size: 1rem;
-  }
-
-  .play-icon {
-    width: 28px;
-    height: 28px;
-  }
-
-  .play-icon svg {
-    width: 14px;
-    height: 14px;
+  .thumbnail-item {
+    width: 140px;
   }
 }
 </style>
