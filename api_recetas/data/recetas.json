@@ -107,7 +107,12 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
     "alergenos": ["gluten", "lácteos"],
-    "notas": "Se puede sustituir el pollo por tofu para una versión vegetariana."
+    "notas": "Se puede sustituir el pollo por tofu para una versión vegetariana.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=t0kxpTZfilo&ab_channel=RecetasDeCocina", 
+      "https://www.youtube.com/watch?v=DIFkoFmDxUg&ab_channel=RecetasDeCocina", 
+      "https://www.youtube.com/watch?v=xaaOAnZRB7Q&t=3s_channel=CocinaParaTodos"
+    ]
   },
   {
     "id": 3,
@@ -164,7 +169,12 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "15 minutos",
     "alergenos": ["huevos", "gluten", "lácteos"],
-    "notas": "No usar crema para una auténtica carbonara."
+    "notas": "No usar crema para una auténtica carbonara.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=OIs9tgALGNU", 
+      "https://www.youtube.com/watch?v=jlcFwYwiuwY", 
+      "https://www.youtube.com/watch?v=LdIXHcZRlCk_channel=RecetaParaTodos"
+    ]
   },
   {
     "id": 4,
@@ -223,7 +233,12 @@
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "30 minutos",
     "alergenos": ["huevos", "gluten", "lácteos", "frutos secos"],
-    "notas": "Para un brownie más esponjoso, hornear 5 minutos más."
+    "notas": "Para un brownie más esponjoso, hornear 5 minutos más.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=986Qa1UeFKs", 
+      "https://www.youtube.com/watch?v=gnsKGFsZvxg", 
+      "https://www.youtube.com/watch?v=JXfZ9j_ngvU"
+    ]
   },
   {
     "id": 5,
@@ -1233,5 +1248,46 @@
     "tiempo_coccion": "10 minutos",
     "alergenos": "ninguno",
     "notas": "Puedes agregar un poco de cebolla o ajo al puré para más sabor."
+  }, 
+  {
+    "id": 21,
+    "nombre": "Arepas venezolanas",
+    "ingredientes": [
+      { "nombre": "harina de maíz precocida", "cantidad": "2 tazas" },
+      { "nombre": "agua", "cantidad": "2.5 tazas" },
+      { "nombre": "sal", "cantidad": "1 cucharadita" },
+      { "nombre": "aceite", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Venezolana",
+    "duracion": "25 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://imag.bonviveur.com/arepas-venezolanas-caseras-rellenas.jpg",
+    "pasos": [
+      "Mezclar la harina, agua y sal hasta obtener una masa suave.",
+      "Formar bolas y aplastarlas en forma de disco.",
+      "Cocinar en sartén con un poco de aceite hasta dorar ambos lados.",
+      "Opcional: abrir y rellenar al gusto."
+    ],
+    "url": "https://ejemplo.com/receta/arepas-venezolanas",
+    "dificultad": "Fácil",
+    "tipo_comida": "Desayuno",
+    "calorias": 280,
+    "etiquetas": ["tradicional", "sin gluten", "rápida"],
+    "ocasion": ["desayuno", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "bol"],
+    "valoracion": 4.7,
+    "veces_preparada": 890,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": [],
+    "notas": "Puedes rellenarlas con queso, aguacate o carne.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=FeQvEvqvxxQ&ab_channel=ComidaVenezolana",
+      "https://www.youtube.com/watch?v=GQvJwP5VlQ0&ab_channel=JaujaCocinaMexicana",
+      "https://www.youtube.com/watch?v=ZarW-xoEUVQ&ab_channel=SazónEnCasa"
+    ]
   }
+
 ]
