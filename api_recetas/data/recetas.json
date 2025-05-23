@@ -308,7 +308,12 @@
     "tiempo_preparacion": "20 minutos",
     "tiempo_coccion": "15 minutos",
     "alergenos": ["huevos", "mariscos", "frutos secos", "soja"],
-    "notas": "Para versión vegana, omitir huevo y gambas, usar más tofu."
+    "notas": "Para versión vegana, omitir huevo y gambas, usar más tofu.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=xWDwcDTQxs8", 
+      "https://www.youtube.com/watch?v=MGmqUc8hJqI", 
+      "https://www.youtube.com/watch?v=hMKOZfftJ-0"
+    ]
   },
   {
     "id": 6,
@@ -378,7 +383,12 @@
     "tiempo_preparacion": "30 minutos",
     "tiempo_coccion": "20 minutos",
     "alergenos": ["lácteos", "gluten"],
-    "notas": "Para versión vegana, sustituir pollo por soya texturizada y crema por crema vegetal."
+    "notas": "Para versión vegana, sustituir pollo por soya texturizada y crema por crema vegetal.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=2qLW0VvS8zg", 
+      "https://www.youtube.com/watch?v=E_qLMOf9lDs", 
+      "https://www.youtube.com/watch?v=74yhNcxu_tQ"
+    ]
   },
   {
     "id": 7,
@@ -443,7 +453,12 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
     "alergenos": ["gluten", "lácteos"],
-    "notas": "Para versión vegana, omitir queso y usar queso vegetal."
+    "notas": "Para versión vegana, omitir queso y usar queso vegetal.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=_lBEEftfkQQ", 
+      "https://www.youtube.com/watch?v=Je2Qy93WR1k", 
+      "https://www.youtube.com/watch?v=4ObiKXVEGns"
+    ]
   },
   {
     "id": 8,
@@ -513,7 +528,12 @@
     "tiempo_preparacion": "30 minutos",
     "tiempo_coccion": "90 minutos",
     "alergenos": ["gluten"],
-    "notas": "Se puede cocinar en horno a 160°C por 2 horas si no se tiene vaporera."
+    "notas": "Se puede cocinar en horno a 160°C por 2 horas si no se tiene vaporera.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=a5r_LOJicfM", 
+      "https://www.youtube.com/watch?v=B2YC-i8cG8g", 
+      "https://www.youtube.com/watch?v=avMnmaIPrTM"
+    ]
   },
   {
     "id": 9,
@@ -583,7 +603,12 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "15 minutos",
     "alergenos": ["lácteos", "gluten"],
-    "notas": "Para versión vegana, usar quesos vegetales y crema de soya."
+    "notas": "Para versión vegana, usar quesos vegetales y crema de soya.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=uRw5aSM1VWY", 
+      "https://www.youtube.com/watch?v=FW5CvLij74c", 
+      "https://www.youtube.com/watch?v=M1an3eQEf4w"
+    ]
   },
   {
     "id": 10,
@@ -647,7 +672,12 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "50 minutos",
     "alergenos": "lácteos",
-    "notas": "Se puede sustituir la leche por opciones vegetales para una versión vegana."
+    "notas": "Se puede sustituir la leche por opciones vegetales para una versión vegana.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=GzMG6MnJeOI", 
+      "https://www.youtube.com/watch?v=FstzeY7oKT4", 
+      "https://www.youtube.com/watch?v=xQsPiAf-t1Q"
+    ]
   },
   {
     "id": 11,
@@ -725,7 +755,12 @@
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "25 minutos",
     "alergenos": "lácteos",
-    "notas": "Puedes usar queso rallado en lugar de queso fresco si lo prefieres."
+    "notas": "Puedes usar queso rallado en lugar de queso fresco si lo prefieres.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=HZurNDgaYpI", 
+      "https://www.youtube.com/watch?v=3FIMvqlbCpE", 
+      "https://www.youtube.com/watch?v=r4gjIWGNa2Q"
+    ]
   },
   {
     "id": 12,
@@ -793,7 +828,12 @@
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "25 minutos",
     "alergenos": "ninguno",
-    "notas": "Puedes reutilizar el agua de jamaica para hacer una bebida."
+    "notas": "Puedes reutilizar el agua de jamaica para hacer una bebida.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=5M6I4_z_QuM", 
+      "https://www.youtube.com/watch?v=ShB1yE2VjXc", 
+      "https://www.youtube.com/watch?v=Ncgo-2bMIIg"
+    ]
   },
   {
     "id": 13,
