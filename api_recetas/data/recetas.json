@@ -96,7 +96,7 @@
     ],
     "url": "https://ejemplo.com/receta/ensalada-cesar",
     "dificultad": "Fácil",
-    "tipo_comida": "Entrante",
+    "tipo_comida": "Entrada",
     "calorias": 250,
     "etiquetas": ["fresca", "rápida", "light"],
     "ocasion": ["almuerzo", "cena"],
@@ -1307,7 +1307,7 @@
     ],
     "url": "https://ejemplo.com/receta/tacos-de-papa",
     "dificultad": "Fácil",
-    "tipo_comida": "Comida o cena",
+    "tipo_comida": "Comida",
     "calorias": 350,
     "etiquetas": ["vegano", "económico", "tradicional", "crujiente"],
     "ocasion": ["comida", "antojito"],
@@ -1394,7 +1394,7 @@
     ],
     "url": "https://ejemplo.com/receta/gazpacho-andaluz",
     "dificultad": "Fácil",
-    "tipo_comida": "Entrante",
+    "tipo_comida": "Entrada",
     "calorias": 120,
     "etiquetas": ["refrescante", "ligera", "tradicional"],
     "ocasion": ["aperitivo", "verano"],
@@ -1634,15 +1634,15 @@
     "id": 28,
     "nombre": "Sándwich de Queso a la Plancha",
     "ingredientes": [
-      { "nombre": "pan de molde", "cantidad": "2 rebanadas" },
-      { "nombre": "queso en lonchas", "cantidad": "2 lonchas" },
+      { "nombre": "pan", "cantidad": "2 rebanadas" },
+      { "nombre": "queso", "cantidad": "2 lonchas" },
       { "nombre": "mantequilla", "cantidad": "1 cucharada" }
     ],
     "nacionalidad": "Estadounidense",
     "duracion": "10 minutos",
     "vegana": false,
     "vegetariana": true,
-    "imagen": "https://stordfkenticomedia.blob.core.windows.net/df-us/rms/media/recipemediafiles/recipe%20images%20and%20files/k12/desktop%20(900x600)/2023.may/k12_grilled-herb-and-cheese_placeholder_900x600.jpg?ext=.jpg",
+    "imagen": "https://st3.depositphotos.com/1006753/15335/i/450/depositphotos_153350144-stock-photo-grilled-cheese-sandwich.jpg",
     "pasos": [
       "Untar mantequilla en un lado de cada rebanada de pan.",
       "Colocar el queso entre las rebanadas con la mantequilla hacia afuera.",
@@ -1661,7 +1661,7 @@
     "tiempo_preparacion": "2 minutos",
     "tiempo_coccion": "8 minutos",
     "alergenos": ["gluten", "lácteos"],
-    "notas": "Puedes añadir tomate o jamón si lo deseas.",
+    "notas": "Puedes añadir tomate o jamón si lo deseas. Si no tienes mantequilla, puedes usar aceite de oliva.",
     "youtube": [
       "https://www.youtube.com/watch?v=ZUW88bdVao8",
       "https://www.youtube.com/watch?v=LV80k0Bvmq4",
@@ -1769,7 +1769,7 @@
     ],
     "url": "https://ejemplo.com/receta/tortilla-francesa",
     "dificultad": "Fácil",
-    "tipo_comida": "Desayuno / Cena ligera",
+    "tipo_comida": "Desayuno",
     "calorias": 150,
     "etiquetas": ["rápido", "fácil", "económico"],
     "ocasion": ["desayuno", "cena"],
@@ -1784,12 +1784,256 @@
     "youtube": [
       "https://www.youtube.com/watch?v=lMsdklDAq3Q"
     ]
+  }, 
+  {
+    "id": 32,
+    "nombre": "Pollo al Horno con Papas",
+    "ingredientes": [
+      { "nombre": "muslos de pollo", "cantidad": "4 unidades" },
+      { "nombre": "papas", "cantidad": "3 medianas" },
+      { "nombre": "aceite de oliva", "cantidad": "2 cucharadas" },
+      { "nombre": "sal", "cantidad": "al gusto" },
+      { "nombre": "pimienta", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "60 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://content-cocina.lecturas.com/medio/2022/07/12/pollo-al-horno-con-limon_3095524e_1200x1200.jpg",
+    "pasos": [
+      "Pelar y cortar las papas en rodajas gruesas.",
+      "Colocar los muslos de pollo y las papas en una bandeja para horno.",
+      "Rociar con aceite de oliva, sal y pimienta.",
+      "Hornear a 200°C durante 50-60 minutos, hasta que el pollo esté dorado.",
+      "Servir caliente."
+    ],
+    "url": "https://ejemplo.com/receta/pollo-horno-papas",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 450,
+    "etiquetas": ["horneado", "sencillo", "casero"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["horno", "bandeja"],
+    "valoracion": 4.7,
+    "veces_preparada": 2200,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "50 minutos",
+    "alergenos": [],
+    "notas": "Puedes añadir romero o limón para más sabor.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=bqZ5mKYc0AQ",
+      "https://www.youtube.com/watch?v=KNmc4yTV8qQ"
+    ]
+  }, 
+  {
+    "id": 33,
+    "nombre": "Pollo Salteado con Verduras",
+    "ingredientes": [
+      { "nombre": "pechuga de pollo", "cantidad": "300 g" },
+      { "nombre": "zanahoria", "cantidad": "1 unidad" },
+      { "nombre": "pimiento", "cantidad": "1 unidad" },
+      { "nombre": "salsa de soja", "cantidad": "2 cucharadas" },
+      { "nombre": "aceite vegetal", "cantidad": "1 cucharada" }
+    ],
+    "nacionalidad": "Asiática",
+    "duracion": "20 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://imag.bonviveur.com/salteado-de-pollo-con-verduras.jpg",
+    "pasos": [
+      "Cortar el pollo y las verduras en tiras finas.",
+      "Calentar el aceite en una sartén o wok.",
+      "Saltear el pollo hasta que esté cocido.",
+      "Agregar las verduras y saltear por 5 minutos más.",
+      "Incorporar la salsa de soja, mezclar y servir."
+    ],
+    "url": "https://ejemplo.com/receta/pollo-salteado-verduras",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 300,
+    "etiquetas": ["rápido", "ligero", "saludable"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "cuchillo", "tabla"],
+    "valoracion": 4.6,
+    "veces_preparada": 1800,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": ["soja"],
+    "notas": "Puedes añadir brócoli o champiñones si tienes.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=YzM5ASZfvHs",
+      "https://www.youtube.com/watch?v=qtyDJtWfbZc",
+      "https://www.youtube.com/watch?v=jSiZzQ7hepc"
+    ]
+  }, 
+  {
+    "id": 34,
+    "nombre": "Pollo al Limón",
+    "ingredientes": [
+      { "nombre": "pechugas de pollo", "cantidad": "2 unidades" },
+      { "nombre": "limón", "cantidad": "1 unidad (jugo y ralladura)" },
+      { "nombre": "ajo", "cantidad": "2 dientes" },
+      { "nombre": "aceite de oliva", "cantidad": "1 cucharada" },
+      { "nombre": "sal y pimienta", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Mediterránea",
+    "duracion": "25 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://polloseldorado.co/wp-content/uploads/2023/09/pollo-al-limon-portada.jpg",
+    "pasos": [
+      "Salpimentar las pechugas de pollo.",
+      "En una sartén, calentar el aceite y dorar el pollo por ambos lados.",
+      "Añadir el ajo picado y cocinar 1 minuto.",
+      "Verter el jugo y ralladura de limón, tapar y cocinar a fuego bajo por 10 minutos.",
+      "Servir con arroz o ensalada."
+    ],
+    "url": "https://ejemplo.com/receta/pollo-limon",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 280,
+    "etiquetas": ["rápido", "liviano", "cítrico"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["verano", "primavera"],
+    "equipamiento": ["sartén", "rallador", "tabla"],
+    "valoracion": 4.5,
+    "veces_preparada": 1500,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "15 minutos",
+    "alergenos": [],
+    "notas": "Puedes agregar un poco de miel para un toque agridulce.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=ndkGlWQNCM4",
+      "https://www.youtube.com/watch?v=XWTIOs6hh2A"
+    ]
+  }, 
+  {
+    "id": 35,
+    "nombre": "Arroz frito con verduras",
+    "ingredientes": [
+      { "nombre": "arroz cocido", "cantidad": "2 tazas" },
+      { "nombre": "zanahoria", "cantidad": "1 unidad" },
+      { "nombre": "pimiento rojo", "cantidad": "1 unidad" },
+      { "nombre": "salsa de soja", "cantidad": "2 cucharadas" },
+      { "nombre": "aceite", "cantidad": "1 cucharada" }
+    ],
+    "nacionalidad": "Asiática",
+    "duracion": "20 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://recetasdecocina.elmundo.es/wp-content/uploads/2025/03/wok-de-arroz-1024x683.jpg",
+    "pasos": [
+      "Picar las verduras en cubos pequeños.",
+      "Saltear las verduras en aceite hasta que estén tiernas.",
+      "Agregar el arroz cocido y mezclar bien.",
+      "Incorporar la salsa de soja y saltear 5 minutos más.",
+      "Servir caliente."
+    ],
+    "url": "https://ejemplo.com/receta/arroz-frito-verduras",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 300,
+    "etiquetas": ["vegano", "rápido", "económico"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "cuchillo", "tabla"],
+    "valoracion": 4.6,
+    "veces_preparada": 1800,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": ["soja"],
+    "notas": "Puedes añadir cebollín o semillas de sésamo para más sabor.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=g1jkAJCQoVY",
+      "https://www.youtube.com/watch?v=tromyyuefTs",
+      "https://www.youtube.com/watch?v=66BNrvd2uaw"
+    ]
+  }, 
+  {
+    "id": 36,
+    "nombre": "Caldo de arroz con pollo",
+    "ingredientes": [
+      { "nombre": "arroz", "cantidad": "1/2 taza" },
+      { "nombre": "pollo (muslo o pechuga)", "cantidad": "250 g" },
+      { "nombre": "zanahoria", "cantidad": "1 unidad" },
+      { "nombre": "cebolla", "cantidad": "1/2 unidad" },
+      { "nombre": "agua", "cantidad": "1 litro" },
+      { "nombre": "sal", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Latinoamericana",
+    "duracion": "35 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://facilycasero.com/wp-content/uploads/2020/12/Chicken-and-Rice-Soup_post_01-683x1024.jpg",
+    "pasos": [
+      "Hervir el pollo con agua, sal, cebolla y zanahoria por 20 minutos.",
+      "Retirar el pollo, desmenuzarlo y volver a la olla.",
+      "Agregar el arroz y cocinar 15 minutos más.",
+      "Rectificar sal y servir caliente."
+    ],
+    "url": "https://ejemplo.com/receta/sopa-arroz-pollo",
+    "dificultad": "Fácil",
+    "tipo_comida": "Entrada",
+    "calorias": 260,
+    "etiquetas": ["tradicional", "casera", "reconfortante"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["invierno", "otoño"],
+    "equipamiento": ["olla", "cuchillo", "tabla"],
+    "valoracion": 4.7,
+    "veces_preparada": 1200,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "25 minutos",
+    "alergenos": [],
+    "notas": "Puedes añadir un toque de cilantro fresco al final.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=09wL0xN8aUg"
+    ]
+  }, 
+  {
+    "id": 37,
+    "nombre": "Tacos de carne asada",
+    "ingredientes": [
+      { "nombre": "carne de res (falda o arrachera)", "cantidad": "300 g" },
+      { "nombre": "tortillas de maíz", "cantidad": "8 unidades" },
+      { "nombre": "cebolla", "cantidad": "1/2 unidad" },
+      { "nombre": "cilantro", "cantidad": "al gusto" },
+      { "nombre": "limón", "cantidad": "2 unidades" },
+      { "nombre": "sal", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "30 minutos",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://i.pinimg.com/736x/6c/33/05/6c3305d98d9ad2855a0109b42089d0fb.jpg",
+    "pasos": [
+      "Asar la carne en una sartén o parrilla hasta que esté dorada.",
+      "Picar la carne en trozos pequeños.",
+      "Calentar las tortillas.",
+      "Rellenar con carne, cebolla picada y cilantro.",
+      "Servir con limón al gusto."
+    ],
+    "url": "https://ejemplo.com/receta/tacos-carne-asada",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 400,
+    "etiquetas": ["típico", "rápido", "taquiza"],
+    "ocasion": ["cena", "fiesta"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "tabla", "cuchillo"],
+    "valoracion": 4.8,
+    "veces_preparada": 2100,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "20 minutos",
+    "alergenos": [],
+    "notas": "Puedes acompañar con salsa verde o roja y guacamole.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=TdbcEGJayZQ",
+      "https://www.youtube.com/watch?v=EuGgsffUX8o",
+      "https://www.youtube.com/watch?v=av6kDNrU0tk"
+    ]
   }
-
-
-
-
-
 
 
 ]
