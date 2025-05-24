@@ -2033,6 +2033,164 @@
       "https://www.youtube.com/watch?v=EuGgsffUX8o",
       "https://www.youtube.com/watch?v=av6kDNrU0tk"
     ]
+  }, 
+  {
+    "id": 38,
+    "nombre": "Licuado tropical de mango y plátano",
+    "ingredientes": [
+      { "nombre": "mango maduro", "cantidad": "1 unidad" },
+      { "nombre": "plátano", "cantidad": "1 unidad" },
+      { "nombre": "leche vegetal (almendra o avena)", "cantidad": "1 taza" },
+      { "nombre": "semillas de chía", "cantidad": "1 cucharada" },
+      { "nombre": "hielo", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "5 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://granvita.com/wp-content/uploads/2021/05/smoothie-de-mango-con-platano.jpg",
+    "pasos": [
+      "Pelar y cortar el mango y el plátano.",
+      "Colocar todos los ingredientes en la licuadora.",
+      "Licuar hasta obtener una mezcla cremosa.",
+      "Servir inmediatamente y disfrutar."
+    ],
+    "url": "https://ejemplo.com/receta/licuado-mango-platano",
+    "dificultad": "Fácil",
+    "tipo_comida": "Bebida",
+    "calorias": 220,
+    "etiquetas": ["refrescante", "sin azúcar", "energético"],
+    "ocasion": ["desayuno", "post-entrenamiento"],
+    "temporada": ["verano", "primavera"],
+    "equipamiento": ["licuadora", "cuchillo", "vaso"],
+    "valoracion": 4.8,
+    "veces_preparada": 540,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "0 minutos",
+    "alergenos": [],
+    "notas": "Puedes añadir proteína vegetal en polvo si lo usas como batido post-entrenamiento.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=Cs7Td0J9UvE"
+    ]
+  }, 
+  {
+    "id": 39,
+    "nombre": "Licuado verde detox",
+    "ingredientes": [
+      { "nombre": "espinaca fresca", "cantidad": "1 taza" },
+      { "nombre": "pepino", "cantidad": "1/2 unidad" },
+      { "nombre": "manzana verde", "cantidad": "1 unidad" },
+      { "nombre": "agua", "cantidad": "1 taza" },
+      { "nombre": "jugo de limón", "cantidad": "1 cucharada" },
+      { "nombre": "jengibre fresco", "cantidad": "1 trocito pequeño (opcional)" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "5 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://cdn7.kiwilimon.com/recetaimagen/20472/640x640/14858.jpg.jpg",
+    "pasos": [
+      "Lavar todos los ingredientes.",
+      "Cortar la manzana y el pepino (con o sin cáscara).",
+      "Licuar todo hasta lograr una mezcla suave.",
+      "Servir frío. Puedes colar si lo deseas más líquido."
+    ],
+    "url": "https://ejemplo.com/receta/licuado-verde-detox",
+    "dificultad": "Fácil",
+    "tipo_comida": "Bebida",
+    "calorias": 90,
+    "etiquetas": ["detox", "ligero", "saludable"],
+    "ocasion": ["desayuno", "ayuno", "refrescante"],
+    "temporada": ["verano", "primavera"],
+    "equipamiento": ["licuadora", "cuchillo", "vaso"],
+    "valoracion": 4.7,
+    "veces_preparada": 710,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "0 minutos",
+    "alergenos": [],
+    "notas":
+      ["Puedes cambiar la manzana por piña o pera.", 
+      "Ideal para comenzar el día o desintoxicar después de una comida pesada."],
+    "youtube": [
+      "https://www.youtube.com/watch?v=trkYF5S2GOQ"
+    ]
+  }, 
+  {
+    "id": 40,
+    "nombre": "Licuado de avena, cacao y plátano",
+    "ingredientes": [
+      { "nombre": "plátano maduro", "cantidad": "1 unidad" },
+      { "nombre": "leche vegetal (avena o almendra)", "cantidad": "1 taza" },
+      { "nombre": "avena", "cantidad": "3 cucharadas" },
+      { "nombre": "cacao puro en polvo", "cantidad": "1 cucharada" },
+      { "nombre": "canela", "cantidad": "1 pizca" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "5 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://www.recetasnestle.com.mx/sites/default/files/srh_recipes/aae649b310e7d7dc08f8551dc1033a97.jpg",
+    "pasos": [
+      "Colocar todos los ingredientes en la licuadora.",
+      "Licuar hasta obtener una mezcla cremosa y homogénea.",
+      "Servir frío. Puedes añadir hielo si lo deseas."
+    ],
+    "url": "https://ejemplo.com/receta/licuado-avena-cacao",
+    "dificultad": "Fácil",
+    "tipo_comida": "Bebida",
+    "calorias": 210,
+    "etiquetas": ["energético", "vegano", "sin azúcar añadida"],
+    "ocasion": ["desayuno", "merienda", "post-entreno"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["licuadora", "vaso"],
+    "valoracion": 4.9,
+    "veces_preparada": 860,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "0 minutos",
+    "alergenos": [],
+    "notas": "Puedes dejar la avena en remojo 10 minutos para mejor textura.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=uxCpnzzlBqs"
+    ]
+  }, 
+  {
+    "id": 41,
+    "nombre": "Licuado antioxidante de frutos rojos",
+    "ingredientes": [
+      { "nombre": "arándanos", "cantidad": "1/2 taza" },
+      { "nombre": "fresas", "cantidad": "1/2 taza" },
+      { "nombre": "yogur natural vegetal o griego", "cantidad": "1/2 taza" },
+      { "nombre": "leche vegetal o agua", "cantidad": "1/2 taza" },
+      { "nombre": "semillas de lino o chía", "cantidad": "1 cucharada" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "5 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://cloudfront-us-east-1.images.arcpublishing.com/infobae/TVFVK5PRWVCTPFEZJYHIPFKXTU.jpg",
+    "pasos": [
+      "Lavar bien las frutas.",
+      "Colocar todos los ingredientes en la licuadora.",
+      "Licuar hasta lograr una mezcla suave y cremosa.",
+      "Servir frío."
+    ],
+    "url": "https://ejemplo.com/receta/licuado-frutos-rojos",
+    "dificultad": "Fácil",
+    "tipo_comida": "Bebida",
+    "calorias": 150,
+    "etiquetas": ["antioxidante", "ligero", "saludable"],
+    "ocasion": ["desayuno", "merienda", "post-ejercicio"],
+    "temporada": ["primavera", "verano"],
+    "equipamiento": ["licuadora", "vaso"],
+    "valoracion": 4.8,
+    "veces_preparada": 730,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "0 minutos",
+    "alergenos": [],
+    "notas": "Puedes usar frutas congeladas para una versión tipo smoothie.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=KyGaBbqWxOc"
+    ]
   }
 
 
