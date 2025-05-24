@@ -1363,6 +1363,433 @@
       "https://www.youtube.com/watch?v=kbvh5XaBpJk",
       "https://www.youtube.com/watch?v=gofd9jFHLgc"
     ]
+  }, 
+  {
+    "id": 22,
+    "nombre": "Gazpacho Andaluz",
+    "ingredientes": [
+      { "nombre": "tomates maduros", "cantidad": "1 kg" },
+      { "nombre": "pepino", "cantidad": "1 unidad" },
+      { "nombre": "pimiento verde", "cantidad": "1 unidad" },
+      { "nombre": "cebolla", "cantidad": "1/2 unidad" },
+      { "nombre": "ajo", "cantidad": "1 diente" },
+      { "nombre": "aceite de oliva virgen extra", "cantidad": "50 ml" },
+      { "nombre": "vinagre de Jerez", "cantidad": "20 ml" },
+      { "nombre": "sal", "cantidad": "al gusto" },
+      { "nombre": "agua fría", "cantidad": "100 ml" },
+      { "nombre": "pan duro (opcional)", "cantidad": "50 g" }
+    ],
+    "nacionalidad": "Española",
+    "duracion": "15 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://img2.rtve.es/v/5912010?w=1600&preview=1621621774172.jpg",
+    "pasos": [
+      "Lavar y trocear los tomates, el pepino, el pimiento y la cebolla.",
+      "Colocar las verduras troceadas en la batidora con el ajo, el vinagre y la sal.",
+      "Añadir el pan remojado (si se usa) y parte del agua; triturar hasta obtener una crema fina.",
+      "Incorporar el aceite de oliva poco a poco para emulsionar.",
+      "Ajustar de agua hasta la textura deseada y rectificar de sal.",
+      "Enfriar al menos 30 minutos en la nevera antes de servir."
+    ],
+    "url": "https://ejemplo.com/receta/gazpacho-andaluz",
+    "dificultad": "Fácil",
+    "tipo_comida": "Entrante",
+    "calorias": 120,
+    "etiquetas": ["refrescante", "ligera", "tradicional"],
+    "ocasion": ["aperitivo", "verano"],
+    "temporada": ["verano"],
+    "equipamiento": ["batidora", "bol"],
+    "valoracion": 4.6,
+    "veces_preparada": 2100,
+    "tiempo_preparacion": "10 minutos",
+    "tiempo_coccion": "0 minutos",
+    "alergenos": [],
+    "notas": "Para un toque extra, sírvelo con trocitos de pepino y pimiento por encima.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=cdQ50R0ZSEk",
+      "https://www.youtube.com/watch?v=zTCg-153ru0",
+      "https://www.youtube.com/watch?v=47KbtkOy5Lg"
+    ]
+  },
+  {
+    "id": 23,
+    "nombre": "Tacos al Pastor",
+    "ingredientes": [
+      { "nombre": "lomo de cerdo en láminas finas", "cantidad": "1 kg" },
+      { "nombre": "achiote", "cantidad": "50 g" },
+      { "nombre": "chile guajillo", "cantidad": "3 unidades (hidratados y desvenados)" },
+      { "nombre": "jugo de piña", "cantidad": "200 ml" },
+      { "nombre": "vinagre blanco", "cantidad": "60 ml" },
+      { "nombre": "ajo", "cantidad": "2 dientes" },
+      { "nombre": "sal y pimienta", "cantidad": "al gusto" },
+      { "nombre": "piña fresca", "cantidad": "1 rodaja gruesa" },
+      { "nombre": "tortillas de maíz", "cantidad": "20 unidades" },
+      { "nombre": "cebolla picada", "cantidad": "1 unidad" },
+      { "nombre": "cilantro fresco", "cantidad": "50 g" }
+    ],
+    "nacionalidad": "Mexicana",
+    "duracion": "2 horas (incluye marinado)",
+    "vegana": false,
+    "vegetariana": false,
+    "imagen": "https://www.aceitegrantradicion.com/wp-content/uploads/tacos-al-pastor.jpg",
+    "pasos": [
+      "Licuar achiote, chiles, jugo de piña, vinagre, ajo, sal y pimienta hasta obtener una marinada.",
+      "Cubrir la carne con la mezcla y refrigerar al menos 1 hora (ideal 12 h).",
+      "Asar la carne en plancha o parrilla bien caliente hasta dorar y caramelizar.",
+      "Calentar las tortillas y rellenar con carne, piña asada, cebolla y cilantro.",
+      "Servir inmediatamente con salsa al gusto."
+    ],
+    "url": "https://ejemplo.com/receta/tacos-al-pastor",
+    "dificultad": "Media",
+    "tipo_comida": "Principal",
+    "calorias": 400,
+    "etiquetas": ["callejero", "picante", "jugoso"],
+    "ocasion": ["cena", "fin de semana"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["licuadora", "parrilla", "sartén"],
+    "valoracion": 4.9,
+    "veces_preparada": 6500,
+    "tiempo_preparacion": "30 minutos",
+    "tiempo_coccion": "20 minutos",
+    "alergenos": [],
+    "notas": "Si prefieres una versión más ligera, sustituye el cerdo por pechuga de pollo.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=VPvBJloi5FU",
+      "https://www.youtube.com/watch?v=MWo42SO1aOM",
+      "https://www.youtube.com/watch?v=I6rw_BwHR28"
+    ]
+  }, 
+  {
+    "id": 24,
+    "nombre": "Flan Casero de Huevo",
+    "ingredientes": [
+    { "nombre": "huevos", "cantidad": "4 unidades" },
+    { "nombre": "leche", "cantidad": "500 ml" },
+    { "nombre": "azúcar", "cantidad": "150 g" },
+    { "nombre": "esencia de vainilla", "cantidad": "1 cucharadita" },
+    { "nombre": "azúcar para caramelo", "cantidad": "100 g" }
+    ],
+    "nacionalidad": "Española",
+    "duracion": "1 hora",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://www.cocinatis.com/archivos/202207/CTIS0335-receta-flan-de-huevo-casero_large_16x9.jpg",
+    "pasos": [
+    "Hacer un caramelo con los 100 g de azúcar y cubrir la base del molde.",
+    "Batir los huevos con el azúcar, la leche y la vainilla.",
+    "Verter la mezcla en el molde caramelizado.",
+    "Hornear a baño María a 180°C por 45 minutos.",
+    "Dejar enfriar y refrigerar al menos 2 horas antes de desmoldar."
+    ],
+    "url": "https://ejemplo.com/receta/flan-casero",
+    "dificultad": "Media",
+    "tipo_comida": "Postre",
+    "calorias": 300,
+    "etiquetas": ["tradicional", "cremoso", "fácil"],
+    "ocasion": ["postre", "ocasión especial"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["molde", "batidor", "horno"],
+    "valoracion": 4.6,
+    "veces_preparada": 2200,
+    "tiempo_preparacion": "15 minutos",
+    "tiempo_coccion": "45 minutos",
+    "alergenos": ["huevos", "lácteos"],
+    "notas": "Se puede hacer con leche evaporada para una textura más suave.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=SX_p34jG_ww",
+      "https://www.youtube.com/watch?v=lm97fex4gfE",
+      "https://www.youtube.com/watch?v=QfHAUkooA-Q"
+    ]
+  }, 
+  {
+    "id": 25,
+    "nombre": "Tarta de Queso Sin Horno",
+    "ingredientes": [
+      { "nombre": "galletas", "cantidad": "200 g" },
+      { "nombre": "mantequilla derretida", "cantidad": "100 g" },
+      { "nombre": "queso crema", "cantidad": "400 g" },
+      { "nombre": "nata para montar", "cantidad": "200 ml" },
+      { "nombre": "azúcar", "cantidad": "100 g" },
+      { "nombre": "gelatina sin sabor", "cantidad": "10 g" },
+      { "nombre": "mermelada de fresa", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "4 horas (incluye refrigeración)",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://i.ytimg.com/vi/0vhXkiNrPqk/maxresdefault.jpg",
+    "pasos": [
+      "Triturar las galletas y mezclar con la mantequilla derretida.",
+      "Forrar un molde con la mezcla y refrigerar.",
+      "Batir el queso crema, la nata y el azúcar.",
+      "Hidratar la gelatina y añadirla a la mezcla.",
+      "Verter sobre la base de galletas y refrigerar al menos 3 horas.",
+      "Cubrir con mermelada de fresa antes de servir."
+    ],
+    "url": "https://ejemplo.com/receta/tarta-queso-sin-horno",
+    "dificultad": "Fácil",
+    "tipo_comida": "Postre",
+    "calorias": 400,
+    "etiquetas": ["fresco", "sin horno", "moderno"],
+    "ocasion": ["celebración", "verano"],
+    "temporada": ["verano", "primavera"],
+    "equipamiento": ["molde desmontable", "batidora", "nevera"],
+    "valoracion": 4.9,
+    "veces_preparada": 3800,
+    "tiempo_preparacion": "20 minutos",
+    "tiempo_coccion": "0 minutos",
+    "alergenos": ["lácteos", "gluten"],
+    "notas": "Puedes usar cualquier tipo de mermelada o incluso frutas frescas.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=0vhXkiNrPqk",
+      "https://www.youtube.com/watch?v=bac5N3sO5b0",
+      "https://www.youtube.com/watch?v=RE6OBrEPpgc"
+    ]
+  }, 
+  {
+    "id": 26,
+    "nombre": "Mousse Vegano de Chocolate",
+    "ingredientes": [
+    { "nombre": "chocolate negro (70% o más)", "cantidad": "150 g" },
+    { "nombre": "aguafaba (líquido de garbanzos cocidos)", "cantidad": "150 ml" },
+    { "nombre": "azúcar glas", "cantidad": "2 cucharadas" },
+    { "nombre": "esencia de vainilla", "cantidad": "1 cucharadita" }
+    ],
+    "nacionalidad": "Internacional",
+    "duracion": "3 horas (incluye refrigeración)",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://easyways.cl/storage/mousse-de-chocolate-vegano.jpg",
+    "pasos": [
+      "Montar la aguafaba con batidora hasta formar picos firmes (como si fueran claras).",
+      "Añadir el azúcar glas y la vainilla, y seguir batiendo.",
+      "Derretir el chocolate a baño María y dejar enfriar ligeramente.",
+      "Incorporar el chocolate derretido con movimientos envolventes.",
+      "Refrigerar mínimo 2 horas antes de servir."
+    ],
+    "url": "https://ejemplo.com/receta/mousse-chocolate-vegano",
+    "dificultad": "Media",
+    "tipo_comida": "Postre",
+    "calorias": 220,
+    "etiquetas": ["vegano", "sin lácteos", "ligero"],
+    "ocasion": ["cena ligera", "verano"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["batidora", "bol", "espátula"],
+    "valoracion": 4.6,
+    "veces_preparada": 1250,
+    "tiempo_preparacion": "20 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": [],
+    "notas": "Asegúrate de que el chocolate sea vegano (sin leche).",
+    "youtube": [
+      "https://www.youtube.com/watch?v=C4GsL45xF8M",
+      "https://www.youtube.com/watch?v=oPCoa91PRQk",
+      "https://www.youtube.com/watch?v=ZWwjNg0uD4w"
+    ]
+  }, 
+  {
+    "id": 27,
+    "nombre": "Papas Asadas al Romero",
+    "ingredientes": [
+      { "nombre": "papas", "cantidad": "500 g" },
+      { "nombre": "aceite de oliva", "cantidad": "2 cucharadas" },
+      { "nombre": "romero seco", "cantidad": "1 cucharadita" },
+      { "nombre": "sal", "cantidad": "al gusto" },
+      { "nombre": "pimienta negra", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Mediterránea",
+    "duracion": "40 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://kitchenfair.com.mx/wp-content/uploads/2016/12/receta-horneado-papas-al-romero-1280%C3%97854.jpg",
+    "pasos": [
+      "Precalentar el horno a 200°C.",
+      "Lavar y cortar las papas en cubos con cáscara.",
+      "Mezclar con aceite, romero, sal y pimienta.",
+      "Hornear por 35 minutos o hasta que estén doradas.",
+      "Servir calientes como guarnición o plato principal."
+    ],
+    "url": "https://ejemplo.com/receta/papas-asadas-romero",
+    "dificultad": "Fácil",
+    "tipo_comida": "Guarnición",
+    "calorias": 180,
+    "etiquetas": ["vegana", "fácil", "con pocos ingredientes"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["bandeja de horno", "cuchillo"],
+    "valoracion": 4.8,
+    "veces_preparada": 1300,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "35 minutos",
+    "alergenos": [],
+    "notas": "Puedes usar tomillo o ajo como variantes.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=lHHmmHQitjI",
+      "https://www.youtube.com/watch?v=YZZ-ReDFxeU",
+      "https://www.youtube.com/watch?v=yIyj4Yi16WM"
+    ]
+  }, 
+  {
+    "id": 28,
+    "nombre": "Sándwich de Queso a la Plancha",
+    "ingredientes": [
+      { "nombre": "pan de molde", "cantidad": "2 rebanadas" },
+      { "nombre": "queso en lonchas", "cantidad": "2 lonchas" },
+      { "nombre": "mantequilla", "cantidad": "1 cucharada" }
+    ],
+    "nacionalidad": "Estadounidense",
+    "duracion": "10 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://stordfkenticomedia.blob.core.windows.net/df-us/rms/media/recipemediafiles/recipe%20images%20and%20files/k12/desktop%20(900x600)/2023.may/k12_grilled-herb-and-cheese_placeholder_900x600.jpg?ext=.jpg",
+    "pasos": [
+      "Untar mantequilla en un lado de cada rebanada de pan.",
+      "Colocar el queso entre las rebanadas con la mantequilla hacia afuera.",
+      "Tostar en sartén caliente hasta que el pan esté dorado y el queso fundido."
+    ],
+    "url": "https://ejemplo.com/receta/sandwich-queso-plancha",
+    "dificultad": "Fácil",
+    "tipo_comida": "Merienda",
+    "calorias": 320,
+    "etiquetas": ["rápido", "económico", "clásico"],
+    "ocasion": ["merienda", "cena rápida"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "espátula"],
+    "valoracion": 4.6,
+    "veces_preparada": 2100,
+    "tiempo_preparacion": "2 minutos",
+    "tiempo_coccion": "8 minutos",
+    "alergenos": ["gluten", "lácteos"],
+    "notas": "Puedes añadir tomate o jamón si lo deseas.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=ZUW88bdVao8",
+      "https://www.youtube.com/watch?v=LV80k0Bvmq4",
+      "https://www.youtube.com/watch?v=8RTBNT01dDU"
+    ]
+  }, 
+  {
+    "id": 29,
+    "nombre": "Sopa de Calabacita",
+    "ingredientes": [
+      { "nombre": "calabaza", "cantidad": "500 g" },
+      { "nombre": "agua", "cantidad": "750 ml" },
+      { "nombre": "sal", "cantidad": "al gusto" },
+      { "nombre": "aceite de oliva", "cantidad": "1 cucharada" }
+    ],
+    "nacionalidad": "Latinoamericana",
+    "duracion": "25 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://www.mexicoenmicocina.com/wp-content/uploads/2017/05/1-1-320x320.jpg",
+    "pasos": [
+      "Pelar y cortar la calabaza en cubos.",
+      "Cocer en agua con sal hasta que esté blanda.",
+      "Triturar con una batidora hasta lograr una crema.",
+      "Añadir un chorrito de aceite de oliva antes de servir."
+    ],
+    "url": "https://ejemplo.com/receta/sopa-calabaza-facil",
+    "dificultad": "Fácil",
+    "tipo_comida": "Entrada",
+    "calorias": 90,
+    "etiquetas": ["ligera", "saludable", "vegana"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["otoño", "invierno"],
+    "equipamiento": ["olla", "batidora"],
+    "valoracion": 4.4,
+    "veces_preparada": 730,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "20 minutos",
+    "alergenos": [],
+    "notas": "Puedes agregar jengibre o curry para dar más sabor.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=95DOogyH9F4",
+      "https://www.youtube.com/watch?v=1F9OMcJXXC4",
+      "https://www.youtube.com/watch?v=Cc_dKVHxgsw"
+    ]
+  }, 
+  {
+    "id": 30,
+    "nombre": "Pasta con Ajo y Aceite (Aglio e Olio)",
+    "ingredientes": [
+      { "nombre": "spaghetti", "cantidad": "200 g" },
+      { "nombre": "ajo", "cantidad": "2 dientes" },
+      { "nombre": "aceite de oliva", "cantidad": "3 cucharadas" },
+      { "nombre": "sal", "cantidad": "al gusto" }
+    ],
+    "nacionalidad": "Italiana",
+    "duracion": "15 minutos",
+    "vegana": true,
+    "vegetariana": true,
+    "imagen": "https://www.lamayorista.com.co/recursos/images/recetas/e2873-pasta_al_ajo.jpg",
+    "pasos": [
+      "Cocer la pasta en agua con sal hasta que esté al dente.",
+      "Mientras, dorar los ajos laminados en el aceite de oliva.",
+      "Escurrir la pasta y mezclar con el aceite y ajo.",
+      "Servir caliente. Puedes espolvorear con perejil si tienes."
+    ],
+    "url": "https://ejemplo.com/receta/spaghetti-aglio-e-olio",
+    "dificultad": "Fácil",
+    "tipo_comida": "Principal",
+    "calorias": 320,
+    "etiquetas": ["italiana", "rápida", "económica"],
+    "ocasion": ["almuerzo", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["olla", "sartén", "colador"],
+    "valoracion": 4.6,
+    "veces_preparada": 1800,
+    "tiempo_preparacion": "5 minutos",
+    "tiempo_coccion": "10 minutos",
+    "alergenos": ["gluten"],
+    "notas": "Puedes añadir una pizca de chile para un toque picante.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=v94bA6KSKdk",
+      "https://www.youtube.com/watch?v=hIznZ_hj8jY",
+      "https://www.youtube.com/watch?v=4qfuiAK4xRU"
+    ]
+  }, 
+  {
+    "id": 31,
+    "nombre": "Tortilla Francesa",
+    "ingredientes": [
+      { "nombre": "huevos", "cantidad": "2 unidades" },
+      { "nombre": "sal", "cantidad": "al gusto" },
+      { "nombre": "aceite de oliva", "cantidad": "1 cucharadita" }
+    ],
+    "nacionalidad": "Francesa",
+    "duracion": "5 minutos",
+    "vegana": false,
+    "vegetariana": true,
+    "imagen": "https://mandolina.co/wp-content/uploads/2024/06/Receta-de-tortilla-francesa-1200x900.jpg",
+    "pasos": [
+      "Batir los huevos con una pizca de sal.",
+      "Calentar el aceite en una sartén a fuego medio.",
+      "Verter los huevos batidos y cocinar un par de minutos.",
+      "Doblar la tortilla por la mitad y servir."
+    ],
+    "url": "https://ejemplo.com/receta/tortilla-francesa",
+    "dificultad": "Fácil",
+    "tipo_comida": "Desayuno / Cena ligera",
+    "calorias": 150,
+    "etiquetas": ["rápido", "fácil", "económico"],
+    "ocasion": ["desayuno", "cena"],
+    "temporada": ["todo el año"],
+    "equipamiento": ["sartén", "espátula", "bol"],
+    "valoracion": 4.4,
+    "veces_preparada": 2900,
+    "tiempo_preparacion": "2 minutos",
+    "tiempo_coccion": "3 minutos",
+    "alergenos": ["huevos"],
+    "notas": "Puedes añadir hierbas como perejil o cebollino si tienes a mano.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=lMsdklDAq3Q"
+    ]
   }
+
+
+
+
+
+
 
 ]
