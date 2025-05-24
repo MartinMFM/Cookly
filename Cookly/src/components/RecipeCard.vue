@@ -23,7 +23,7 @@
             </svg>
             {{ recipe.duracion }}
           </span>
-          <span class="badge-rating" style="width: 60%">
+          <span class="badge-rating">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="14"
@@ -144,6 +144,7 @@ export default {
   align-items: end;
   flex-direction: column;
   gap: 8px;
+  min-width: 100px;
 }
 
 .badge-time,

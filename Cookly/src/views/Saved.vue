@@ -1,36 +1,57 @@
 <template>
   <div class="saved-recipes">
     <AppHeader />
-    
+
     <div class="container">
       <div class="saved-header">
         <h1>Tus recetas guardadas</h1>
-        <p v-if="!userIsPremium">Actualiza a Premium para desbloquear todas tus recetas guardadas</p>
+        <p v-if="!userIsPremium">
+          Actualiza a Premium para desbloquear todas tus recetas guardadas
+        </p>
       </div>
-      
+
       <div v-if="loading" class="loading">
         <p>Cargando tus recetas...</p>
       </div>
-      
+
       <div v-else>
         <div v-if="userIsPremium">
-          <RecipesGrid 
-            :recetas-filtradas="recetasGuardadas" 
-            :mostrandoTodas="true" 
-            :carga="false" 
+          <RecipesGrid
+            :recetas-filtradas="
+              recetasGuardadasFiltradas.length > 0
+                ? recetasGuardadasFiltradas
+                : recetasGuardadas
+            "
+            :mostrandoTodas="true"
+            :carga="false"
+            :allRecipes="recetasGuardadas"
+            @filtered-recipes="handleFilteredRecipes"
           />
         </div>
-        
+
         <div v-else class="premium-lock">
           <div class="lock-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="64"
+              height="64"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
           </div>
           <h2>Contenido premium</h2>
-          <p>Actualiza tu cuenta para acceder a todas tus recetas guardadas y disfrutar de beneficios exclusivos</p>
-          
+          <p>
+            Actualiza tu cuenta para acceder a todas tus recetas guardadas y
+            disfrutar de beneficios exclusivos
+          </p>
+
           <div class="premium-plans">
             <div class="plan-card">
               <h3>Plan Mensual</h3>
@@ -45,7 +66,7 @@
                 Suscribirse
               </button>
             </div>
-            
+
             <div class="plan-card recommended">
               <div class="recommended-badge">Recomendado</div>
               <h3>Plan Anual</h3>
@@ -60,12 +81,20 @@
               </button>
             </div>
           </div>
-          
+
           <div class="preview-section">
             <h3>Algunas de tus recetas guardadas</h3>
             <div class="preview-grid">
-              <div class="preview-card" v-for="(receta, index) in recetasGuardadas.slice(0, 3)" :key="index">
-                <img :src="receta.imagen" :alt="receta.nombre" class="preview-image">
+              <div
+                class="preview-card"
+                v-for="(receta, index) in recetasGuardadas.slice(0, 3)"
+                :key="index"
+              >
+                <img
+                  :src="receta.imagen"
+                  :alt="receta.nombre"
+                  class="preview-image"
+                />
                 <div class="preview-overlay">
                   <p>{{ receta.nombre }}</p>
                 </div>
@@ -75,14 +104,22 @@
         </div>
       </div>
     </div>
-    
+
     <AppFooter />
   </div>
 </template>
 
 <script>
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "firebase/firestore";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+} from "firebase/firestore";
 import AppHeader from "@/components/Header.vue";
 import AppFooter from "@/components/AppFooter.vue";
 import RecipesGrid from "@/components/sectionsHome/RecipesGrid.vue";
@@ -92,14 +129,15 @@ export default {
   components: {
     AppHeader,
     AppFooter,
-    RecipesGrid
+    RecipesGrid,
   },
   data() {
     return {
       loading: true,
       recetasGuardadas: [],
+      recetasGuardadasFiltradas: [],
       userIsPremium: false,
-      authListener: null
+      authListener: null,
     };
   },
   mounted() {
@@ -117,30 +155,30 @@ export default {
         if (user) {
           try {
             const db = getFirestore();
-            
+
             const userDoc = await getDoc(doc(db, "users", user.uid));
             if (userDoc.exists()) {
               this.userIsPremium = userDoc.data().isPremium || false;
             }
-            
+
             const savedQuery = query(
               collection(db, "savedRecipes"),
               where("userId", "==", user.uid)
             );
-            
+
             const savedSnapshot = await getDocs(savedQuery);
             const savedRecipes = [];
-            
-            savedSnapshot.forEach(doc => {
+
+            savedSnapshot.forEach((doc) => {
               savedRecipes.push({
                 id: doc.id,
-                ...doc.data().recipe
+                ...doc.data().recipe,
               });
             });
-            
+
             this.recetasGuardadas = savedRecipes;
+            this.recetasGuardadasFiltradas = [];
             this.loading = false;
-            
           } catch (error) {
             console.error("Error al cargar datos:", error);
             this.loading = false;
@@ -150,19 +188,36 @@ export default {
         }
       });
     },
-    
+    handleFilteredRecipes(filteredRecipes, filtersActive = false) {
+      console.log(
+        "Saved: recibió recetas filtradas",
+        filteredRecipes.length,
+        "filtros activos:",
+        filtersActive
+      );
+
+      // Si no hay filtros activos, limpiar el array de filtrados para mostrar todas las recetas
+      if (!filtersActive) {
+        console.log("Saved: limpiando filtros, mostrando todas las recetas");
+        this.recetasGuardadasFiltradas = [];
+      } else {
+        console.log("Saved: aplicando filtros");
+        this.recetasGuardadasFiltradas = filteredRecipes;
+      }
+    },
+
     selectPlan(planType) {
-      localStorage.setItem('selectedPlan', planType);
-      
+      localStorage.setItem("selectedPlan", planType);
+
       this.$router.push({
-        name: 'pagos-paypal',
+        name: "pagos-paypal",
         query: {
           plan: planType,
-          amount: planType === 'monthly' ? '60' : '600'
-        }
+          amount: planType === "monthly" ? "60" : "600",
+        },
       });
-    }
-  }
+    },
+  },
 };
 </script>
 
@@ -244,7 +299,7 @@ export default {
   border-radius: 12px;
   padding: 30px;
   width: 300px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   position: relative;
   transition: transform 0.3s ease;
 }
@@ -305,7 +360,7 @@ export default {
   content: "✓";
   position: absolute;
   left: 0;
-  color: #4CAF50;
+  color: #4caf50;
   font-weight: bold;
 }
 
@@ -347,7 +402,7 @@ export default {
   position: relative;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   height: 200px;
 }
 
@@ -362,7 +417,7 @@ export default {
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
   padding: 20px;
   color: white;
 }
@@ -380,12 +435,12 @@ export default {
     flex-direction: column;
     align-items: center;
   }
-  
+
   .plan-card {
     width: 100%;
     max-width: 350px;
   }
-  
+
   .saved-header h1 {
     font-size: 2rem;
   }

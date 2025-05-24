@@ -95,6 +95,8 @@
       :mostrandoTodas="mostrandoTodas"
       :carga="carga"
       @retry="obtenerTodasLasRecetas"
+      @filtered-recipes="handleFilteredRecipes"
+      :allRecipes="todasLasRecetas"
     />
 
     <AppFooter />
@@ -312,6 +314,42 @@ export default {
       this.mostrandoTodas = false;
       this.seccionVisible = null;
       this.buscando = true; // Activamos el estado de búsqueda
+    },
+    handleFilteredRecipes(
+      filteredRecipes,
+      filtersActive = false,
+      isSearchResult = false
+    ) {
+      // Este método se llama cuando RecipesGrid emite el evento filtered-recipes
+      console.log(
+        "Home: recibió recetas filtradas",
+        filteredRecipes.length,
+        "filtros activos:",
+        filtersActive,
+        "es resultado de búsqueda:",
+        isSearchResult
+      );
+
+      this.recetas = filteredRecipes;
+
+      // Si no hay filtros activos, pero es un resultado de búsqueda
+      if (!filtersActive && isSearchResult) {
+        console.log("Home: manteniendo resultados de búsqueda sin filtros");
+        this.mostrandoTodas = false;
+        this.buscando = true;
+      }
+      // Si no hay filtros activos y no es resultado de búsqueda, restaurar estado original
+      else if (!filtersActive) {
+        console.log("Home: restaurando estado original");
+        this.mostrandoTodas = true;
+        this.buscando = false;
+      }
+      // Si hay filtros activos y estábamos mostrando todas las recetas
+      else if (filtersActive) {
+        console.log("Home: cambiando a modo filtrado");
+        this.mostrandoTodas = false;
+        this.buscando = true;
+      }
     },
     scrollToSection(sectionId) {
       if (this.seccionVisible === sectionId) {
