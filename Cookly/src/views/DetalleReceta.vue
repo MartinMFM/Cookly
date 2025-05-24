@@ -419,7 +419,7 @@
                         </div>
                       </div>
                       <div class="duration-badge">
-                        {{ formatDuration(getRandomDuration()) }}
+                        {{ formatDuration(getRandomDuration(index)) }}
                       </div>
                     </div>
                     <div class="thumbnail-info">
@@ -433,36 +433,17 @@
                     </div>
                   </div>
                 </div>
-
-                <div
-                  class="scroll-indicator right"
-                  @click="scrollThumbnails('right')"
-                  v-if="showRightScroll"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                  >
-                    <circle cx="12" cy="12" r="10" fill="white" stroke="none" />
-                    <polyline
-                      points="10 8 14 12 10 16"
-                      fill="none"
-                      stroke="#ff9f1c"
-                      stroke-width="2"
-                    />
-                  </svg>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-        <!-- Mensaje para no premium -->
-      <section 
-        class="premium-message" 
-        v-if="receta.youtube && receta.youtube.length > 0 && !userIsPremium && user"
+      <!-- Mensaje para no premium -->
+      <section
+        class="premium-message"
+        v-if="
+          receta.youtube && receta.youtube.length > 0 && !userIsPremium && user
+        "
       >
         <div class="container">
           <div class="message-content">
@@ -478,10 +459,15 @@
               stroke-linejoin="round"
               class="premium-icon"
             >
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"></path>
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"
+              ></path>
             </svg>
             <h3>Videos tutoriales Premium</h3>
-            <p>Accede a videos paso a paso exclusivos y muchas más ventajas con una cuenta Premium.</p>
+            <p>
+              Accede a videos paso a paso exclusivos y muchas más ventajas con
+              una cuenta Premium.
+            </p>
             <button @click="$router.push('/saved')" class="upgrade-button">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -504,8 +490,8 @@
       </section>
 
       <!-- Mensaje para no logueados -->
-      <section 
-        class="premium-message" 
+      <section
+        class="premium-message"
         v-if="receta.youtube && receta.youtube.length > 0 && !user"
       >
         <div class="container">
@@ -522,15 +508,23 @@
               stroke-linejoin="round"
               class="premium-icon"
             >
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"></path>
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"
+              ></path>
             </svg>
             <h3>Contenido exclusivo</h3>
-            <p>Inicia sesión y actualiza a Premium para acceder a los videos tutoriales de esta receta.</p>
+            <p>
+              Inicia sesión y actualiza a Premium para acceder a los videos
+              tutoriales de esta receta.
+            </p>
             <div class="auth-buttons">
               <button @click="$router.push('/login')" class="login-button">
                 Iniciar sesión
               </button>
-              <button @click="$router.push('/register')" class="register-button">
+              <button
+                @click="$router.push('/register')"
+                class="register-button"
+              >
                 Registrarse
               </button>
             </div>
@@ -541,7 +535,7 @@
 
     <!-- Footer con acciones -->
     <footer class="recipe-actions">
-      <button class="action-button print-button">
+      <button class="action-button print-button" @click="downloadRecipePDF">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
@@ -559,7 +553,7 @@
           ></path>
           <rect x="6" y="14" width="12" height="8"></rect>
         </svg>
-        Imprimir
+        Descargar PDF
       </button>
       <button class="action-button share-button">
         <svg
@@ -595,6 +589,8 @@ import {
   setDoc,
   collection,
 } from "firebase/firestore";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 export default {
   name: "RecipeDetail",
@@ -610,7 +606,7 @@ export default {
       thumbRefs: [],
       showLeftScroll: false,
       showRightScroll: true,
-      videoDurations: [],
+      videoDurations: [], // Change this to store individual durations per video
     };
   },
   methods: {
@@ -714,14 +710,14 @@ export default {
       return categories[index % categories.length];
     },
 
-    getRandomDuration() {
-      // Asegurar duraciones consistentes por índice
-      if (!this.videoDurations[this.activeVideoIndex]) {
+    getRandomDuration(index) {
+      // Generate unique duration for each video index if not already generated
+      if (!this.videoDurations[index]) {
         const minutos = Math.floor(Math.random() * 8) + 2; // Entre 2 y 10 minutos
         const segundos = Math.floor(Math.random() * 60);
-        this.videoDurations[this.activeVideoIndex] = minutos * 60 + segundos;
+        this.videoDurations[index] = minutos * 60 + segundos;
       }
-      return this.videoDurations[this.activeVideoIndex];
+      return this.videoDurations[index];
     },
 
     formatDuration(seconds) {
@@ -796,6 +792,409 @@ export default {
       }
     },
 
+    // Función para limpiar caracteres especiales que causan problemas en PDF
+    cleanText(text) {
+      if (!text) return "";
+      return (
+        text
+          .toString()
+          // Acentos y tildes
+          .replace(/[áàäâãå]/g, "a")
+          .replace(/[éèëê]/g, "e")
+          .replace(/[íìïî]/g, "i")
+          .replace(/[óòöôõø]/g, "o")
+          .replace(/[úùüû]/g, "u")
+          .replace(/[ñ]/g, "n")
+          .replace(/[ç]/g, "c")
+          .replace(/[ÁÀÄÂÃÅ]/g, "A")
+          .replace(/[ÉÈËÊ]/g, "E")
+          .replace(/[ÍÌÏÎ]/g, "I")
+          .replace(/[ÓÒÖÔÕØ]/g, "O")
+          .replace(/[ÚÙÜÛ]/g, "U")
+          .replace(/[Ñ]/g, "N")
+          .replace(/[Ç]/g, "C")
+          // Comillas y apostrofes
+          .replace(/[""]/g, '"')
+          .replace(/['']/g, "'")
+          // Guiones especiales
+          .replace(/[–—]/g, "-")
+          // Otros caracteres problemáticos
+          .replace(/[°]/g, "º")
+          .replace(/[€]/g, "EUR")
+          .replace(/[£]/g, "GBP")
+          .replace(/[¢]/g, "c")
+          // Fracciones comunes
+          .replace(/½/g, "1/2")
+          .replace(/¼/g, "1/4")
+          .replace(/¾/g, "3/4")
+          .replace(/⅓/g, "1/3")
+          .replace(/⅔/g, "2/3")
+          // Remover otros caracteres Unicode problemáticos
+          .replace(/[^\x00-\x7F]/g, function (char) {
+            // Si es un carácter que no podemos convertir, reemplazarlo con espacio
+            return " ";
+          })
+          // Limpiar espacios múltiples
+          .replace(/\s+/g, " ")
+          .trim()
+      );
+    },
+
+    async loadImageToPDF(pdf, margin, contentWidth, yPosition, checkNewPage) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        let resolved = false;
+
+        const resolveOnce = (result) => {
+          if (!resolved) {
+            resolved = true;
+            resolve(result);
+          }
+        };
+
+        img.onload = () => {
+          try {
+            // Configurar dimensiones optimizadas
+            const maxWidth = 100; // ancho máximo en mm (reducido para evitar problemas)
+            const maxHeight = 70; // altura máxima en mm
+
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+
+            // Calcular escala para mantener proporciones
+            const scale = Math.min(maxWidth / width, maxHeight / height);
+            const finalWidth = width * scale;
+            const finalHeight = height * scale;
+
+            // Crear canvas simple
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+
+            canvas.width = finalWidth * 2; // Factor menor para evitar problemas
+            canvas.height = finalHeight * 2;
+
+            ctx.scale(2, 2);
+            ctx.drawImage(img, 0, 0, finalWidth, finalHeight);
+
+            // Convertir a base64
+            const imageData = canvas.toDataURL("image/jpeg", 0.8);
+
+            // Centrar la imagen horizontalmente
+            const imageX = margin + (contentWidth - finalWidth) / 2;
+
+            // Verificar si necesitamos nueva página
+            checkNewPage(finalHeight + 20);
+
+            // Añadir marco decorativo
+            pdf.setDrawColor(226, 124, 65);
+            pdf.setLineWidth(0.5);
+            pdf.rect(
+              imageX - 2,
+              yPosition - 2,
+              finalWidth + 4,
+              finalHeight + 4
+            );
+
+            // Añadir imagen al PDF
+            pdf.addImage(
+              imageData,
+              "JPEG",
+              imageX,
+              yPosition,
+              finalWidth,
+              finalHeight
+            );
+            yPosition += finalHeight + 5; // Añadir etiqueta
+            pdf.setFont("helvetica", "italic");
+            pdf.setFontSize(9);
+            pdf.setTextColor(100, 100, 100);
+            const imageLabel = this.cleanText(this.receta.nombre);
+            const labelWidth = pdf.getTextWidth(imageLabel);
+            const labelX = margin + (contentWidth - labelWidth) / 2;
+            pdf.text(imageLabel, labelX, yPosition);
+            yPosition += 10;
+
+            resolveOnce({ success: true, newYPosition: yPosition });
+          } catch (canvasError) {
+            console.warn("Error procesando imagen:", canvasError);
+            resolveOnce({ success: false, newYPosition: yPosition });
+          }
+        };
+
+        img.onerror = () => {
+          console.warn("Error cargando imagen:", this.receta.imagen);
+          resolveOnce({ success: false, newYPosition: yPosition });
+        };
+
+        // Timeout de seguridad
+        setTimeout(() => {
+          console.warn("Timeout cargando imagen");
+          resolveOnce({ success: false, newYPosition: yPosition });
+        }, 3000); // Reducido a 3 segundos
+
+        // Intentar cargar la imagen sin crossOrigin para evitar problemas CORS
+        try {
+          img.src = this.receta.imagen;
+        } catch (error) {
+          console.warn("Error al asignar src:", error);
+          resolveOnce({ success: false, newYPosition: yPosition });
+        }
+      });
+    },
+    async downloadRecipePDF(event) {
+      const originalText = event.target.textContent;
+
+      try {
+        // Verificar que tenemos datos de la receta
+        if (!this.receta || !this.receta.nombre) {
+          alert(
+            "No se pueden generar los datos de la receta. Por favor, recarga la pagina."
+          );
+          return;
+        }
+
+        // Mostrar indicador de carga
+        event.target.innerHTML =
+          '<span style="opacity: 0.7;">Generando PDF...</span>';
+        event.target.disabled = true;
+        event.target.style.cursor = "wait";
+
+        // Actualizar mensaje si hay imagen
+        if (this.receta.imagen) {
+          event.target.innerHTML =
+            '<span style="opacity: 0.7;">Cargando imagen y generando PDF...</span>';
+        }
+
+        // Crear un PDF con jsPDF
+        const pdf = new jsPDF("p", "mm", "a4");
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 20;
+        const contentWidth = pageWidth - 2 * margin;
+        let yPosition = margin;
+
+        // Función auxiliar para verificar si necesitamos nueva página
+        const checkNewPage = (requiredSpace = 20) => {
+          if (yPosition > pageHeight - requiredSpace) {
+            pdf.addPage();
+            yPosition = margin;
+            return true;
+          }
+          return false;
+        };
+
+        // Header con logo conceptual (rectángulo naranja)
+        pdf.setFillColor(226, 124, 65);
+        pdf.rect(margin, yPosition, contentWidth, 8, "F");
+        yPosition += 15;
+
+        // Título principal - COOKLY
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(14);
+        pdf.setTextColor(226, 124, 65);
+        pdf.text("COOKLY", margin, yPosition);
+        yPosition += 15; // Título de la receta
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(24);
+        pdf.setTextColor(51, 51, 51);
+        const titleLines = pdf.splitTextToSize(
+          this.cleanText(this.receta.nombre),
+          contentWidth
+        );
+        pdf.text(titleLines, margin, yPosition);
+        yPosition += titleLines.length * 10 + 10; // Añadir imagen de la receta
+        if (this.receta.imagen) {
+          try {
+            // Actualizar mensaje del botón
+            event.target.innerHTML =
+              '<span style="opacity: 0.7;">Cargando imagen...</span>';
+
+            const imageLoaded = await this.loadImageToPDF(
+              pdf,
+              margin,
+              contentWidth,
+              yPosition,
+              checkNewPage
+            );
+
+            if (imageLoaded.success) {
+              yPosition = imageLoaded.newYPosition;
+              console.log("Imagen añadida exitosamente al PDF");
+            } else {
+              console.log("Continuando generación de PDF sin imagen");
+            }
+
+            // Actualizar mensaje del botón
+            event.target.innerHTML =
+              '<span style="opacity: 0.7;">Finalizando PDF...</span>';
+          } catch (error) {
+            console.warn("Error al procesar imagen:", error);
+          }
+        }
+
+        // Línea decorativa
+        pdf.setDrawColor(226, 124, 65);
+        pdf.setLineWidth(0.5);
+        pdf.line(margin, yPosition, pageWidth - margin, yPosition);
+        yPosition += 15;
+
+        // Información básica en formato de tabla
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(11);
+        pdf.setTextColor(80, 80, 80);
+        const infoData = [
+          [
+            "Nacionalidad:",
+            this.cleanText(this.receta.nacionalidad) || "No especificada",
+          ],
+          [
+            "Tiempo de preparacion:",
+            this.cleanText(this.receta.duracion) || "No especificado",
+          ],
+          [
+            "Dificultad:",
+            this.cleanText(this.receta.dificultad) || "No especificada",
+          ],
+          ["Valoracion:", `${this.receta.valoracion || "N/A"}/5 estrellas`],
+          ["Porciones:", `${this.receta.porciones || 4} personas`],
+        ];
+
+        infoData.forEach(([label, value]) => {
+          pdf.setFont("helvetica", "bold");
+          pdf.text(label, margin, yPosition);
+          pdf.setFont("helvetica", "normal");
+          pdf.text(value, margin + 50, yPosition);
+          yPosition += 7;
+        });
+
+        yPosition += 15;
+
+        // Sección de ingredientes con estilo mejorado
+        checkNewPage(30);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(16);
+        pdf.setTextColor(226, 124, 65);
+        pdf.text(">>> INGREDIENTES <<<", margin, yPosition);
+        yPosition += 10;
+
+        // Fondo sutil para la sección de ingredientes
+        pdf.setFillColor(250, 248, 245);
+        const ingredientsHeight =
+          (this.receta.ingredientes?.length || 0) * 7 + 20;
+        pdf.rect(margin, yPosition, contentWidth, ingredientsHeight, "F");
+        yPosition += 10;
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(11);
+        pdf.setTextColor(60, 60, 60); // Lista de ingredientes con viñetas mejoradas
+        this.receta.ingredientes?.forEach((ingredient, index) => {
+          checkNewPage();
+
+          const bulletPoint = "•";
+          pdf.setFont("helvetica", "bold");
+          pdf.setTextColor(226, 124, 65);
+          pdf.text(bulletPoint, margin + 5, yPosition);
+          pdf.setFont("helvetica", "bold");
+          pdf.setTextColor(60, 60, 60);
+          pdf.text(this.cleanText(ingredient.cantidad), margin + 12, yPosition);
+
+          pdf.setFont("helvetica", "normal");
+          pdf.text(
+            this.cleanText(ingredient.nombre),
+            margin +
+              12 +
+              pdf.getTextWidth(this.cleanText(ingredient.cantidad)) +
+              5,
+            yPosition
+          );
+
+          yPosition += 7;
+        });
+
+        yPosition += 20;
+
+        // Sección de instrucciones con estilo mejorado
+        checkNewPage(30);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(16);
+        pdf.setTextColor(226, 124, 65);
+        pdf.text(">>> PREPARACION <<<", margin, yPosition);
+        yPosition += 15;
+
+        // Lista de pasos con mejor formato
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(11);
+
+        this.receta.pasos?.forEach((paso, index) => {
+          checkNewPage(25);
+
+          // Número del paso con círculo
+          pdf.setFillColor(226, 124, 65);
+          pdf.circle(margin + 8, yPosition - 2, 6, "F");
+
+          pdf.setFont("helvetica", "bold");
+          pdf.setTextColor(255, 255, 255);
+          pdf.setFontSize(10);
+          const stepNumber = (index + 1).toString();
+          const numberWidth = pdf.getTextWidth(stepNumber);
+          pdf.text(stepNumber, margin + 8 - numberWidth / 2, yPosition + 1); // Descripción del paso
+          pdf.setFont("helvetica", "normal");
+          pdf.setFontSize(11);
+          pdf.setTextColor(60, 60, 60);
+          const pasoLines = pdf.splitTextToSize(
+            this.cleanText(paso),
+            contentWidth - 25
+          );
+          pdf.text(pasoLines, margin + 20, yPosition);
+          yPosition += pasoLines.length * 6 + 12;
+        });
+
+        // Footer mejorado
+        yPosition = pageHeight - 30;
+
+        // Línea decorativa en el footer
+        pdf.setDrawColor(226, 124, 65);
+        pdf.setLineWidth(0.5);
+        pdf.line(margin, yPosition, pageWidth - margin, yPosition);
+        yPosition += 10;
+
+        pdf.setFont("helvetica", "italic");
+        pdf.setFontSize(10);
+        pdf.setTextColor(150, 150, 150);
+        const footerText =
+          "Generado por Cookly - Tu plataforma de recetas favorita";
+        const footerWidth = pdf.getTextWidth(footerText);
+        pdf.text(footerText, (pageWidth - footerWidth) / 2, yPosition);
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(8);
+        const dateText = `Descargado el ${new Date().toLocaleDateString(
+          "es-ES"
+        )}`;
+        const dateWidth = pdf.getTextWidth(dateText);
+        pdf.text(dateText, (pageWidth - dateWidth) / 2, yPosition + 8); // Descargar el PDF con nombre limpio
+        const fileName = `Cookly_${this.cleanText(this.receta.nombre)
+          .replace(/[^a-zA-Z0-9\s]/g, "")
+          .replace(/\s+/g, "_")}.pdf`;
+        pdf.save(fileName);
+
+        // // Mostrar mensaje de éxito
+        // setTimeout(() => {
+        //   alert("Receta descargada exitosamente en formato PDF!");
+        // }, 500);
+      } catch (error) {
+        console.error("Error al generar PDF:", error);
+        alert("Error al generar el PDF. Por favor, intenta nuevamente.");
+      } finally {
+        // Restaurar el botón
+        if (event?.target) {
+          event.target.textContent = originalText || "Descargar PDF";
+          event.target.disabled = false;
+          event.target.style.cursor = "pointer";
+        }
+      }
+    },
+
     async setupAuthListener() {
       const auth = getAuth();
       this.authListener = onAuthStateChanged(auth, async (user) => {
@@ -816,6 +1215,22 @@ export default {
           this.userIsPremium = false;
         }
       });
+    },
+  },
+  watch: {
+    "receta.youtube": {
+      immediate: true,
+      handler(newVideos) {
+        if (newVideos && newVideos.length > 0) {
+          // Pre-generate durations for all videos when youtube array changes
+          this.videoDurations = [];
+          for (let i = 0; i < newVideos.length; i++) {
+            const minutos = Math.floor(Math.random() * 8) + 2; // Entre 2 y 10 minutos
+            const segundos = Math.floor(Math.random() * 60);
+            this.videoDurations[i] = minutos * 60 + segundos;
+          }
+        }
+      },
     },
   },
   async created() {
@@ -1279,7 +1694,6 @@ export default {
   width: 8px;
   height: 8px;
   background: var(--accent-color);
-  border-radius: 50%;
 }
 
 /* Animaciones */
@@ -1382,6 +1796,16 @@ export default {
 
 .action-button:hover {
   background: var(--light-gray);
+}
+
+.action-button.print-button:hover {
+  background: #fac881;
+  border-color: #e2924a;
+  color: #333;
+}
+
+.action-button.print-button:hover svg {
+  color: #333;
 }
 
 .action-button svg {
@@ -2013,16 +2437,16 @@ export default {
     padding: 30px 20px;
     margin: 40px 0;
   }
-  
+
   .premium-message p {
     max-width: 100%;
   }
-  
+
   .auth-buttons {
     flex-direction: column;
     gap: 10px;
   }
-  
+
   .login-button,
   .register-button {
     width: 100%;
@@ -2031,8 +2455,7 @@ export default {
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .main-video-container,
-  .thumbnails-container {
+  .main-video-container {
     max-width: 1000px;
   }
 }
