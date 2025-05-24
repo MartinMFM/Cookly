@@ -173,7 +173,7 @@
     "youtube": [
       "https://www.youtube.com/watch?v=OIs9tgALGNU", 
       "https://www.youtube.com/watch?v=jlcFwYwiuwY", 
-      "https://www.youtube.com/watch?v=LdIXHcZRlCk_channel=RecetaParaTodos"
+      "https://www.youtube.com/watch?v=AjX5_XzK0YM"
     ]
   },
   {
@@ -756,8 +756,7 @@
     "tiempo_coccion": "25 minutos",
     "alergenos": "lácteos",
     "notas": "Puedes usar queso rallado en lugar de queso fresco si lo prefieres.",
-    "youtube": [
-      "https://www.youtube.com/watch?v=HZurNDgaYpI", 
+    "youtube": [ 
       "https://www.youtube.com/watch?v=3FIMvqlbCpE", 
       "https://www.youtube.com/watch?v=r4gjIWGNa2Q"
     ]
@@ -894,7 +893,10 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "15 minutos",
     "alergenos": "ninguno",
-    "notas": "Puedes ajustar la dulzura a tu gusto o usar dátiles como endulzante natural."
+    "notas": "Puedes ajustar la dulzura a tu gusto o usar dátiles como endulzante natural.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=Bq6cCUm44R8"
+    ]
   },
   {
     "id": 14,
@@ -950,7 +952,12 @@
     "tiempo_preparacion": "5 minutos",
     "tiempo_coccion": "15 minutos",
     "alergenos": "ninguno",
-    "notas": "Puedes agregar verduras si quieres enriquecerla un poco más."
+    "notas": "Puedes agregar verduras si quieres enriquecerla un poco más.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=-L10mKfvlg4", 
+      "https://www.youtube.com/watch?v=kxqBzibUO7k", 
+      "https://www.youtube.com/watch?v=BWrCOd-2m9s"
+    ]
   },
   {
     "id": 15,
@@ -997,7 +1004,12 @@
     "tiempo_preparacion": "5 minutos",
     "tiempo_coccion": "5 minutos",
     "alergenos": "huevo",
-    "notas": "Puedes acompañar con aguacate o frijoles para hacerlo más completo."
+    "notas": "Puedes acompañar con aguacate o frijoles para hacerlo más completo.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=-yxawHedZq0", 
+      "https://www.youtube.com/watch?v=DsMrSWYnAbI", 
+      "https://www.youtube.com/watch?v=LVkQw9uwYf4"
+    ]
   },
   {
     "id": 16,
@@ -1028,7 +1040,7 @@
     "duracion": "10 minutos",
     "vegana": true,
     "vegetariana": true,
-    "imagen": "https://cdn-cciif.nitrocdn.com/GPPohTYPNHYTtHqiUmAFrEQnzFJoGejr/assets/images/optimized/rev-9c0aca3/afm-6b83.kxcdn.com/wp-content/uploads/2018/09/Pic-897-Black-Bean-Avocado-Tostadas-Final-low-1.jpg",
+    "imagen": "https://avocadosfrommexico.com/recipe/spanish/sandwiches-hamburguesas-y-wraps/tostadas-de-aguacate-y-frijoles-negros",
     "pasos": [
       "Calienta ligeramente los frijoles si lo deseas.",
       "Unta los frijoles sobre las tostadas.",
@@ -1049,7 +1061,12 @@
     "tiempo_preparacion": "5 minutos",
     "tiempo_coccion": "5 minutos",
     "alergenos": "ninguno",
-    "notas": "Puedes agregar jitomate o chile en rodajas si deseas más sabor."
+    "notas": "Puedes agregar jitomate o chile en rodajas si deseas más sabor.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=yNtMhQqFEQY", 
+      "https://www.youtube.com/watch?v=HMfcUJivHWs", 
+      "https://www.youtube.com/watch?v=LVkQw9uwYf4"
+    ]
   },
   {
     "id": 17,
@@ -1096,7 +1113,10 @@
     "tiempo_preparacion": "2 minutos",
     "tiempo_coccion": "5 minutos",
     "alergenos": "puede contener avena con trazas de gluten",
-    "notas": "Puedes añadir nueces o semillas si deseas más energía."
+    "notas": "Puedes añadir nueces o semillas si deseas más energía.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=iJQMv5UtAJk"
+    ]
   },
   {
     "id": 18,
@@ -1189,11 +1209,17 @@
     "tiempo_preparacion": "45 minutos",
     "tiempo_coccion": "45 minutos",
     "alergenos": "lácteos, nueces",
-    "notas": "Usa nuez de castilla fresca para una mejor textura."
+    "notas": "Usa nuez de castilla fresca para una mejor textura.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=FKHWvnKQKmk", 
+      "https://www.youtube.com/watch?v=cjgwEeCcETI", 
+      "https://www.youtube.com/watch?v=BDne2EPuoEk", 
+      "https://www.youtube.com/watch?v=GcOq1nqcNfo"
+    ]
   },
   {
     "id": 19,
-    "nombre": "Nopales asados con salsa",
+    "nombre": "Nopales asados con salsa y queso",
     "ingredientes": [
       {
         "nombre": "nopales",
@@ -1214,6 +1240,10 @@
       {
         "nombre": "sal",
         "cantidad": "al gusto"
+      },
+      {
+        "nombre": "queso",
+        "cantidad": "al gusto"
       }
     ],
     "nacionalidad": "Mexicana",
@@ -1225,7 +1255,7 @@
       "Asa los nopales en un sartén hasta que estén cocidos y con marcas de la parrilla.",
       "Asa los jitomates, chile y ajo.",
       "Licúa los jitomates, chile, ajo y sal para hacer una salsa.",
-      "Sirve los nopales con la salsa encima o a un lado."
+      "Sirve los nopales con la salsa y el queso encima o a un lado."
     ],
     "url": "https://ejemplo.com/receta/nopales-asados",
     "dificultad": "Fácil",
@@ -1240,7 +1270,10 @@
     "tiempo_preparacion": "5 minutos",
     "tiempo_coccion": "10 minutos",
     "alergenos": "ninguno",
-    "notas": "Puedes acompañarlos con arroz o tortillas para una comida más completa."
+    "notas": "Puedes acompañarlos con arroz o tortillas para una comida más completa.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=9SGHkSZld10"
+    ]
   },
   {
     "id": 20,
@@ -1287,7 +1320,12 @@
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
     "alergenos": "ninguno",
-    "notas": "Puedes agregar un poco de cebolla o ajo al puré para más sabor."
+    "notas": "Puedes agregar un poco de cebolla o ajo al puré para más sabor.",
+    "youtube": [
+      "https://www.youtube.com/watch?v=qIWq1GuwskA", 
+      "https://www.youtube.com/watch?v=Hn95rqUjsi0",
+      "https://www.youtube.com/watch?v=WAo4ZU-Wqos"
+    ]
   }, 
   {
     "id": 21,
