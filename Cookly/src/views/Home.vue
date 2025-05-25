@@ -227,7 +227,8 @@ export default {
           destacada: receta.destacada || false,
         }));
 
-        this.totalRecetas = todasLasRecetas.length;
+        // Usar length real de las recetas obtenidas
+        this.totalRecetas = this.todasLasRecetas.length;
         this.mostrandoTodas = true;
         this.seccionVisible = null;
         this.buscando = false;

@@ -9,7 +9,7 @@
         <router-link to="#" class="nav-link" @click.prevent="scrollToRecetas"
           >RECETAS</router-link
         >
-        <a href="#" class="nav-link">SOBRE NOSOTROS</a>
+        <router-link to="/about" class="nav-link">SOBRE NOSOTROS</router-link>
         <a href="#" class="nav-link">CONTACTO</a>
         <template v-if="!isAuthenticated">
           <button class="login-btn" @click="redirectToLogin">

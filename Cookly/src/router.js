@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "./views/Home.vue";
+import About from "./views/About.vue";
 import LoginView from "./views/Auth/LoginView.vue";
 import RegisterView from "./views/Auth/RegisterView.vue";
 import DetalleReceta from "./views/DetalleReceta.vue";
@@ -13,6 +14,11 @@ const routes = [
     path: "/",
     name: "Home",
     component: Home,
+  },
+  {
+    path: "/about",
+    name: "About",
+    component: About,
   },
   {
     path: "/login",
@@ -29,8 +35,8 @@ const routes = [
   {
     path: "/forgot-password",
     name: "ForgotPassword",
-    component: () => import('./views/auth/ForgotPassword.vue'),
-    meta: { hideNav: true }
+    component: () => import("./views/auth/ForgotPassword.vue"),
+    meta: { hideNav: true },
   },
   {
     path: "/receta/:id",
