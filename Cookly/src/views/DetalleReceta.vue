@@ -730,7 +730,6 @@ export default {
       if (!step) return [];
       return step.split("-").filter((point) => point.trim().length > 0);
     },
-
     getCategoryForVideo(index) {
       // Categorías predefinidas para videos de cocina
       const categories = [
@@ -744,6 +743,62 @@ export default {
 
       // Asignar una categoría basada en el índice, pero de manera circular
       return categories[index % categories.length];
+    }, // Función para agregar receta vista al localStorage (específica por usuario)
+    addToViewedRecipes(receta) {
+      try {
+        // Solo procesar si hay un usuario autenticado
+        if (!this.user || !this.user.uid) {
+          console.log(
+            "No hay usuario autenticado, no se guardará la receta vista"
+          );
+          return;
+        }
+
+        const userId = this.user.uid;
+        const storageKey = `viewedRecipes_${userId}`;
+
+        // Obtener recetas vistas existentes para este usuario
+        const viewedRecipes = JSON.parse(
+          localStorage.getItem(storageKey) || "[]"
+        );
+
+        // Crear objeto con datos básicos de la receta
+        const recipeToSave = {
+          id: receta.id,
+          nombre: receta.nombre,
+          imagen: receta.imagen,
+          nacionalidad: receta.nacionalidad,
+          duracion: receta.duracion,
+          dificultad: receta.dificultad,
+          viewedAt: new Date().toISOString(),
+        };
+
+        // Verificar si ya existe (por ID)
+        const existingIndex = viewedRecipes.findIndex(
+          (r) => r.id === receta.id
+        );
+
+        if (existingIndex !== -1) {
+          // Si ya existe, actualizar la fecha de visualización
+          viewedRecipes[existingIndex] = recipeToSave;
+        } else {
+          // Si no existe, agregarlo al principio del array
+          viewedRecipes.unshift(recipeToSave);
+        }
+
+        // Mantener solo las últimas 50 recetas vistas para no sobrecargar localStorage
+        const limitedRecipes = viewedRecipes.slice(0, 50);
+
+        // Guardar en localStorage con clave específica del usuario
+        localStorage.setItem(storageKey, JSON.stringify(limitedRecipes));
+
+        console.log(
+          `Receta agregada a vistas del usuario ${userId}:`,
+          receta.nombre
+        );
+      } catch (error) {
+        console.error("Error al guardar receta vista:", error);
+      }
     },
 
     async handleSaveRecipe() {
@@ -1234,11 +1289,13 @@ export default {
     },
   },
   async created() {
+    // Scroll automático al top de la página
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
     // Asegurarse de que thumbRefs esté vacío antes de la creación
     this.thumbRefs = [];
 
     this.setupAuthListener();
-
     try {
       const recetaId = this.$route.params.id;
       const todasRecetas = await api.obtenerRecetas();
@@ -1246,6 +1303,9 @@ export default {
 
       if (!this.receta.id) {
         this.error = "Receta no encontrada";
+      } else {
+        // Agregar receta a las vistas cuando se carga exitosamente
+        this.addToViewedRecipes(this.receta);
       }
     } catch (error) {
       this.error = "Error al cargar la receta";
@@ -1327,6 +1387,7 @@ export default {
 /* Hero section */
 .recipe-hero {
   display: grid;
+  padding: 0 20px;
   grid-template-columns: 1fr 1fr;
   min-height: 400px;
   max-height: 600px;

@@ -23,20 +23,19 @@
           <div class="profile-info">
             <h2 class="profile-name text-reveal">{{ userName }}</h2>
             <p class="profile-bio fade-in-delay">
-              {{ userBio }}
+              Amante de la comida italiana 🍝
             </p>
           </div>
         </div>
-
         <!-- Estadísticas -->
         <div class="stats-container slide-in-up">
           <div class="stat-card count-animation">
-            <span class="stat-number">14</span>
+            <span class="stat-number">{{ savedRecipesCount }}</span>
             <span class="stat-label">Guardados</span>
           </div>
 
           <div class="stat-card count-animation">
-            <span class="stat-number">38</span>
+            <span class="stat-number">{{ viewedRecipesCount }}</span>
             <span class="stat-label">Recetas vistas</span>
           </div>
         </div>
@@ -165,13 +164,25 @@ import AppHeader from "@/components/Header.vue";
 import AppFooter from "@/components/AppFooter.vue";
 import { ref, onMounted } from "vue";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { getFirestore, doc, getDoc } from "firebase/firestore";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+} from "firebase/firestore";
 
 // Datos de usuario
 const userName = ref("Usuario");
 const userBio = ref("");
 const userPhoto = ref("");
 const isLoading = ref(true);
+
+// Datos de estadísticas
+const savedRecipesCount = ref(0);
+const viewedRecipesCount = ref(0);
 
 // Cargar datos del usuario
 onMounted(() => {
@@ -182,7 +193,7 @@ onMounted(() => {
       userName.value = user.displayName || "Usuario";
       userPhoto.value =
         user.photoURL ||
-        "https://nuxvifpdzvfyeiusiqys.supabase.co/storage/v1/object/public/avatars//avatar_09016a46-fcbf-4e89-bdd4-58ce16f951a0.jpeg";
+        "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png";
 
       // Intentar obtener más datos desde Firestore
       try {
@@ -195,7 +206,11 @@ onMounted(() => {
           }
           userBio.value =
             userDoc.data().bio || "Amante de la comida italiana 🍝";
-        }
+        } // Cargar recetas guardadas
+        await loadSavedRecipes(user.uid, db);
+
+        // Cargar recetas vistas
+        loadViewedRecipes(user.uid);
       } catch (error) {
         console.error("Error al cargar datos del usuario:", error);
       }
@@ -206,6 +221,35 @@ onMounted(() => {
   // Limpiar el listener cuando el componente se desmonta
   return () => unsubscribe();
 });
+
+// Función para cargar recetas guardadas
+const loadSavedRecipes = async (userId, db) => {
+  try {
+    const savedQuery = query(
+      collection(db, "savedRecipes"),
+      where("userId", "==", userId)
+    );
+
+    const savedSnapshot = await getDocs(savedQuery);
+    savedRecipesCount.value = savedSnapshot.size;
+  } catch (error) {
+    console.error("Error al cargar recetas guardadas:", error);
+    savedRecipesCount.value = 0;
+  }
+};
+
+// Función para cargar recetas vistas desde localStorage
+const loadViewedRecipes = (userId) => {
+  try {
+    const viewedRecipes = JSON.parse(
+      localStorage.getItem(`viewedRecipes_${userId}`) || "[]"
+    );
+    viewedRecipesCount.value = viewedRecipes.length;
+  } catch (error) {
+    console.error("Error al cargar recetas vistas:", error);
+    viewedRecipesCount.value = 0;
+  }
+};
 </script>
 
 <style scoped>
