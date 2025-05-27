@@ -8,6 +8,22 @@ import SavedView from "@/views/Saved.vue";
 import PagosPaypal from "@/views/PagosPaypal.vue";
 import { auth } from "./firebase";
 import PerfilUsuario from "./views/PerfilUsuario.vue";
+import { getFirestore, doc, getDoc } from "firebase/firestore";
+
+// Función helper para verificar si el usuario es admin
+const checkIsAdmin = async (userId) => {
+  try {
+    const db = getFirestore();
+    const userDoc = await getDoc(doc(db, "users", userId));
+    if (userDoc.exists()) {
+      return userDoc.data().isAdmin === true;
+    }
+    return false;
+  } catch (error) {
+    console.error("Error verificando admin:", error);
+    return false;
+  }
+};
 
 const routes = [
   {
@@ -63,6 +79,15 @@ const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: "/admin",
+    name: "admin",
+    component: () => import("./views/AdminPanel.vue"),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true,
+    },
+  },
+  {
     path: "/:pathMatch(.*)*",
     redirect: "/",
   },
@@ -75,13 +100,34 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
   const requiresAuth = to.matched.some((record) => record.meta.requiresAuth);
+  const requiresAdmin = to.matched.some((record) => record.meta.requiresAdmin);
   const user = auth.currentUser;
 
+  // Si la ruta requiere autenticación y no hay usuario
   if (requiresAuth && !user) {
     next("/login");
-  } else {
-    next();
+    return;
   }
+
+  // Si la ruta requiere permisos de admin
+  if (requiresAdmin && user) {
+    try {
+      const isAdmin = await checkIsAdmin(user.uid);
+      if (!isAdmin) {
+        // Usuario no es admin, redirigir al home con mensaje
+        alert("No tienes permisos para acceder a esta sección.");
+        next("/");
+        return;
+      }
+    } catch (error) {
+      console.error("Error verificando permisos de admin:", error);
+      alert("Error verificando permisos. Intenta nuevamente.");
+      next("/");
+      return;
+    }
+  }
+
+  next();
 });
 
 export default router;
