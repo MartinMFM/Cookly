@@ -10,7 +10,7 @@
           >RECETAS</router-link
         >
         <router-link to="/about" class="nav-link">SOBRE NOSOTROS</router-link>
-        <a href="#" class="nav-link">CONTACTO</a>
+        <router-link to="/contacto" class="nav-link">CONTACTO</router-link>
         <template v-if="!isAuthenticated">
           <button class="login-btn" @click="redirectToLogin">
             <span>Iniciar Sesión</span>

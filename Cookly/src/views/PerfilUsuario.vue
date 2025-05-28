@@ -23,7 +23,7 @@
           <div class="profile-info">
             <h2 class="profile-name text-reveal">{{ userName }}</h2>
             <p class="profile-bio fade-in-delay">
-              Amante de la comida italiana 🍝
+              {{ userBio }}
             </p>
           </div>
         </div>
@@ -61,35 +61,37 @@
             </svg>
             Preferencias
           </h3>
-
           <ul class="preferences-list">
             <li class="stagger-item">
               <span class="preference-icon wiggle">🌮</span>
               <div>
                 <span class="preference-label">Cocina favorita</span>
-                <span class="preference-value">Mexicana</span>
+                <span class="preference-value">{{
+                  userPreferences.favoriteKitchen
+                }}</span>
               </div>
             </li>
             <li class="stagger-item">
               <span class="preference-icon wiggle">🥗</span>
               <div>
                 <span class="preference-label">Dieta</span>
-                <span class="preference-value">Vegetariana</span>
+                <span class="preference-value">{{ userPreferences.diet }}</span>
               </div>
             </li>
             <li class="stagger-item">
               <span class="preference-icon wiggle">🥑</span>
               <div>
                 <span class="preference-label">Ingredientes favoritos</span>
-                <span class="preference-value">Aguacate, tomate, maíz</span>
+                <span class="preference-value">{{
+                  userPreferences.favoriteIngredients
+                }}</span>
               </div>
             </li>
           </ul>
         </div>
-
         <!-- Acciones -->
         <div class="profile-actions slide-in-up-delay">
-          <button class="btn-primary btn-animate">
+          <button class="btn-primary btn-animate" @click="openEditModal">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -108,7 +110,7 @@
             <span class="btn-text">Editar perfil</span>
           </button>
 
-          <button class="btn-secondary btn-animate">
+          <!-- <button class="btn-secondary btn-animate">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -126,11 +128,11 @@
               />
             </svg>
             <span class="btn-text">Configuración de cuenta</span>
-          </button>
+          </button> -->
         </div>
 
         <div class="logout-container fade-in-delay-2">
-          <button class="btn-logout">
+          <button class="btn-logout" @click="showDeleteConfirm = true">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -151,9 +153,176 @@
           </button>
         </div>
 
+        <!-- Modal de confirmación de borrado de cuenta -->
+        <div
+          v-if="showDeleteConfirm"
+          class="modal-overlay"
+          @click="showDeleteConfirm = false"
+        >
+          <div class="modal-content" @click.stop>
+            <div class="modal-header">
+              <h3>¿Borrar cuenta?</h3>
+              <button class="close-btn" @click="showDeleteConfirm = false">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div style="padding: 24px">
+              <p>
+                ¿Estás seguro de que quieres borrar tu cuenta? Esta acción no se
+                puede deshacer.
+              </p>
+              <div class="form-actions">
+                <button class="btn-cancel" @click="showDeleteConfirm = false">
+                  Cancelar
+                </button>
+                <button
+                  class="btn-save"
+                  style="background: #ff5252"
+                  @click="deleteAccount"
+                  :disabled="isDeleting"
+                >
+                  {{ isDeleting ? "Borrando..." : "Borrar definitivamente" }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- Elemento decorativo -->
         <div class="decoration-blob"></div>
       </section>
+    </div>
+
+    <!-- Modal de edición -->
+    <div v-if="isEditModalOpen" class="modal-overlay" @click="closeEditModal">
+      <div class="modal-content" @click.stop>
+        <div class="modal-header">
+          <h3>Editar Perfil</h3>
+          <button class="close-btn" @click="closeEditModal">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form @submit.prevent="saveProfile" class="edit-form">
+          <div class="form-group">
+            <label for="edit-name">Nombre de usuario</label>
+            <input
+              id="edit-name"
+              type="text"
+              v-model="editForm.name"
+              placeholder="Ingresa tu nombre"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-email">Email</label>
+            <input
+              id="edit-email"
+              type="email"
+              v-model="editForm.email"
+              placeholder="tu@email.com"
+              disabled
+              title="El email no se puede modificar"
+            />
+            <small class="email-note">
+              El email no se puede modificar por motivos de seguridad
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-bio">Biografía</label>
+            <textarea
+              id="edit-bio"
+              v-model="editForm.bio"
+              placeholder="Cuéntanos algo sobre ti..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="preferences-section">
+            <h4>Preferencias</h4>
+
+            <div class="form-group">
+              <label for="edit-kitchen">Cocina favorita</label>
+              <select id="edit-kitchen" v-model="editForm.favoriteKitchen">
+                <option value="">Selecciona una opción</option>
+                <option value="Mexicana">Mexicana</option>
+                <option value="Italiana">Italiana</option>
+                <option value="Asiática">Asiática</option>
+                <option value="Mediterránea">Mediterránea</option>
+                <option value="Francesa">Francesa</option>
+                <option value="Americana">Americana</option>
+                <option value="Española">Española</option>
+                <option value="India">India</option>
+                <option value="Japonesa">Japonesa</option>
+                <option value="Otra">Otra</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-diet">Dieta</label>
+              <select id="edit-diet" v-model="editForm.diet">
+                <option value="">Selecciona una opción</option>
+                <option value="Sin restricciones">Sin restricciones</option>
+                <option value="Vegetariana">Vegetariana</option>
+                <option value="Vegana">Vegana</option>
+                <option value="Sin gluten">Sin gluten</option>
+                <option value="Keto">Keto</option>
+                <option value="Paleo">Paleo</option>
+                <option value="Mediterránea">Mediterránea</option>
+                <option value="Baja en carbohidratos">
+                  Baja en carbohidratos
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-ingredients">Ingredientes favoritos</label>
+              <input
+                id="edit-ingredients"
+                type="text"
+                v-model="editForm.favoriteIngredients"
+                placeholder="Ej: Aguacate, tomate, maíz"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" @click="closeEditModal">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-save" :disabled="isSaving">
+              {{ isSaving ? "Guardando..." : "Guardar cambios" }}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </main>
   <AppFooter />
@@ -162,12 +331,15 @@
 <script setup>
 import AppHeader from "@/components/Header.vue";
 import AppFooter from "@/components/AppFooter.vue";
-import { ref, onMounted } from "vue";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { ref, onMounted, reactive } from "vue";
+import { getAuth, onAuthStateChanged, deleteUser } from "firebase/auth";
 import {
   getFirestore,
   doc,
   getDoc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
   collection,
   query,
   where,
@@ -178,19 +350,52 @@ import {
 const userName = ref("Usuario");
 const userBio = ref("");
 const userPhoto = ref("");
+const userEmail = ref("");
 const isLoading = ref(true);
+
+// Preferencias del usuario
+const userPreferences = reactive({
+  favoriteKitchen: "Mexicana",
+  diet: "Vegetariana",
+  favoriteIngredients: "Aguacate, tomate, maíz",
+});
+
+// Modal de edición
+const isEditModalOpen = ref(false);
+const isSaving = ref(false);
+
+// Modal de confirmación de borrado
+const showDeleteConfirm = ref(false);
+const isDeleting = ref(false);
+
+// Formulario de edición
+const editForm = reactive({
+  name: "",
+  email: "",
+  bio: "",
+  favoriteKitchen: "",
+  diet: "",
+  favoriteIngredients: "",
+});
 
 // Datos de estadísticas
 const savedRecipesCount = ref(0);
 const viewedRecipesCount = ref(0);
+
+// ID del usuario actual
+const currentUserId = ref("");
 
 // Cargar datos del usuario
 onMounted(() => {
   const auth = getAuth();
   const unsubscribe = onAuthStateChanged(auth, async (user) => {
     if (user) {
+      // Guardar ID del usuario
+      currentUserId.value = user.uid;
+
       // Si hay usuario autenticado
       userName.value = user.displayName || "Usuario";
+      userEmail.value = user.email || "";
       userPhoto.value =
         user.photoURL ||
         "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png";
@@ -200,13 +405,25 @@ onMounted(() => {
         const db = getFirestore();
         const userDoc = await getDoc(doc(db, "users", user.uid));
         if (userDoc.exists()) {
+          const userData = userDoc.data();
           // Si hay datos adicionales en Firestore
           if (!userName.value || userName.value === "Usuario") {
-            userName.value = userDoc.data().name || "Usuario";
+            userName.value = userData.name || "Usuario";
           }
-          userBio.value =
-            userDoc.data().bio || "Amante de la comida italiana 🍝";
-        } // Cargar recetas guardadas
+          userBio.value = userData.bio || "Amante de la comida italiana 🍝";
+
+          // Cargar preferencias
+          if (userData.preferences) {
+            userPreferences.favoriteKitchen =
+              userData.preferences.favoriteKitchen || "Mexicana";
+            userPreferences.diet = userData.preferences.diet || "Vegetariana";
+            userPreferences.favoriteIngredients =
+              userData.preferences.favoriteIngredients ||
+              "Aguacate, tomate, maíz";
+          }
+        }
+
+        // Cargar recetas guardadas
         await loadSavedRecipes(user.uid, db);
 
         // Cargar recetas vistas
@@ -248,6 +465,134 @@ const loadViewedRecipes = (userId) => {
   } catch (error) {
     console.error("Error al cargar recetas vistas:", error);
     viewedRecipesCount.value = 0;
+  }
+};
+
+// Funciones del modal de edición
+const openEditModal = () => {
+  // Llenar el formulario con los datos actuales
+  editForm.name = userName.value;
+  editForm.email = userEmail.value;
+  editForm.bio = userBio.value;
+  editForm.favoriteKitchen = userPreferences.favoriteKitchen;
+  editForm.diet = userPreferences.diet;
+  editForm.favoriteIngredients = userPreferences.favoriteIngredients;
+
+  isEditModalOpen.value = true;
+};
+
+const closeEditModal = () => {
+  isEditModalOpen.value = false;
+  isSaving.value = false;
+};
+
+const saveProfile = async () => {
+  if (!currentUserId.value) {
+    alert("Error: Usuario no autenticado");
+    return;
+  }
+
+  isSaving.value = true;
+
+  try {
+    const db = getFirestore();
+    const userRef = doc(db, "users", currentUserId.value);
+
+    // Datos a actualizar
+    const updateData = {
+      name: editForm.name,
+      bio: editForm.bio,
+      preferences: {
+        favoriteKitchen: editForm.favoriteKitchen,
+        diet: editForm.diet,
+        favoriteIngredients: editForm.favoriteIngredients,
+      },
+      updatedAt: new Date(),
+    };
+
+    // Intentar actualizar el documento
+    const userDoc = await getDoc(userRef);
+
+    if (userDoc.exists()) {
+      // Si el documento existe, actualizarlo
+      await updateDoc(userRef, updateData);
+    } else {
+      // Si no existe, crearlo
+      await setDoc(userRef, {
+        ...updateData,
+        email: userEmail.value,
+        createdAt: new Date(),
+      });
+    }
+
+    // Actualizar los datos locales
+    userName.value = editForm.name;
+    userBio.value = editForm.bio;
+    userPreferences.favoriteKitchen = editForm.favoriteKitchen;
+    userPreferences.diet = editForm.diet;
+    userPreferences.favoriteIngredients = editForm.favoriteIngredients;
+
+    // Cerrar modal
+    closeEditModal();
+
+    // Mostrar mensaje de éxito
+    alert("Perfil actualizado correctamente");
+  } catch (error) {
+    console.error("Error al guardar el perfil:", error);
+    alert("Error al guardar los cambios. Inténtalo de nuevo.");
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+// Función para borrar cuenta
+const deleteAccount = async () => {
+  if (!currentUserId.value) {
+    alert("Error: Usuario no autenticado");
+    return;
+  }
+
+  isDeleting.value = true;
+
+  try {
+    const auth = getAuth();
+    const user = auth.currentUser;
+
+    if (!user) {
+      alert("Error: Usuario no encontrado");
+      return;
+    }
+
+    const db = getFirestore();
+
+    // Borrar documento del usuario en Firestore
+    try {
+      await deleteDoc(doc(db, "users", currentUserId.value));
+    } catch (error) {
+      console.warn("No se pudo borrar el documento del usuario:", error);
+    }
+
+    // Borrar cuenta de autenticación
+    await deleteUser(user);
+
+    // Limpiar datos locales
+    localStorage.clear();
+
+    // Redireccionar al inicio
+    window.location.href = "/";
+  } catch (error) {
+    console.error("Error al borrar la cuenta:", error);
+
+    if (error.code === "auth/requires-recent-login") {
+      alert(
+        "Por razones de seguridad, necesitas volver a iniciar sesión para borrar tu cuenta."
+      );
+    } else {
+      alert("Error al borrar la cuenta. Inténtalo de nuevo.");
+    }
+  } finally {
+    isDeleting.value = false;
+    showDeleteConfirm.value = false;
   }
 };
 </script>
@@ -779,6 +1124,196 @@ button {
   .avatar-wrapper {
     width: 110px;
     height: 110px;
+  }
+}
+
+/* Estilos del modal de edición */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideInDown 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 0;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 24px;
+}
+
+.modal-header h3 {
+  color: #333;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.edit-form {
+  padding: 0 24px 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #ff9f1c;
+  box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.1);
+}
+
+.form-group input:disabled {
+  background: #f8f8f8;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.email-note {
+  color: #666;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: block;
+}
+
+.preferences-section {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.preferences-section h4 {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #f5f5f5;
+  color: #666;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.btn-save {
+  flex: 1;
+  background: linear-gradient(90deg, #ff9f1c 0%, #ff8c00 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-save:hover:not(:disabled) {
+  box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .modal-content {
+    margin: 20px;
+    max-height: calc(100vh - 40px);
+  }
+
+  .form-actions {
+    flex-direction: column;
   }
 }
 </style>
