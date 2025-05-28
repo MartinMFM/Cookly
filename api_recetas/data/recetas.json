@@ -41,15 +41,30 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 350,
-    "etiquetas": ["clásica", "rápida", "económica"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "bol", "batidor"],
+    "etiquetas": [
+      "clásica",
+      "rápida",
+      "económica"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "bol",
+      "batidor"
+    ],
     "valoracion": 4.5,
     "veces_preparada": 1200,
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "15 minutos",
-    "alergenos": ["huevos"],
+    "alergenos": [
+      "huevos"
+    ],
     "notas": "Se puede añadir cebolla caramelizada para un toque dulce.",
     "youtube": [
       "https://www.youtube.com/watch?v=ULle2vGte8k&ab_channel=KatastrofaLaCocina",
@@ -98,19 +113,35 @@
     "dificultad": "Fácil",
     "tipo_comida": "Entrada",
     "calorias": 250,
-    "etiquetas": ["fresca", "rápida", "light"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["verano"],
-    "equipamiento": ["bol", "cuchillo", "tabla de cortar"],
+    "etiquetas": [
+      "fresca",
+      "rápida",
+      "light"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "verano"
+    ],
+    "equipamiento": [
+      "bol",
+      "cuchillo",
+      "tabla de cortar"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 950,
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
-    "alergenos": ["gluten", "lácteos"],
+    "alergenos": [
+      "gluten",
+      "lácteos"
+    ],
     "notas": "Se puede sustituir el pollo por tofu para una versión vegetariana.",
     "youtube": [
-      "https://www.youtube.com/watch?v=t0kxpTZfilo&ab_channel=RecetasDeCocina", 
-      "https://www.youtube.com/watch?v=DIFkoFmDxUg&ab_channel=RecetasDeCocina", 
+      "https://www.youtube.com/watch?v=t0kxpTZfilo&ab_channel=RecetasDeCocina",
+      "https://www.youtube.com/watch?v=DIFkoFmDxUg&ab_channel=RecetasDeCocina",
       "https://www.youtube.com/watch?v=xaaOAnZRB7Q&t=3s_channel=CocinaParaTodos"
     ]
   },
@@ -160,19 +191,36 @@
     "dificultad": "Media",
     "tipo_comida": "Principal",
     "calorias": 550,
-    "etiquetas": ["clásica", "cremosa", "sabrosa"],
-    "ocasion": ["cena", "especial"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["olla", "sartén", "batidor"],
+    "etiquetas": [
+      "clásica",
+      "cremosa",
+      "sabrosa"
+    ],
+    "ocasion": [
+      "cena",
+      "especial"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "olla",
+      "sartén",
+      "batidor"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 1800,
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "15 minutos",
-    "alergenos": ["huevos", "gluten", "lácteos"],
+    "alergenos": [
+      "huevos",
+      "gluten",
+      "lácteos"
+    ],
     "notas": "No usar crema para una auténtica carbonara.",
     "youtube": [
-      "https://www.youtube.com/watch?v=OIs9tgALGNU", 
-      "https://www.youtube.com/watch?v=jlcFwYwiuwY", 
+      "https://www.youtube.com/watch?v=OIs9tgALGNU",
+      "https://www.youtube.com/watch?v=jlcFwYwiuwY",
       "https://www.youtube.com/watch?v=k-YdbdnQq08"
     ]
   },
@@ -224,19 +272,37 @@
     "dificultad": "Media",
     "tipo_comida": "Postre",
     "calorias": 450,
-    "etiquetas": ["chocolate", "dulce", "clásico"],
-    "ocasion": ["postre", "merienda"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["molde", "batidora", "cuenco"],
+    "etiquetas": [
+      "chocolate",
+      "dulce",
+      "clásico"
+    ],
+    "ocasion": [
+      "postre",
+      "merienda"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "molde",
+      "batidora",
+      "cuenco"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 3200,
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "30 minutos",
-    "alergenos": ["huevos", "gluten", "lácteos", "frutos secos"],
+    "alergenos": [
+      "huevos",
+      "gluten",
+      "lácteos",
+      "frutos secos"
+    ],
     "notas": "Para un brownie más esponjoso, hornear 5 minutos más.",
     "youtube": [
-      "https://www.youtube.com/watch?v=986Qa1UeFKs", 
-      "https://www.youtube.com/watch?v=gnsKGFsZvxg", 
+      "https://www.youtube.com/watch?v=986Qa1UeFKs",
+      "https://www.youtube.com/watch?v=gnsKGFsZvxg",
       "https://www.youtube.com/watch?v=JXfZ9j_ngvU"
     ]
   },
@@ -299,19 +365,37 @@
     "dificultad": "Media",
     "tipo_comida": "Principal",
     "calorias": 480,
-    "etiquetas": ["asiática", "sabrosa", "fideos"],
-    "ocasion": ["cena", "especial"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["wok", "espátula", "cuenco"],
+    "etiquetas": [
+      "asiática",
+      "sabrosa",
+      "fideos"
+    ],
+    "ocasion": [
+      "cena",
+      "especial"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "wok",
+      "espátula",
+      "cuenco"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1400,
     "tiempo_preparacion": "20 minutos",
     "tiempo_coccion": "15 minutos",
-    "alergenos": ["huevos", "mariscos", "frutos secos", "soja"],
+    "alergenos": [
+      "huevos",
+      "mariscos",
+      "frutos secos",
+      "soja"
+    ],
     "notas": "Para versión vegana, omitir huevo y gambas, usar más tofu.",
     "youtube": [
-      "https://www.youtube.com/watch?v=xWDwcDTQxs8", 
-      "https://www.youtube.com/watch?v=MGmqUc8hJqI", 
+      "https://www.youtube.com/watch?v=xWDwcDTQxs8",
+      "https://www.youtube.com/watch?v=MGmqUc8hJqI",
       "https://www.youtube.com/watch?v=hMKOZfftJ-0"
     ]
   },
@@ -374,19 +458,35 @@
     "dificultad": "Media",
     "tipo_comida": "Principal",
     "calorias": 420,
-    "etiquetas": ["cremosas", "horneadas", "clásica"],
-    "ocasion": ["comida", "fiesta"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "licuadora", "refractario"],
+    "etiquetas": [
+      "cremosas",
+      "horneadas",
+      "clásica"
+    ],
+    "ocasion": [
+      "comida",
+      "fiesta"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "licuadora",
+      "refractario"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1800,
     "tiempo_preparacion": "30 minutos",
     "tiempo_coccion": "20 minutos",
-    "alergenos": ["lácteos", "gluten"],
+    "alergenos": [
+      "lácteos",
+      "gluten"
+    ],
     "notas": "Para versión vegana, sustituir pollo por soya texturizada y crema por crema vegetal.",
     "youtube": [
-      "https://www.youtube.com/watch?v=2qLW0VvS8zg", 
-      "https://www.youtube.com/watch?v=lOhdmx9nnow", 
+      "https://www.youtube.com/watch?v=2qLW0VvS8zg",
+      "https://www.youtube.com/watch?v=lOhdmx9nnow",
       "https://www.youtube.com/watch?v=WkfZrTt5-qc"
     ]
   },
@@ -444,19 +544,35 @@
     "dificultad": "Fácil",
     "tipo_comida": "Desayuno",
     "calorias": 380,
-    "etiquetas": ["rápido", "económico", "satisfactorio"],
-    "ocasion": ["desayuno", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["horno", "cuchillo", "tabla"],
+    "etiquetas": [
+      "rápido",
+      "económico",
+      "satisfactorio"
+    ],
+    "ocasion": [
+      "desayuno",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "horno",
+      "cuchillo",
+      "tabla"
+    ],
     "valoracion": 4.4,
     "veces_preparada": 2500,
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
-    "alergenos": ["gluten", "lácteos"],
+    "alergenos": [
+      "gluten",
+      "lácteos"
+    ],
     "notas": "Para versión vegana, omitir queso y usar queso vegetal.",
     "youtube": [
-      "https://www.youtube.com/watch?v=_lBEEftfkQQ", 
-      "https://www.youtube.com/watch?v=Je2Qy93WR1k", 
+      "https://www.youtube.com/watch?v=_lBEEftfkQQ",
+      "https://www.youtube.com/watch?v=Je2Qy93WR1k",
       "https://www.youtube.com/watch?v=4ObiKXVEGns"
     ]
   },
@@ -519,19 +635,34 @@
     "dificultad": "Media",
     "tipo_comida": "Principal",
     "calorias": 550,
-    "etiquetas": ["tradicional", "yucateca", "sabrosa"],
-    "ocasion": ["comida", "fiesta"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["vaporera", "olla", "cuchillo"],
+    "etiquetas": [
+      "tradicional",
+      "yucateca",
+      "sabrosa"
+    ],
+    "ocasion": [
+      "comida",
+      "fiesta"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "vaporera",
+      "olla",
+      "cuchillo"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 3200,
     "tiempo_preparacion": "30 minutos",
     "tiempo_coccion": "90 minutos",
-    "alergenos": ["gluten"],
+    "alergenos": [
+      "gluten"
+    ],
     "notas": "Se puede cocinar en horno a 160°C por 2 horas si no se tiene vaporera.",
     "youtube": [
-      "https://www.youtube.com/watch?v=a5r_LOJicfM", 
-      "https://www.youtube.com/watch?v=B2YC-i8cG8g", 
+      "https://www.youtube.com/watch?v=a5r_LOJicfM",
+      "https://www.youtube.com/watch?v=B2YC-i8cG8g",
       "https://www.youtube.com/watch?v=avMnmaIPrTM"
     ]
   },
@@ -594,19 +725,35 @@
     "dificultad": "Fácil",
     "tipo_comida": "Aperitivo",
     "calorias": 480,
-    "etiquetas": ["fiesta", "compartir", "crujiente"],
-    "ocasion": ["snack", "reunión"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["refractario", "horno", "bowl"],
+    "etiquetas": [
+      "fiesta",
+      "compartir",
+      "crujiente"
+    ],
+    "ocasion": [
+      "snack",
+      "reunión"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "refractario",
+      "horno",
+      "bowl"
+    ],
     "valoracion": 4.5,
     "veces_preparada": 4100,
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "15 minutos",
-    "alergenos": ["lácteos", "gluten"],
+    "alergenos": [
+      "lácteos",
+      "gluten"
+    ],
     "notas": "Para versión vegana, usar quesos vegetales y crema de soya.",
     "youtube": [
-      "https://www.youtube.com/watch?v=uRw5aSM1VWY", 
-      "https://www.youtube.com/watch?v=FW5CvLij74c", 
+      "https://www.youtube.com/watch?v=uRw5aSM1VWY",
+      "https://www.youtube.com/watch?v=FW5CvLij74c",
       "https://www.youtube.com/watch?v=M1an3eQEf4w"
     ]
   },
@@ -663,10 +810,22 @@
     "dificultad": "Media",
     "tipo_comida": "Postre",
     "calorias": 350,
-    "etiquetas": ["dulce", "tradicional", "infantil"],
-    "ocasion": ["postre", "merienda"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["olla", "cuchara de madera"],
+    "etiquetas": [
+      "dulce",
+      "tradicional",
+      "infantil"
+    ],
+    "ocasion": [
+      "postre",
+      "merienda"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "olla",
+      "cuchara de madera"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 2100,
     "tiempo_preparacion": "10 minutos",
@@ -674,8 +833,8 @@
     "alergenos": "lácteos",
     "notas": "Se puede sustituir la leche por opciones vegetales para una versión vegana.",
     "youtube": [
-      "https://www.youtube.com/watch?v=GzMG6MnJeOI", 
-      "https://www.youtube.com/watch?v=FstzeY7oKT4", 
+      "https://www.youtube.com/watch?v=GzMG6MnJeOI",
+      "https://www.youtube.com/watch?v=FstzeY7oKT4",
       "https://www.youtube.com/watch?v=xQsPiAf-t1Q"
     ]
   },
@@ -746,18 +905,32 @@
     "dificultad": "Media",
     "tipo_comida": "Principal",
     "calorias": 430,
-    "etiquetas": ["tradicional", "picante", "con pollo"],
-    "ocasion": ["comida familiar", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["licuadora", "olla", "sartén", "horno (opcional)"],
+    "etiquetas": [
+      "tradicional",
+      "picante",
+      "con pollo"
+    ],
+    "ocasion": [
+      "comida familiar",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "olla",
+      "sartén",
+      "horno (opcional)"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 1700,
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "25 minutos",
     "alergenos": "lácteos",
     "notas": "Puedes usar queso rallado en lugar de queso fresco si lo prefieres.",
-    "youtube": [ 
-      "https://www.youtube.com/watch?v=3FIMvqlbCpE", 
+    "youtube": [
+      "https://www.youtube.com/watch?v=3FIMvqlbCpE",
       "https://www.youtube.com/watch?v=r4gjIWGNa2Q"
     ]
   },
@@ -818,10 +991,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 200,
-    "etiquetas": ["tacos", "vegano", "rápido", "ligero"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["olla", "sartén"],
+    "etiquetas": [
+      "tacos",
+      "vegano",
+      "rápido",
+      "ligero"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "olla",
+      "sartén"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 760,
     "tiempo_preparacion": "15 minutos",
@@ -829,8 +1015,8 @@
     "alergenos": "ninguno",
     "notas": "Puedes reutilizar el agua de jamaica para hacer una bebida.",
     "youtube": [
-      "https://www.youtube.com/watch?v=5M6I4_z_QuM", 
-      "https://www.youtube.com/watch?v=ShB1yE2VjXc", 
+      "https://www.youtube.com/watch?v=5M6I4_z_QuM",
+      "https://www.youtube.com/watch?v=ShB1yE2VjXc",
       "https://www.youtube.com/watch?v=Ncgo-2bMIIg"
     ]
   },
@@ -884,10 +1070,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Bebida",
     "calorias": 180,
-    "etiquetas": ["bebida caliente", "desayuno", "vegano"],
-    "ocasion": ["desayuno", "invierno"],
-    "temporada": ["invierno", "otoño"],
-    "equipamiento": ["licuadora", "olla"],
+    "etiquetas": [
+      "bebida caliente",
+      "desayuno",
+      "vegano"
+    ],
+    "ocasion": [
+      "desayuno",
+      "invierno"
+    ],
+    "temporada": [
+      "invierno",
+      "otoño"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "olla"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 1200,
     "tiempo_preparacion": "10 minutos",
@@ -943,10 +1142,22 @@
     "dificultad": "Fácil",
     "tipo_comida": "Sopa",
     "calorias": 180,
-    "etiquetas": ["económica", "clásica", "rápida"],
-    "ocasion": ["comida", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["licuadora", "olla"],
+    "etiquetas": [
+      "económica",
+      "clásica",
+      "rápida"
+    ],
+    "ocasion": [
+      "comida",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "olla"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 2200,
     "tiempo_preparacion": "5 minutos",
@@ -954,8 +1165,8 @@
     "alergenos": "ninguno",
     "notas": "Puedes agregar verduras si quieres enriquecerla un poco más.",
     "youtube": [
-      "https://www.youtube.com/watch?v=-L10mKfvlg4", 
-      "https://www.youtube.com/watch?v=kxqBzibUO7k", 
+      "https://www.youtube.com/watch?v=-L10mKfvlg4",
+      "https://www.youtube.com/watch?v=kxqBzibUO7k",
       "https://www.youtube.com/watch?v=BWrCOd-2m9s"
     ]
   },
@@ -995,10 +1206,21 @@
     "dificultad": "Fácil",
     "tipo_comida": "Desayuno",
     "calorias": 250,
-    "etiquetas": ["rápido", "clásico", "desayuno mexicano"],
-    "ocasion": ["desayuno", "brunch"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén"],
+    "etiquetas": [
+      "rápido",
+      "clásico",
+      "desayuno mexicano"
+    ],
+    "ocasion": [
+      "desayuno",
+      "brunch"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1700,
     "tiempo_preparacion": "5 minutos",
@@ -1006,8 +1228,8 @@
     "alergenos": "huevo",
     "notas": "Puedes acompañar con aguacate o frijoles para hacerlo más completo.",
     "youtube": [
-      "https://www.youtube.com/watch?v=-yxawHedZq0", 
-      "https://www.youtube.com/watch?v=DsMrSWYnAbI", 
+      "https://www.youtube.com/watch?v=-yxawHedZq0",
+      "https://www.youtube.com/watch?v=DsMrSWYnAbI",
       "https://www.youtube.com/watch?v=LVkQw9uwYf4"
     ]
   },
@@ -1052,10 +1274,22 @@
     "dificultad": "Muy fácil",
     "tipo_comida": "Desayuno",
     "calorias": 300,
-    "etiquetas": ["vegano", "rápido", "saludable", "pocos ingredientes"],
-    "ocasion": ["desayuno", "brunch"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["ninguno"],
+    "etiquetas": [
+      "vegano",
+      "rápido",
+      "saludable",
+      "pocos ingredientes"
+    ],
+    "ocasion": [
+      "desayuno",
+      "brunch"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "ninguno"
+    ],
     "valoracion": 4.9,
     "veces_preparada": 1600,
     "tiempo_preparacion": "5 minutos",
@@ -1063,7 +1297,7 @@
     "alergenos": "ninguno",
     "notas": "Puedes agregar pollo, jitomate o chile en rodajas si deseas más sabor.",
     "youtube": [
-      "https://www.youtube.com/watch?v=yNtMhQqFEQY", 
+      "https://www.youtube.com/watch?v=yNtMhQqFEQY",
       "https://www.youtube.com/watch?v=HMfcUJivHWs"
     ]
   },
@@ -1103,10 +1337,21 @@
     "dificultad": "Muy fácil",
     "tipo_comida": "Desayuno",
     "calorias": 280,
-    "etiquetas": ["vegano", "rápido", "saludable", "dulce"],
-    "ocasion": ["desayuno"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["olla o microondas"],
+    "etiquetas": [
+      "vegano",
+      "rápido",
+      "saludable",
+      "dulce"
+    ],
+    "ocasion": [
+      "desayuno"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "olla o microondas"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 1400,
     "tiempo_preparacion": "2 minutos",
@@ -1199,10 +1444,24 @@
     "dificultad": "Alta",
     "tipo_comida": "Principal",
     "calorias": 600,
-    "etiquetas": ["festivo", "tradicional", "poblano"],
-    "ocasion": ["fiestas patrias", "ocasión especial"],
-    "temporada": ["agosto", "septiembre"],
-    "equipamiento": ["sartén", "licuadora", "olla"],
+    "etiquetas": [
+      "festivo",
+      "tradicional",
+      "poblano"
+    ],
+    "ocasion": [
+      "fiestas patrias",
+      "ocasión especial"
+    ],
+    "temporada": [
+      "agosto",
+      "septiembre"
+    ],
+    "equipamiento": [
+      "sartén",
+      "licuadora",
+      "olla"
+    ],
     "valoracion": 4.9,
     "veces_preparada": 950,
     "tiempo_preparacion": "45 minutos",
@@ -1210,7 +1469,7 @@
     "alergenos": "lácteos, nueces",
     "notas": "Usa nuez de castilla fresca para una mejor textura.",
     "youtube": [
-      "https://www.youtube.com/watch?v=FKHWvnKQKmk", 
+      "https://www.youtube.com/watch?v=FKHWvnKQKmk",
       "https://www.youtube.com/watch?v=cjgwEeCcETI",
       "https://www.youtube.com/watch?v=GcOq1nqcNfo"
     ]
@@ -1259,10 +1518,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Comida",
     "calorias": 120,
-    "etiquetas": ["vegano", "ligero", "rápido", "saludable"],
-    "ocasion": ["comida", "cena ligera"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén o comal", "licuadora"],
+    "etiquetas": [
+      "vegano",
+      "ligero",
+      "rápido",
+      "saludable"
+    ],
+    "ocasion": [
+      "comida",
+      "cena ligera"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén o comal",
+      "licuadora"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1200,
     "tiempo_preparacion": "5 minutos",
@@ -1309,10 +1581,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Comida",
     "calorias": 350,
-    "etiquetas": ["vegano", "económico", "tradicional", "crujiente"],
-    "ocasion": ["comida", "antojito"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["olla", "sartén"],
+    "etiquetas": [
+      "vegano",
+      "económico",
+      "tradicional",
+      "crujiente"
+    ],
+    "ocasion": [
+      "comida",
+      "antojito"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "olla",
+      "sartén"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 2000,
     "tiempo_preparacion": "10 minutos",
@@ -1320,18 +1605,30 @@
     "alergenos": "ninguno",
     "notas": "Puedes agregar un poco de cebolla o ajo al puré para más sabor.",
     "youtube": [
-      "https://www.youtube.com/watch?v=qIWq1GuwskA", 
+      "https://www.youtube.com/watch?v=qIWq1GuwskA",
       "https://www.youtube.com/watch?v=Hn95rqUjsi0"
     ]
-  }, 
+  },
   {
     "id": 21,
     "nombre": "Arepas venezolanas",
     "ingredientes": [
-      { "nombre": "harina de maíz precocida", "cantidad": "2 tazas" },
-      { "nombre": "agua", "cantidad": "2.5 tazas" },
-      { "nombre": "sal", "cantidad": "1 cucharadita" },
-      { "nombre": "aceite", "cantidad": "al gusto" }
+      {
+        "nombre": "harina de maíz precocida",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "agua",
+        "cantidad": "2.5 tazas"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "1 cucharadita"
+      },
+      {
+        "nombre": "aceite",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Venezolana",
     "duracion": "25 minutos",
@@ -1348,10 +1645,22 @@
     "dificultad": "Fácil",
     "tipo_comida": "Desayuno",
     "calorias": 280,
-    "etiquetas": ["tradicional", "sin gluten", "rápida"],
-    "ocasion": ["desayuno", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "bol"],
+    "etiquetas": [
+      "tradicional",
+      "sin gluten",
+      "rápida"
+    ],
+    "ocasion": [
+      "desayuno",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "bol"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 890,
     "tiempo_preparacion": "10 minutos",
@@ -1363,21 +1672,51 @@
       "https://www.youtube.com/watch?v=kbvh5XaBpJk",
       "https://www.youtube.com/watch?v=gofd9jFHLgc"
     ]
-  }, 
+  },
   {
     "id": 22,
     "nombre": "Gazpacho Andaluz",
     "ingredientes": [
-      { "nombre": "tomates maduros", "cantidad": "1 kg" },
-      { "nombre": "pepino", "cantidad": "1 unidad" },
-      { "nombre": "pimiento verde", "cantidad": "1 unidad" },
-      { "nombre": "cebolla", "cantidad": "1/2 unidad" },
-      { "nombre": "ajo", "cantidad": "1 diente" },
-      { "nombre": "aceite de oliva virgen extra", "cantidad": "50 ml" },
-      { "nombre": "vinagre de Jerez", "cantidad": "20 ml" },
-      { "nombre": "sal", "cantidad": "al gusto" },
-      { "nombre": "agua fría", "cantidad": "100 ml" },
-      { "nombre": "pan duro (opcional)", "cantidad": "50 g" }
+      {
+        "nombre": "tomates maduros",
+        "cantidad": "1 kg"
+      },
+      {
+        "nombre": "pepino",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "pimiento verde",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "ajo",
+        "cantidad": "1 diente"
+      },
+      {
+        "nombre": "aceite de oliva virgen extra",
+        "cantidad": "50 ml"
+      },
+      {
+        "nombre": "vinagre de Jerez",
+        "cantidad": "20 ml"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "agua fría",
+        "cantidad": "100 ml"
+      },
+      {
+        "nombre": "pan duro (opcional)",
+        "cantidad": "50 g"
+      }
     ],
     "nacionalidad": "Española",
     "duracion": "15 minutos",
@@ -1396,10 +1735,22 @@
     "dificultad": "Fácil",
     "tipo_comida": "Entrada",
     "calorias": 120,
-    "etiquetas": ["refrescante", "ligera", "tradicional"],
-    "ocasion": ["aperitivo", "verano"],
-    "temporada": ["verano"],
-    "equipamiento": ["batidora", "bol"],
+    "etiquetas": [
+      "refrescante",
+      "ligera",
+      "tradicional"
+    ],
+    "ocasion": [
+      "aperitivo",
+      "verano"
+    ],
+    "temporada": [
+      "verano"
+    ],
+    "equipamiento": [
+      "batidora",
+      "bol"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 2100,
     "tiempo_preparacion": "10 minutos",
@@ -1416,17 +1767,50 @@
     "id": 23,
     "nombre": "Tacos al Pastor",
     "ingredientes": [
-      { "nombre": "lomo de cerdo en láminas finas", "cantidad": "1 kg" },
-      { "nombre": "achiote", "cantidad": "50 g" },
-      { "nombre": "chile guajillo", "cantidad": "3 unidades (hidratados y desvenados)" },
-      { "nombre": "jugo de piña", "cantidad": "200 ml" },
-      { "nombre": "vinagre blanco", "cantidad": "60 ml" },
-      { "nombre": "ajo", "cantidad": "2 dientes" },
-      { "nombre": "sal y pimienta", "cantidad": "al gusto" },
-      { "nombre": "piña fresca", "cantidad": "1 rodaja gruesa" },
-      { "nombre": "tortillas de maíz", "cantidad": "20 unidades" },
-      { "nombre": "cebolla picada", "cantidad": "1 unidad" },
-      { "nombre": "cilantro fresco", "cantidad": "50 g" }
+      {
+        "nombre": "lomo de cerdo en láminas finas",
+        "cantidad": "1 kg"
+      },
+      {
+        "nombre": "achiote",
+        "cantidad": "50 g"
+      },
+      {
+        "nombre": "chile guajillo",
+        "cantidad": "3 unidades (hidratados y desvenados)"
+      },
+      {
+        "nombre": "jugo de piña",
+        "cantidad": "200 ml"
+      },
+      {
+        "nombre": "vinagre blanco",
+        "cantidad": "60 ml"
+      },
+      {
+        "nombre": "ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "sal y pimienta",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "piña fresca",
+        "cantidad": "1 rodaja gruesa"
+      },
+      {
+        "nombre": "tortillas de maíz",
+        "cantidad": "20 unidades"
+      },
+      {
+        "nombre": "cebolla picada",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "cilantro fresco",
+        "cantidad": "50 g"
+      }
     ],
     "nacionalidad": "Mexicana",
     "duracion": "2 horas (incluye marinado)",
@@ -1444,10 +1828,23 @@
     "dificultad": "Media",
     "tipo_comida": "Principal",
     "calorias": 400,
-    "etiquetas": ["callejero", "picante", "jugoso"],
-    "ocasion": ["cena", "fin de semana"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["licuadora", "parrilla", "sartén"],
+    "etiquetas": [
+      "callejero",
+      "picante",
+      "jugoso"
+    ],
+    "ocasion": [
+      "cena",
+      "fin de semana"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "parrilla",
+      "sartén"
+    ],
     "valoracion": 4.9,
     "veces_preparada": 6500,
     "tiempo_preparacion": "30 minutos",
@@ -1459,16 +1856,31 @@
       "https://www.youtube.com/watch?v=MWo42SO1aOM",
       "https://www.youtube.com/watch?v=I6rw_BwHR28"
     ]
-  }, 
+  },
   {
     "id": 24,
     "nombre": "Flan Casero de Huevo",
     "ingredientes": [
-    { "nombre": "huevos", "cantidad": "4 unidades" },
-    { "nombre": "leche", "cantidad": "500 ml" },
-    { "nombre": "azúcar", "cantidad": "150 g" },
-    { "nombre": "esencia de vainilla", "cantidad": "1 cucharadita" },
-    { "nombre": "azúcar para caramelo", "cantidad": "100 g" }
+      {
+        "nombre": "huevos",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "leche",
+        "cantidad": "500 ml"
+      },
+      {
+        "nombre": "azúcar",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "esencia de vainilla",
+        "cantidad": "1 cucharadita"
+      },
+      {
+        "nombre": "azúcar para caramelo",
+        "cantidad": "100 g"
+      }
     ],
     "nacionalidad": "Española",
     "duracion": "1 hora",
@@ -1476,43 +1888,80 @@
     "vegetariana": true,
     "imagen": "https://www.cocinatis.com/archivos/202207/CTIS0335-receta-flan-de-huevo-casero_large_16x9.jpg",
     "pasos": [
-    "Hacer un caramelo con los 100 g de azúcar y cubrir la base del molde.",
-    "Batir los huevos con el azúcar, la leche y la vainilla.",
-    "Verter la mezcla en el molde caramelizado.",
-    "Hornear a baño María a 180°C por 45 minutos.",
-    "Dejar enfriar y refrigerar al menos 2 horas antes de desmoldar."
+      "Hacer un caramelo con los 100 g de azúcar y cubrir la base del molde.",
+      "Batir los huevos con el azúcar, la leche y la vainilla.",
+      "Verter la mezcla en el molde caramelizado.",
+      "Hornear a baño María a 180°C por 45 minutos.",
+      "Dejar enfriar y refrigerar al menos 2 horas antes de desmoldar."
     ],
     "url": "https://ejemplo.com/receta/flan-casero",
     "dificultad": "Media",
     "tipo_comida": "Postre",
     "calorias": 300,
-    "etiquetas": ["tradicional", "cremoso", "fácil"],
-    "ocasion": ["postre", "ocasión especial"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["molde", "batidor", "horno"],
+    "etiquetas": [
+      "tradicional",
+      "cremoso",
+      "fácil"
+    ],
+    "ocasion": [
+      "postre",
+      "ocasión especial"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "molde",
+      "batidor",
+      "horno"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 2200,
     "tiempo_preparacion": "15 minutos",
     "tiempo_coccion": "45 minutos",
-    "alergenos": ["huevos", "lácteos"],
+    "alergenos": [
+      "huevos",
+      "lácteos"
+    ],
     "notas": "Se puede hacer con leche evaporada para una textura más suave.",
     "youtube": [
       "https://www.youtube.com/watch?v=SX_p34jG_ww",
       "https://www.youtube.com/watch?v=lm97fex4gfE",
       "https://www.youtube.com/watch?v=QfHAUkooA-Q"
     ]
-  }, 
+  },
   {
     "id": 25,
     "nombre": "Tarta de Queso Sin Horno",
     "ingredientes": [
-      { "nombre": "galletas", "cantidad": "200 g" },
-      { "nombre": "mantequilla derretida", "cantidad": "100 g" },
-      { "nombre": "queso crema", "cantidad": "400 g" },
-      { "nombre": "nata para montar", "cantidad": "200 ml" },
-      { "nombre": "azúcar", "cantidad": "100 g" },
-      { "nombre": "gelatina sin sabor", "cantidad": "10 g" },
-      { "nombre": "mermelada de fresa", "cantidad": "al gusto" }
+      {
+        "nombre": "galletas",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "mantequilla derretida",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "queso crema",
+        "cantidad": "400 g"
+      },
+      {
+        "nombre": "nata para montar",
+        "cantidad": "200 ml"
+      },
+      {
+        "nombre": "azúcar",
+        "cantidad": "100 g"
+      },
+      {
+        "nombre": "gelatina sin sabor",
+        "cantidad": "10 g"
+      },
+      {
+        "nombre": "mermelada de fresa",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "4 horas (incluye refrigeración)",
@@ -1531,30 +1980,59 @@
     "dificultad": "Fácil",
     "tipo_comida": "Postre",
     "calorias": 400,
-    "etiquetas": ["fresco", "sin horno", "moderno"],
-    "ocasion": ["celebración", "verano"],
-    "temporada": ["verano", "primavera"],
-    "equipamiento": ["molde desmontable", "batidora", "nevera"],
+    "etiquetas": [
+      "fresco",
+      "sin horno",
+      "moderno"
+    ],
+    "ocasion": [
+      "celebración",
+      "verano"
+    ],
+    "temporada": [
+      "verano",
+      "primavera"
+    ],
+    "equipamiento": [
+      "molde desmontable",
+      "batidora",
+      "nevera"
+    ],
     "valoracion": 4.9,
     "veces_preparada": 3800,
     "tiempo_preparacion": "20 minutos",
     "tiempo_coccion": "0 minutos",
-    "alergenos": ["lácteos", "gluten"],
+    "alergenos": [
+      "lácteos",
+      "gluten"
+    ],
     "notas": "Puedes usar cualquier tipo de mermelada o incluso frutas frescas.",
     "youtube": [
       "https://www.youtube.com/watch?v=0vhXkiNrPqk",
       "https://www.youtube.com/watch?v=bac5N3sO5b0",
       "https://www.youtube.com/watch?v=RE6OBrEPpgc"
     ]
-  }, 
+  },
   {
     "id": 26,
     "nombre": "Mousse Vegano de Chocolate",
     "ingredientes": [
-    { "nombre": "chocolate negro (70% o más)", "cantidad": "150 g" },
-    { "nombre": "aguafaba (líquido de garbanzos cocidos)", "cantidad": "150 ml" },
-    { "nombre": "azúcar glas", "cantidad": "2 cucharadas" },
-    { "nombre": "esencia de vainilla", "cantidad": "1 cucharadita" }
+      {
+        "nombre": "chocolate negro (70% o más)",
+        "cantidad": "150 g"
+      },
+      {
+        "nombre": "aguafaba (líquido de garbanzos cocidos)",
+        "cantidad": "150 ml"
+      },
+      {
+        "nombre": "azúcar glas",
+        "cantidad": "2 cucharadas"
+      },
+      {
+        "nombre": "esencia de vainilla",
+        "cantidad": "1 cucharadita"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "3 horas (incluye refrigeración)",
@@ -1572,10 +2050,23 @@
     "dificultad": "Media",
     "tipo_comida": "Postre",
     "calorias": 220,
-    "etiquetas": ["vegano", "sin lácteos", "ligero"],
-    "ocasion": ["cena ligera", "verano"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["batidora", "bol", "espátula"],
+    "etiquetas": [
+      "vegano",
+      "sin lácteos",
+      "ligero"
+    ],
+    "ocasion": [
+      "cena ligera",
+      "verano"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "batidora",
+      "bol",
+      "espátula"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1250,
     "tiempo_preparacion": "20 minutos",
@@ -1587,16 +2078,31 @@
       "https://www.youtube.com/watch?v=oPCoa91PRQk",
       "https://www.youtube.com/watch?v=ZWwjNg0uD4w"
     ]
-  }, 
+  },
   {
     "id": 27,
     "nombre": "Papas Asadas al Romero",
     "ingredientes": [
-      { "nombre": "papas", "cantidad": "500 g" },
-      { "nombre": "aceite de oliva", "cantidad": "2 cucharadas" },
-      { "nombre": "romero seco", "cantidad": "1 cucharadita" },
-      { "nombre": "sal", "cantidad": "al gusto" },
-      { "nombre": "pimienta negra", "cantidad": "al gusto" }
+      {
+        "nombre": "papas",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "2 cucharadas"
+      },
+      {
+        "nombre": "romero seco",
+        "cantidad": "1 cucharadita"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "pimienta negra",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Mediterránea",
     "duracion": "40 minutos",
@@ -1614,10 +2120,22 @@
     "dificultad": "Fácil",
     "tipo_comida": "Guarnición",
     "calorias": 180,
-    "etiquetas": ["vegana", "fácil", "con pocos ingredientes"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["bandeja de horno", "cuchillo"],
+    "etiquetas": [
+      "vegana",
+      "fácil",
+      "con pocos ingredientes"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "bandeja de horno",
+      "cuchillo"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 1300,
     "tiempo_preparacion": "5 minutos",
@@ -1629,14 +2147,23 @@
       "https://www.youtube.com/watch?v=YZZ-ReDFxeU",
       "https://www.youtube.com/watch?v=yIyj4Yi16WM"
     ]
-  }, 
+  },
   {
     "id": 28,
     "nombre": "Sándwich de Queso a la Plancha",
     "ingredientes": [
-      { "nombre": "pan", "cantidad": "2 rebanadas" },
-      { "nombre": "queso", "cantidad": "2 lonchas" },
-      { "nombre": "mantequilla", "cantidad": "1 cucharada" }
+      {
+        "nombre": "pan",
+        "cantidad": "2 rebanadas"
+      },
+      {
+        "nombre": "queso",
+        "cantidad": "2 lonchas"
+      },
+      {
+        "nombre": "mantequilla",
+        "cantidad": "1 cucharada"
+      }
     ],
     "nacionalidad": "Estadounidense",
     "duracion": "10 minutos",
@@ -1652,30 +2179,57 @@
     "dificultad": "Fácil",
     "tipo_comida": "Merienda",
     "calorias": 320,
-    "etiquetas": ["rápido", "económico", "clásico"],
-    "ocasion": ["merienda", "cena rápida"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "espátula"],
+    "etiquetas": [
+      "rápido",
+      "económico",
+      "clásico"
+    ],
+    "ocasion": [
+      "merienda",
+      "cena rápida"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "espátula"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 2100,
     "tiempo_preparacion": "2 minutos",
     "tiempo_coccion": "8 minutos",
-    "alergenos": ["gluten", "lácteos"],
+    "alergenos": [
+      "gluten",
+      "lácteos"
+    ],
     "notas": "Puedes añadir tomate o jamón si lo deseas. Si no tienes mantequilla, puedes usar aceite de oliva.",
     "youtube": [
       "https://www.youtube.com/watch?v=ZUW88bdVao8",
       "https://www.youtube.com/watch?v=LV80k0Bvmq4",
       "https://www.youtube.com/watch?v=8RTBNT01dDU"
     ]
-  }, 
+  },
   {
     "id": 29,
     "nombre": "Sopa de Calabacita",
     "ingredientes": [
-      { "nombre": "calabaza", "cantidad": "500 g" },
-      { "nombre": "agua", "cantidad": "750 ml" },
-      { "nombre": "sal", "cantidad": "al gusto" },
-      { "nombre": "aceite de oliva", "cantidad": "1 cucharada" }
+      {
+        "nombre": "calabaza",
+        "cantidad": "500 g"
+      },
+      {
+        "nombre": "agua",
+        "cantidad": "750 ml"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "1 cucharada"
+      }
     ],
     "nacionalidad": "Latinoamericana",
     "duracion": "25 minutos",
@@ -1692,10 +2246,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Entrada",
     "calorias": 90,
-    "etiquetas": ["ligera", "saludable", "vegana"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["otoño", "invierno"],
-    "equipamiento": ["olla", "batidora"],
+    "etiquetas": [
+      "ligera",
+      "saludable",
+      "vegana"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "otoño",
+      "invierno"
+    ],
+    "equipamiento": [
+      "olla",
+      "batidora"
+    ],
     "valoracion": 4.4,
     "veces_preparada": 730,
     "tiempo_preparacion": "5 minutos",
@@ -1707,15 +2274,27 @@
       "https://www.youtube.com/watch?v=1F9OMcJXXC4",
       "https://www.youtube.com/watch?v=Cc_dKVHxgsw"
     ]
-  }, 
+  },
   {
     "id": 30,
     "nombre": "Pasta con Ajo y Aceite (Aglio e Olio)",
     "ingredientes": [
-      { "nombre": "spaghetti", "cantidad": "200 g" },
-      { "nombre": "ajo", "cantidad": "2 dientes" },
-      { "nombre": "aceite de oliva", "cantidad": "3 cucharadas" },
-      { "nombre": "sal", "cantidad": "al gusto" }
+      {
+        "nombre": "spaghetti",
+        "cantidad": "200 g"
+      },
+      {
+        "nombre": "ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "3 cucharadas"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Italiana",
     "duracion": "15 minutos",
@@ -1732,29 +2311,53 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 320,
-    "etiquetas": ["italiana", "rápida", "económica"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["olla", "sartén", "colador"],
+    "etiquetas": [
+      "italiana",
+      "rápida",
+      "económica"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "olla",
+      "sartén",
+      "colador"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1800,
     "tiempo_preparacion": "5 minutos",
     "tiempo_coccion": "10 minutos",
-    "alergenos": ["gluten"],
+    "alergenos": [
+      "gluten"
+    ],
     "notas": "Puedes añadir una pizca de chile para un toque picante.",
     "youtube": [
       "https://www.youtube.com/watch?v=v94bA6KSKdk",
       "https://www.youtube.com/watch?v=hIznZ_hj8jY",
       "https://www.youtube.com/watch?v=4qfuiAK4xRU"
     ]
-  }, 
+  },
   {
     "id": 31,
     "nombre": "Tortilla Francesa",
     "ingredientes": [
-      { "nombre": "huevos", "cantidad": "2 unidades" },
-      { "nombre": "sal", "cantidad": "al gusto" },
-      { "nombre": "aceite de oliva", "cantidad": "1 cucharadita" }
+      {
+        "nombre": "huevos",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "1 cucharadita"
+      }
     ],
     "nacionalidad": "Francesa",
     "duracion": "5 minutos",
@@ -1771,29 +2374,59 @@
     "dificultad": "Fácil",
     "tipo_comida": "Desayuno",
     "calorias": 150,
-    "etiquetas": ["rápido", "fácil", "económico"],
-    "ocasion": ["desayuno", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "espátula", "bol"],
+    "etiquetas": [
+      "rápido",
+      "fácil",
+      "económico"
+    ],
+    "ocasion": [
+      "desayuno",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "espátula",
+      "bol"
+    ],
     "valoracion": 4.4,
     "veces_preparada": 2900,
     "tiempo_preparacion": "2 minutos",
     "tiempo_coccion": "3 minutos",
-    "alergenos": ["huevos"],
+    "alergenos": [
+      "huevos"
+    ],
     "notas": "Puedes añadir hierbas como perejil o cebollino si tienes a mano.",
     "youtube": [
       "https://www.youtube.com/watch?v=lMsdklDAq3Q"
     ]
-  }, 
+  },
   {
     "id": 32,
     "nombre": "Pollo al Horno con Papas",
     "ingredientes": [
-      { "nombre": "muslos de pollo", "cantidad": "4 unidades" },
-      { "nombre": "papas", "cantidad": "3 medianas" },
-      { "nombre": "aceite de oliva", "cantidad": "2 cucharadas" },
-      { "nombre": "sal", "cantidad": "al gusto" },
-      { "nombre": "pimienta", "cantidad": "al gusto" }
+      {
+        "nombre": "muslos de pollo",
+        "cantidad": "4 unidades"
+      },
+      {
+        "nombre": "papas",
+        "cantidad": "3 medianas"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "2 cucharadas"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "pimienta",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "60 minutos",
@@ -1811,10 +2444,22 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 450,
-    "etiquetas": ["horneado", "sencillo", "casero"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["horno", "bandeja"],
+    "etiquetas": [
+      "horneado",
+      "sencillo",
+      "casero"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "horno",
+      "bandeja"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 2200,
     "tiempo_preparacion": "10 minutos",
@@ -1825,16 +2470,31 @@
       "https://www.youtube.com/watch?v=bqZ5mKYc0AQ",
       "https://www.youtube.com/watch?v=KNmc4yTV8qQ"
     ]
-  }, 
+  },
   {
     "id": 33,
     "nombre": "Pollo Salteado con Verduras",
     "ingredientes": [
-      { "nombre": "pechuga de pollo", "cantidad": "300 g" },
-      { "nombre": "zanahoria", "cantidad": "1 unidad" },
-      { "nombre": "pimiento", "cantidad": "1 unidad" },
-      { "nombre": "salsa de soja", "cantidad": "2 cucharadas" },
-      { "nombre": "aceite vegetal", "cantidad": "1 cucharada" }
+      {
+        "nombre": "pechuga de pollo",
+        "cantidad": "300 g"
+      },
+      {
+        "nombre": "zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "pimiento",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "salsa de soja",
+        "cantidad": "2 cucharadas"
+      },
+      {
+        "nombre": "aceite vegetal",
+        "cantidad": "1 cucharada"
+      }
     ],
     "nacionalidad": "Asiática",
     "duracion": "20 minutos",
@@ -1852,31 +2512,61 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 300,
-    "etiquetas": ["rápido", "ligero", "saludable"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "cuchillo", "tabla"],
+    "etiquetas": [
+      "rápido",
+      "ligero",
+      "saludable"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "cuchillo",
+      "tabla"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1800,
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
-    "alergenos": ["soja"],
+    "alergenos": [
+      "soja"
+    ],
     "notas": "Puedes añadir brócoli o champiñones si tienes.",
     "youtube": [
       "https://www.youtube.com/watch?v=YzM5ASZfvHs",
       "https://www.youtube.com/watch?v=qtyDJtWfbZc",
       "https://www.youtube.com/watch?v=jSiZzQ7hepc"
     ]
-  }, 
+  },
   {
     "id": 34,
     "nombre": "Pollo al Limón",
     "ingredientes": [
-      { "nombre": "pechugas de pollo", "cantidad": "2 unidades" },
-      { "nombre": "limón", "cantidad": "1 unidad (jugo y ralladura)" },
-      { "nombre": "ajo", "cantidad": "2 dientes" },
-      { "nombre": "aceite de oliva", "cantidad": "1 cucharada" },
-      { "nombre": "sal y pimienta", "cantidad": "al gusto" }
+      {
+        "nombre": "pechugas de pollo",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "limón",
+        "cantidad": "1 unidad (jugo y ralladura)"
+      },
+      {
+        "nombre": "ajo",
+        "cantidad": "2 dientes"
+      },
+      {
+        "nombre": "aceite de oliva",
+        "cantidad": "1 cucharada"
+      },
+      {
+        "nombre": "sal y pimienta",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Mediterránea",
     "duracion": "25 minutos",
@@ -1894,10 +2584,24 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 280,
-    "etiquetas": ["rápido", "liviano", "cítrico"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["verano", "primavera"],
-    "equipamiento": ["sartén", "rallador", "tabla"],
+    "etiquetas": [
+      "rápido",
+      "liviano",
+      "cítrico"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "verano",
+      "primavera"
+    ],
+    "equipamiento": [
+      "sartén",
+      "rallador",
+      "tabla"
+    ],
     "valoracion": 4.5,
     "veces_preparada": 1500,
     "tiempo_preparacion": "10 minutos",
@@ -1908,16 +2612,31 @@
       "https://www.youtube.com/watch?v=ndkGlWQNCM4",
       "https://www.youtube.com/watch?v=XWTIOs6hh2A"
     ]
-  }, 
+  },
   {
     "id": 35,
     "nombre": "Arroz frito con verduras",
     "ingredientes": [
-      { "nombre": "arroz cocido", "cantidad": "2 tazas" },
-      { "nombre": "zanahoria", "cantidad": "1 unidad" },
-      { "nombre": "pimiento rojo", "cantidad": "1 unidad" },
-      { "nombre": "salsa de soja", "cantidad": "2 cucharadas" },
-      { "nombre": "aceite", "cantidad": "1 cucharada" }
+      {
+        "nombre": "arroz cocido",
+        "cantidad": "2 tazas"
+      },
+      {
+        "nombre": "zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "pimiento rojo",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "salsa de soja",
+        "cantidad": "2 cucharadas"
+      },
+      {
+        "nombre": "aceite",
+        "cantidad": "1 cucharada"
+      }
     ],
     "nacionalidad": "Asiática",
     "duracion": "20 minutos",
@@ -1935,32 +2654,65 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 300,
-    "etiquetas": ["vegano", "rápido", "económico"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "cuchillo", "tabla"],
+    "etiquetas": [
+      "vegano",
+      "rápido",
+      "económico"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "cuchillo",
+      "tabla"
+    ],
     "valoracion": 4.6,
     "veces_preparada": 1800,
     "tiempo_preparacion": "10 minutos",
     "tiempo_coccion": "10 minutos",
-    "alergenos": ["soja"],
+    "alergenos": [
+      "soja"
+    ],
     "notas": "Puedes añadir cebollín o semillas de sésamo para más sabor.",
     "youtube": [
       "https://www.youtube.com/watch?v=g1jkAJCQoVY",
       "https://www.youtube.com/watch?v=tromyyuefTs",
       "https://www.youtube.com/watch?v=66BNrvd2uaw"
     ]
-  }, 
+  },
   {
     "id": 36,
     "nombre": "Caldo de arroz con pollo",
     "ingredientes": [
-      { "nombre": "arroz", "cantidad": "1/2 taza" },
-      { "nombre": "pollo (muslo o pechuga)", "cantidad": "250 g" },
-      { "nombre": "zanahoria", "cantidad": "1 unidad" },
-      { "nombre": "cebolla", "cantidad": "1/2 unidad" },
-      { "nombre": "agua", "cantidad": "1 litro" },
-      { "nombre": "sal", "cantidad": "al gusto" }
+      {
+        "nombre": "arroz",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "pollo (muslo o pechuga)",
+        "cantidad": "250 g"
+      },
+      {
+        "nombre": "zanahoria",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "agua",
+        "cantidad": "1 litro"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Latinoamericana",
     "duracion": "35 minutos",
@@ -1977,10 +2729,24 @@
     "dificultad": "Fácil",
     "tipo_comida": "Entrada",
     "calorias": 260,
-    "etiquetas": ["tradicional", "casera", "reconfortante"],
-    "ocasion": ["almuerzo", "cena"],
-    "temporada": ["invierno", "otoño"],
-    "equipamiento": ["olla", "cuchillo", "tabla"],
+    "etiquetas": [
+      "tradicional",
+      "casera",
+      "reconfortante"
+    ],
+    "ocasion": [
+      "almuerzo",
+      "cena"
+    ],
+    "temporada": [
+      "invierno",
+      "otoño"
+    ],
+    "equipamiento": [
+      "olla",
+      "cuchillo",
+      "tabla"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 1200,
     "tiempo_preparacion": "10 minutos",
@@ -1990,17 +2756,35 @@
     "youtube": [
       "https://www.youtube.com/watch?v=09wL0xN8aUg"
     ]
-  }, 
+  },
   {
     "id": 37,
     "nombre": "Tacos de carne asada",
     "ingredientes": [
-      { "nombre": "carne de res (falda o arrachera)", "cantidad": "300 g" },
-      { "nombre": "tortillas de maíz", "cantidad": "8 unidades" },
-      { "nombre": "cebolla", "cantidad": "1/2 unidad" },
-      { "nombre": "cilantro", "cantidad": "al gusto" },
-      { "nombre": "limón", "cantidad": "2 unidades" },
-      { "nombre": "sal", "cantidad": "al gusto" }
+      {
+        "nombre": "carne de res (falda o arrachera)",
+        "cantidad": "300 g"
+      },
+      {
+        "nombre": "tortillas de maíz",
+        "cantidad": "8 unidades"
+      },
+      {
+        "nombre": "cebolla",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "cilantro",
+        "cantidad": "al gusto"
+      },
+      {
+        "nombre": "limón",
+        "cantidad": "2 unidades"
+      },
+      {
+        "nombre": "sal",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Mexicana",
     "duracion": "30 minutos",
@@ -2018,10 +2802,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Principal",
     "calorias": 400,
-    "etiquetas": ["típico", "rápido", "taquiza"],
-    "ocasion": ["cena", "fiesta"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["sartén", "tabla", "cuchillo"],
+    "etiquetas": [
+      "típico",
+      "rápido",
+      "taquiza"
+    ],
+    "ocasion": [
+      "cena",
+      "fiesta"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "sartén",
+      "tabla",
+      "cuchillo"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 2100,
     "tiempo_preparacion": "10 minutos",
@@ -2033,16 +2830,31 @@
       "https://www.youtube.com/watch?v=EuGgsffUX8o",
       "https://www.youtube.com/watch?v=av6kDNrU0tk"
     ]
-  }, 
+  },
   {
     "id": 38,
     "nombre": "Licuado tropical de mango y plátano",
     "ingredientes": [
-      { "nombre": "mango maduro", "cantidad": "1 unidad" },
-      { "nombre": "plátano", "cantidad": "1 unidad" },
-      { "nombre": "leche vegetal (almendra o avena)", "cantidad": "1 taza" },
-      { "nombre": "semillas de chía", "cantidad": "1 cucharada" },
-      { "nombre": "hielo", "cantidad": "al gusto" }
+      {
+        "nombre": "mango maduro",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "plátano",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "leche vegetal (almendra o avena)",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "semillas de chía",
+        "cantidad": "1 cucharada"
+      },
+      {
+        "nombre": "hielo",
+        "cantidad": "al gusto"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "5 minutos",
@@ -2059,10 +2871,24 @@
     "dificultad": "Fácil",
     "tipo_comida": "Bebida",
     "calorias": 220,
-    "etiquetas": ["refrescante", "sin azúcar", "energético"],
-    "ocasion": ["desayuno", "post-entrenamiento"],
-    "temporada": ["verano", "primavera"],
-    "equipamiento": ["licuadora", "cuchillo", "vaso"],
+    "etiquetas": [
+      "refrescante",
+      "sin azúcar",
+      "energético"
+    ],
+    "ocasion": [
+      "desayuno",
+      "post-entrenamiento"
+    ],
+    "temporada": [
+      "verano",
+      "primavera"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "cuchillo",
+      "vaso"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 540,
     "tiempo_preparacion": "5 minutos",
@@ -2072,17 +2898,35 @@
     "youtube": [
       "https://www.youtube.com/watch?v=Cs7Td0J9UvE"
     ]
-  }, 
+  },
   {
     "id": 39,
     "nombre": "Licuado verde detox",
     "ingredientes": [
-      { "nombre": "espinaca fresca", "cantidad": "1 taza" },
-      { "nombre": "pepino", "cantidad": "1/2 unidad" },
-      { "nombre": "manzana verde", "cantidad": "1 unidad" },
-      { "nombre": "agua", "cantidad": "1 taza" },
-      { "nombre": "jugo de limón", "cantidad": "1 cucharada" },
-      { "nombre": "jengibre fresco", "cantidad": "1 trocito pequeño (opcional)" }
+      {
+        "nombre": "espinaca fresca",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "pepino",
+        "cantidad": "1/2 unidad"
+      },
+      {
+        "nombre": "manzana verde",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "agua",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "jugo de limón",
+        "cantidad": "1 cucharada"
+      },
+      {
+        "nombre": "jengibre fresco",
+        "cantidad": "1 trocito pequeño (opcional)"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "5 minutos",
@@ -2099,31 +2943,62 @@
     "dificultad": "Fácil",
     "tipo_comida": "Bebida",
     "calorias": 90,
-    "etiquetas": ["detox", "ligero", "saludable"],
-    "ocasion": ["desayuno", "ayuno", "refrescante"],
-    "temporada": ["verano", "primavera"],
-    "equipamiento": ["licuadora", "cuchillo", "vaso"],
+    "etiquetas": [
+      "detox",
+      "ligero",
+      "saludable"
+    ],
+    "ocasion": [
+      "desayuno",
+      "ayuno",
+      "refrescante"
+    ],
+    "temporada": [
+      "verano",
+      "primavera"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "cuchillo",
+      "vaso"
+    ],
     "valoracion": 4.7,
     "veces_preparada": 710,
     "tiempo_preparacion": "5 minutos",
     "tiempo_coccion": "0 minutos",
     "alergenos": [],
-    "notas":
-      ["Puedes cambiar la manzana por piña o pera.", 
-      "Ideal para comenzar el día o desintoxicar después de una comida pesada."],
+    "notas": [
+      "Puedes cambiar la manzana por piña o pera.",
+      "Ideal para comenzar el día o desintoxicar después de una comida pesada."
+    ],
     "youtube": [
       "https://www.youtube.com/watch?v=trkYF5S2GOQ"
     ]
-  }, 
+  },
   {
     "id": 40,
     "nombre": "Licuado de avena, cacao y plátano",
     "ingredientes": [
-      { "nombre": "plátano maduro", "cantidad": "1 unidad" },
-      { "nombre": "leche vegetal (avena o almendra)", "cantidad": "1 taza" },
-      { "nombre": "avena", "cantidad": "3 cucharadas" },
-      { "nombre": "cacao puro en polvo", "cantidad": "1 cucharada" },
-      { "nombre": "canela", "cantidad": "1 pizca" }
+      {
+        "nombre": "plátano maduro",
+        "cantidad": "1 unidad"
+      },
+      {
+        "nombre": "leche vegetal (avena o almendra)",
+        "cantidad": "1 taza"
+      },
+      {
+        "nombre": "avena",
+        "cantidad": "3 cucharadas"
+      },
+      {
+        "nombre": "cacao puro en polvo",
+        "cantidad": "1 cucharada"
+      },
+      {
+        "nombre": "canela",
+        "cantidad": "1 pizca"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "5 minutos",
@@ -2139,10 +3014,23 @@
     "dificultad": "Fácil",
     "tipo_comida": "Bebida",
     "calorias": 210,
-    "etiquetas": ["energético", "vegano", "sin azúcar añadida"],
-    "ocasion": ["desayuno", "merienda", "post-entreno"],
-    "temporada": ["todo el año"],
-    "equipamiento": ["licuadora", "vaso"],
+    "etiquetas": [
+      "energético",
+      "vegano",
+      "sin azúcar añadida"
+    ],
+    "ocasion": [
+      "desayuno",
+      "merienda",
+      "post-entreno"
+    ],
+    "temporada": [
+      "todo el año"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "vaso"
+    ],
     "valoracion": 4.9,
     "veces_preparada": 860,
     "tiempo_preparacion": "5 minutos",
@@ -2152,16 +3040,31 @@
     "youtube": [
       "https://www.youtube.com/watch?v=uxCpnzzlBqs"
     ]
-  }, 
+  },
   {
     "id": 41,
     "nombre": "Licuado antioxidante de frutos rojos",
     "ingredientes": [
-      { "nombre": "arándanos", "cantidad": "1/2 taza" },
-      { "nombre": "fresas", "cantidad": "1/2 taza" },
-      { "nombre": "yogur natural vegetal o griego", "cantidad": "1/2 taza" },
-      { "nombre": "leche vegetal o agua", "cantidad": "1/2 taza" },
-      { "nombre": "semillas de lino o chía", "cantidad": "1 cucharada" }
+      {
+        "nombre": "arándanos",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "fresas",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "yogur natural vegetal o griego",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "leche vegetal o agua",
+        "cantidad": "1/2 taza"
+      },
+      {
+        "nombre": "semillas de lino o chía",
+        "cantidad": "1 cucharada"
+      }
     ],
     "nacionalidad": "Internacional",
     "duracion": "5 minutos",
@@ -2178,10 +3081,24 @@
     "dificultad": "Fácil",
     "tipo_comida": "Bebida",
     "calorias": 150,
-    "etiquetas": ["antioxidante", "ligero", "saludable"],
-    "ocasion": ["desayuno", "merienda", "post-ejercicio"],
-    "temporada": ["primavera", "verano"],
-    "equipamiento": ["licuadora", "vaso"],
+    "etiquetas": [
+      "antioxidante",
+      "ligero",
+      "saludable"
+    ],
+    "ocasion": [
+      "desayuno",
+      "merienda",
+      "post-ejercicio"
+    ],
+    "temporada": [
+      "primavera",
+      "verano"
+    ],
+    "equipamiento": [
+      "licuadora",
+      "vaso"
+    ],
     "valoracion": 4.8,
     "veces_preparada": 730,
     "tiempo_preparacion": "5 minutos",
@@ -2192,6 +3109,4 @@
       "https://www.youtube.com/watch?v=KyGaBbqWxOc"
     ]
   }
-
-
 ]

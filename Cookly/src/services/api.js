@@ -57,4 +57,34 @@ export default {
       return [];
     }
   },
+
+  async crearReceta(recetaData) {
+    try {
+      const response = await api.post("/recetas", recetaData);
+      return response.data;
+    } catch (error) {
+      console.error("Error al crear receta:", error);
+      throw error;
+    }
+  },
+
+  async actualizarReceta(id, recetaData) {
+    try {
+      const response = await api.put(`/recetas/${id}`, recetaData);
+      return response.data;
+    } catch (error) {
+      console.error("Error al actualizar receta:", error);
+      throw error;
+    }
+  },
+
+  async eliminarReceta(id) {
+    try {
+      const response = await api.delete(`/recetas/${id}`);
+      return response.data;
+    } catch (error) {
+      console.error("Error al eliminar receta:", error);
+      throw error;
+    }
+  },
 };

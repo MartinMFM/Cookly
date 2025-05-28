@@ -197,8 +197,82 @@ app.get("/recetas/filtrar", (req, res) => {
       (receta) => receta.dificultad.toLowerCase() === dificultad.toLowerCase()
     );
   }
-
   res.json(recetasFiltradas);
+});
+
+// Endpoint POST para crear una nueva receta
+app.post("/recetas", (req, res) => {
+  try {
+    const datosReceta = req.body;
+
+    // Validar datos de entrada
+    const errores = validarReceta(datosReceta);
+    if (errores.length > 0) {
+      return res.status(400).json({
+        error: "Datos de receta inválidos",
+        errores: errores,
+      });
+    }
+
+    // Generar nuevo ID
+    const nuevoId = obtenerSiguienteId();
+
+    // Valores por defecto para campos opcionales
+    const nuevaReceta = {
+      id: nuevoId,
+      nombre: datosReceta.nombre.trim(),
+      ingredientes: datosReceta.ingredientes,
+      nacionalidad: datosReceta.nacionalidad.trim(),
+      duracion: datosReceta.duracion.trim(),
+      vegana: datosReceta.vegana || false,
+      vegetariana: datosReceta.vegetariana || false,
+      imagen:
+        datosReceta.imagen ||
+        "https://via.placeholder.com/400x300?text=Sin+Imagen",
+      pasos: datosReceta.pasos,
+      url: datosReceta.url || "",
+      dificultad: datosReceta.dificultad || "Media",
+      tipo_comida: datosReceta.tipo_comida || "Principal",
+      calorias: datosReceta.calorias || 0,
+      etiquetas: datosReceta.etiquetas || [],
+      ocasion: datosReceta.ocasion || [],
+      temporada: datosReceta.temporada || ["todo el año"],
+      equipamiento: datosReceta.equipamiento || [],
+      valoracion: datosReceta.valoracion || 0,
+      veces_preparada: datosReceta.veces_preparada || 0,
+      tiempo_preparacion: datosReceta.tiempo_preparacion || "0 minutos",
+      tiempo_coccion: datosReceta.tiempo_coccion || "0 minutos",
+      alergenos: datosReceta.alergenos || [],
+      notas: datosReceta.notas || "",
+      youtube: datosReceta.youtube || [],
+      porciones: datosReceta.porciones || 4,
+    };
+
+    // Agregar nueva receta al array
+    recetas.push(nuevaReceta);
+
+    // Guardar cambios en archivo
+    if (guardarRecetas(recetas)) {
+      res.status(201).json({
+        success: true,
+        message: "Receta creada exitosamente",
+        receta: nuevaReceta,
+      });
+    } else {
+      // Revertir cambio si no se pudo guardar
+      recetas.pop();
+      res.status(500).json({
+        error: "Error al guardar la receta",
+        message: "No se pudo guardar la receta en el archivo",
+      });
+    }
+  } catch (error) {
+    console.error("Error en POST /recetas:", error);
+    res.status(500).json({
+      error: "Error interno del servidor",
+      message: "Ocurrió un error inesperado al crear la receta",
+    });
+  }
 });
 
 // Endpoint PUT para crear o actualizar una receta
@@ -299,6 +373,8 @@ app.put("/recetas/:id?", (req, res) => {
     });
   }
 });
+
+// Endpoint DELETE para eliminar una receta
 
 // Endpoint DELETE para eliminar una receta
 app.delete("/recetas/:id", (req, res) => {

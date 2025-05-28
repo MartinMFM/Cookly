@@ -243,8 +243,7 @@
               Notas del chef
             </h3>
             <p class="notes-content">
-              Puedes añadir un toque de limón al final para realzar los sabores.
-              Sirve caliente.
+              {{ receta.notas || "No hay notas adicionales para esta receta." }}
             </p>
           </div>
         </section>
