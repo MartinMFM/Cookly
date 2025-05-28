@@ -1126,13 +1126,8 @@
         </div>
       </div>
     </div>
-
-    <!-- Modal de Nueva Receta -->
-    <div
-      v-if="showNewRecipeModal"
-      class="modal-overlay"
-      @click="closeNewRecipeModal"
-    >
+    <!-- Modal de Receta (Crear/Editar) -->
+    <div v-if="showRecipeModal" class="modal-overlay" @click="closeRecipeModal">
       <div class="modal-content new-recipe-modal" @click.stop>
         <div class="modal-header">
           <h2>
@@ -1152,13 +1147,16 @@
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
-            Nueva Receta
+            {{ isEditMode ? "Editar Receta" : "Nueva Receta" }}
           </h2>
-          <button class="close-btn" @click="closeNewRecipeModal">×</button>
+          <button class="close-btn" @click="closeRecipeModal">×</button>
         </div>
 
         <div class="modal-body">
-          <form @submit.prevent="createRecipe" class="new-recipe-form">
+          <form
+            @submit.prevent="isEditMode ? updateRecipe() : createRecipe()"
+            class="new-recipe-form"
+          >
             <div class="form-grid">
               <!-- Información básica -->
               <div class="form-section">
@@ -1168,7 +1166,7 @@
                     <label for="recipeName">Nombre de la Receta *</label>
                     <input
                       id="recipeName"
-                      v-model="newRecipe.nombre"
+                      v-model="currentRecipe.nombre"
                       type="text"
                       required
                       placeholder="Ej: Pasta Carbonara"
@@ -1181,7 +1179,7 @@
                       <label for="nationality">Nacionalidad *</label>
                       <select
                         id="nationality"
-                        v-model="newRecipe.nacionalidad"
+                        v-model="currentRecipe.nacionalidad"
                         required
                         class="form-select"
                       >
@@ -1189,9 +1187,13 @@
                         <option value="Italiana">Italiana</option>
                         <option value="Española">Española</option>
                         <option value="Mexicana">Mexicana</option>
+                        <option value="Mexicana-estadounidense">
+                          Mexicana-estadounidense
+                        </option>
                         <option value="Francesa">Francesa</option>
                         <option value="Asiática">Asiática</option>
                         <option value="Americana">Americana</option>
+                        <option value="Estadounidense">Estadounidense</option>
                         <option value="Tailandesa">Tailandesa</option>
                         <option value="India">India</option>
                         <option value="Internacional">Internacional</option>
@@ -1202,7 +1204,7 @@
                       <label for="duration">Duración *</label>
                       <input
                         id="duration"
-                        v-model="newRecipe.duracion"
+                        v-model="currentRecipe.duracion"
                         type="text"
                         required
                         placeholder="Ej: 30 minutos"
@@ -1216,7 +1218,7 @@
                       <label for="difficulty">Dificultad</label>
                       <select
                         id="difficulty"
-                        v-model="newRecipe.dificultad"
+                        v-model="currentRecipe.dificultad"
                         class="form-select"
                       >
                         <option value="Fácil">Fácil</option>
@@ -1229,7 +1231,7 @@
                       <label for="mealType">Tipo de Comida</label>
                       <select
                         id="mealType"
-                        v-model="newRecipe.tipo_comida"
+                        v-model="currentRecipe.tipo_comida"
                         class="form-select"
                       >
                         <option value="Desayuno">Desayuno</option>
@@ -1247,7 +1249,7 @@
                       <label for="servings">Porciones</label>
                       <input
                         id="servings"
-                        v-model.number="newRecipe.porciones"
+                        v-model.number="currentRecipe.porciones"
                         type="number"
                         min="1"
                         max="20"
@@ -1259,7 +1261,7 @@
                       <label for="calories">Calorías</label>
                       <input
                         id="calories"
-                        v-model.number="newRecipe.calorias"
+                        v-model.number="currentRecipe.calorias"
                         type="number"
                         min="0"
                         placeholder="Ej: 350"
@@ -1272,7 +1274,7 @@
                     <label for="image">URL de Imagen</label>
                     <input
                       id="image"
-                      v-model="newRecipe.imagen"
+                      v-model="currentRecipe.imagen"
                       type="url"
                       placeholder="https://ejemplo.com/imagen.jpg"
                       class="form-input"
@@ -1282,7 +1284,7 @@
                   <div class="dietary-options">
                     <label class="checkbox-label">
                       <input
-                        v-model="newRecipe.vegetariana"
+                        v-model="currentRecipe.vegetariana"
                         type="checkbox"
                         class="form-checkbox"
                       />
@@ -1291,7 +1293,7 @@
                     </label>
                     <label class="checkbox-label">
                       <input
-                        v-model="newRecipe.vegana"
+                        v-model="currentRecipe.vegana"
                         type="checkbox"
                         class="form-checkbox"
                       />
@@ -1335,7 +1337,7 @@
                   </div>
                   <div class="ingredients-list">
                     <div
-                      v-for="(ingredient, index) in newRecipe.ingredientes"
+                      v-for="(ingredient, index) in currentRecipe.ingredientes"
                       :key="index"
                       class="ingredient-item"
                     >
@@ -1383,7 +1385,7 @@
                   </div>
                   <div class="steps-list">
                     <div
-                      v-for="(step, index) in newRecipe.pasos"
+                      v-for="(step, index) in currentRecipe.pasos"
                       :key="index"
                       class="step-item"
                     >
@@ -1409,7 +1411,7 @@
                       <label for="prepTime">Tiempo de Preparación</label>
                       <input
                         id="prepTime"
-                        v-model="newRecipe.tiempo_preparacion"
+                        v-model="currentRecipe.tiempo_preparacion"
                         type="text"
                         placeholder="Ej: 15 minutos"
                         class="form-input"
@@ -1420,7 +1422,7 @@
                       <label for="cookTime">Tiempo de Cocción</label>
                       <input
                         id="cookTime"
-                        v-model="newRecipe.tiempo_coccion"
+                        v-model="currentRecipe.tiempo_coccion"
                         type="text"
                         placeholder="Ej: 20 minutos"
                         class="form-input"
@@ -1432,7 +1434,7 @@
                     <label for="notes">Notas Adicionales</label>
                     <textarea
                       id="notes"
-                      v-model="newRecipe.notas"
+                      v-model="currentRecipe.notas"
                       rows="3"
                       placeholder="Consejos, sustituciones, etc..."
                       class="form-textarea"
@@ -1470,10 +1472,10 @@
                     </div>
                     <div
                       class="youtube-list"
-                      v-if="newRecipe.youtube.length > 0"
+                      v-if="currentRecipe.youtube.length > 0"
                     >
                       <div
-                        v-for="(url, index) in newRecipe.youtube"
+                        v-for="(url, index) in currentRecipe.youtube"
                         :key="index"
                         class="youtube-item"
                       >
@@ -1513,7 +1515,7 @@
             <div class="modal-actions">
               <button
                 type="button"
-                @click="closeNewRecipeModal"
+                @click="closeRecipeModal"
                 class="btn-secondary"
               >
                 Cancelar
@@ -1538,7 +1540,7 @@
                   <polyline points="17,21 17,13 7,13 7,21"></polyline>
                   <polyline points="7,3 7,8 15,8"></polyline>
                 </svg>
-                Crear Receta
+                {{ isEditMode ? "Actualizar Receta" : "Crear Receta" }}
               </button>
             </div>
           </form>
@@ -1577,50 +1579,28 @@ export default {
       userCount: 0,
       recipeCount: 0,
       premiumCount: 0,
-      loading: true, // Modal states
+      loading: true,
+
+      // Modal states
       showUsersModal: false,
       showRecipesModal: false,
       showPremiumModal: false,
-      showEditRecipeModal: false,
-      showNewRecipeModal: false,
+      showRecipeModal: false,
       showEditUserModal: false,
       showPremiumDetailsModal: false,
 
+      // Mode for recipe modal
+      isEditMode: false,
+
       // Data arrays
       users: [],
-      recipes: [],
-
-      // Search terms
+      recipes: [], // Search terms
       userSearchTerm: "",
       recipeSearchTerm: "",
-      premiumSearchTerm: "", // Edit recipe data
-      editingRecipe: {
-        id: null,
-        nombre: "",
-        descripcion: "",
-        ingredientes: [],
-        instrucciones: [],
-        tiempo_preparacion: "",
-        dificultad: "",
-        porciones: "",
-        categoria: "",
-        tipo_comida: "",
-        nacionalidad: "",
-        imagen: "",
-        calorias: "",
-        proteinas: "",
-        carbohidratos: "",
-        grasas: "",
-        fibra: "",
-        azucar: "",
-        sodio: "",
-        precio_ingredientes: "",
-        tiempo_coccion: "",
-        etiquetas: [],
-        es_premium: false,
-      },
-      // New recipe data
-      newRecipe: {
+      premiumSearchTerm: "",
+
+      // Recipe form data
+      currentRecipe: {
         nombre: "",
         ingredientes: [],
         nacionalidad: "",
@@ -1648,7 +1628,6 @@ export default {
       },
       newIngredient: "",
       newInstruction: "",
-      newTag: "",
       newYoutubeUrl: "",
 
       // Edit user data
@@ -1694,15 +1673,14 @@ export default {
     },
     regularUsers() {
       return this.users.filter((user) => user.isPremium !== true);
-    },
-    // Validación del formulario de nueva receta
+    }, // Validación del formulario de nueva receta
     isFormValid() {
       return (
-        this.newRecipe.nombre.trim() !== "" &&
-        this.newRecipe.nacionalidad.trim() !== "" &&
-        this.newRecipe.duracion.trim() !== "" &&
-        this.newRecipe.ingredientes.length > 0 &&
-        this.newRecipe.pasos.length > 0
+        this.currentRecipe.nombre.trim() !== "" &&
+        this.currentRecipe.nacionalidad.trim() !== "" &&
+        this.currentRecipe.duracion.trim() !== "" &&
+        this.currentRecipe.ingredientes.length > 0 &&
+        this.currentRecipe.pasos.length > 0
       );
     },
     filteredRegularUsers() {
@@ -1818,137 +1796,7 @@ export default {
         this.togglePremium(user);
         this.closePremiumDetailsModal();
       }
-    },
-
-    // Edit Recipe Modal methods
-    closeEditRecipeModal() {
-      this.showEditRecipeModal = false;
-      this.resetEditingRecipe();
-    },
-
-    resetEditingRecipe() {
-      this.editingRecipe = {
-        id: null,
-        nombre: "",
-        descripcion: "",
-        ingredientes: [],
-        instrucciones: [],
-        tiempo_preparacion: "",
-        dificultad: "",
-        porciones: "",
-        categoria: "",
-        tipo_comida: "",
-        nacionalidad: "",
-        imagen: "",
-        calorias: "",
-        proteinas: "",
-        carbohidratos: "",
-        grasas: "",
-        fibra: "",
-        azucar: "",
-        sodio: "",
-        precio_ingredientes: "",
-        tiempo_coccion: "",
-        etiquetas: [],
-        es_premium: false,
-      };
-      this.newIngredient = "";
-      this.newInstruction = "";
-      this.newTag = "";
-    },
-
-    addIngredient() {
-      if (this.newIngredient.trim()) {
-        this.editingRecipe.ingredientes.push(this.newIngredient.trim());
-        this.newIngredient = "";
-      }
-    },
-
-    removeIngredient(index) {
-      this.editingRecipe.ingredientes.splice(index, 1);
-    },
-
-    addInstruction() {
-      if (this.newInstruction.trim()) {
-        this.editingRecipe.instrucciones.push(this.newInstruction.trim());
-        this.newInstruction = "";
-      }
-    },
-
-    removeInstruction(index) {
-      this.editingRecipe.instrucciones.splice(index, 1);
-    },
-
-    addTag() {
-      if (
-        this.newTag.trim() &&
-        !this.editingRecipe.etiquetas.includes(this.newTag.trim())
-      ) {
-        this.editingRecipe.etiquetas.push(this.newTag.trim());
-        this.newTag = "";
-      }
-    },
-
-    removeTag(index) {
-      this.editingRecipe.etiquetas.splice(index, 1);
-    },
-
-    async saveRecipe() {
-      try {
-        const db = getFirestore();
-        const recipeRef = doc(db, "recetas", this.editingRecipe.id);
-
-        // Crear objeto con solo los campos necesarios
-        const updateData = {
-          nombre: this.editingRecipe.nombre,
-          descripcion: this.editingRecipe.descripcion,
-          ingredientes: this.editingRecipe.ingredientes,
-          instrucciones: this.editingRecipe.instrucciones,
-          tiempo_preparacion: this.editingRecipe.tiempo_preparacion,
-          dificultad: this.editingRecipe.dificultad,
-          porciones: parseInt(this.editingRecipe.porciones) || 1,
-          categoria: this.editingRecipe.categoria,
-          tipo_comida: this.editingRecipe.tipo_comida,
-          nacionalidad: this.editingRecipe.nacionalidad,
-          imagen: this.editingRecipe.imagen,
-          calorias: parseFloat(this.editingRecipe.calorias) || 0,
-          proteinas: parseFloat(this.editingRecipe.proteinas) || 0,
-          carbohidratos: parseFloat(this.editingRecipe.carbohidratos) || 0,
-          grasas: parseFloat(this.editingRecipe.grasas) || 0,
-          fibra: parseFloat(this.editingRecipe.fibra) || 0,
-          azucar: parseFloat(this.editingRecipe.azucar) || 0,
-          sodio: parseFloat(this.editingRecipe.sodio) || 0,
-          precio_ingredientes:
-            parseFloat(this.editingRecipe.precio_ingredientes) || 0,
-          tiempo_coccion: this.editingRecipe.tiempo_coccion,
-          etiquetas: this.editingRecipe.etiquetas,
-          es_premium: this.editingRecipe.es_premium,
-        };
-
-        await updateDoc(recipeRef, updateData);
-
-        // Actualizar la lista local de recetas
-        const recipeIndex = this.recipes.findIndex(
-          (r) => r.id === this.editingRecipe.id
-        );
-        if (recipeIndex !== -1) {
-          this.recipes[recipeIndex] = {
-            ...this.recipes[recipeIndex],
-            ...updateData,
-          };
-        }
-
-        this.closeEditRecipeModal();
-
-        // Mostrar mensaje de éxito (puedes reemplazar por una notificación más elegante)
-        alert("Receta actualizada exitosamente");
-      } catch (error) {
-        console.error("Error al actualizar la receta:", error);
-        alert("Error al actualizar la receta. Por favor, intenta nuevamente.");
-      }
-    },
-
-    // User management methods
+    }, // User management methods
     async togglePremium(user) {
       try {
         const db = getFirestore();
@@ -2287,17 +2135,24 @@ export default {
       this.showPremiumDetailsModal = true;
     }, // Recipe management methods
     openRecipeForm() {
-      this.resetNewRecipeForm();
-      this.showNewRecipeModal = true;
+      this.isEditMode = false;
+      this.resetRecipeForm();
+      this.showRecipeModal = true;
     },
 
-    closeNewRecipeModal() {
-      this.showNewRecipeModal = false;
-      this.resetNewRecipeForm();
+    openEditRecipeForm(recipe) {
+      this.isEditMode = true;
+      this.loadRecipeData(recipe);
+      this.showRecipeModal = true;
     },
 
-    resetNewRecipeForm() {
-      this.newRecipe = {
+    closeRecipeModal() {
+      this.showRecipeModal = false;
+      this.resetRecipeForm();
+    },
+
+    resetRecipeForm() {
+      this.currentRecipe = {
         nombre: "",
         ingredientes: [],
         nacionalidad: "",
@@ -2327,7 +2182,47 @@ export default {
       this.newInstruction = "";
       this.newYoutubeUrl = "";
     },
+    loadRecipeData(recipe) {
+      console.log("Loading recipe data:", recipe);
+      console.log("Recipe nationality:", recipe.nacionalidad);
 
+      this.currentRecipe = {
+        id: recipe.id,
+        nombre: recipe.nombre || "",
+        ingredientes: recipe.ingredientes ? [...recipe.ingredientes] : [],
+        nacionalidad: recipe.nacionalidad || "",
+        duracion: recipe.duracion || "",
+        vegana: recipe.vegana || false,
+        vegetariana: recipe.vegetariana || false,
+        imagen: recipe.imagen || "",
+        pasos: recipe.pasos ? [...recipe.pasos] : [],
+        url: recipe.url || "",
+        dificultad: recipe.dificultad || "Fácil",
+        tipo_comida: recipe.tipo_comida || "Principal",
+        calorias: recipe.calorias || 0,
+        etiquetas: recipe.etiquetas ? [...recipe.etiquetas] : [],
+        ocasion: recipe.ocasion ? [...recipe.ocasion] : [],
+        temporada: recipe.temporada ? [...recipe.temporada] : ["todo el año"],
+        equipamiento: recipe.equipamiento ? [...recipe.equipamiento] : [],
+        valoracion: recipe.valoracion || 0,
+        veces_preparada: recipe.veces_preparada || 0,
+        tiempo_preparacion: recipe.tiempo_preparacion || "",
+        tiempo_coccion: recipe.tiempo_coccion || "",
+        alergenos: recipe.alergenos ? [...recipe.alergenos] : [],
+        notas: recipe.notas || "",
+        youtube: recipe.youtube ? [...recipe.youtube] : [],
+        porciones: recipe.porciones || 4,
+      };
+
+      console.log(
+        "Current recipe nationality after assignment:",
+        this.currentRecipe.nacionalidad
+      );
+
+      this.newIngredient = "";
+      this.newInstruction = "";
+      this.newYoutubeUrl = "";
+    },
     addIngredient() {
       if (this.newIngredient.trim()) {
         // Parsear ingrediente para separar cantidad y nombre
@@ -2336,13 +2231,13 @@ export default {
         const match = ingredient.match(/^([\d\.\,\/\s]+[a-zA-Z]*)\s+(.+)$/);
 
         if (match) {
-          this.newRecipe.ingredientes.push({
+          this.currentRecipe.ingredientes.push({
             cantidad: match[1].trim(),
             nombre: match[2].trim(),
           });
         } else {
           // Si no se puede parsear, usar todo como nombre con cantidad por defecto
-          this.newRecipe.ingredientes.push({
+          this.currentRecipe.ingredientes.push({
             cantidad: "al gusto",
             nombre: ingredient,
           });
@@ -2352,17 +2247,17 @@ export default {
     },
 
     removeIngredient(index) {
-      this.newRecipe.ingredientes.splice(index, 1);
+      this.currentRecipe.ingredientes.splice(index, 1);
     },
 
     addStep() {
       if (this.newInstruction.trim()) {
-        this.newRecipe.pasos.push(this.newInstruction.trim());
+        this.currentRecipe.pasos.push(this.newInstruction.trim());
         this.newInstruction = "";
       }
     },
     removeStep(index) {
-      this.newRecipe.pasos.splice(index, 1);
+      this.currentRecipe.pasos.splice(index, 1);
     },
 
     addYoutubeUrl() {
@@ -2370,7 +2265,7 @@ export default {
         const url = this.newYoutubeUrl.trim();
         // Validar que sea una URL de YouTube válida
         if (this.isValidYouTubeUrl(url)) {
-          this.newRecipe.youtube.push(url);
+          this.currentRecipe.youtube.push(url);
           this.newYoutubeUrl = "";
         } else {
           alert("Por favor, ingresa una URL válida de YouTube");
@@ -2379,7 +2274,7 @@ export default {
     },
 
     removeYoutubeUrl(index) {
-      this.newRecipe.youtube.splice(index, 1);
+      this.currentRecipe.youtube.splice(index, 1);
     },
 
     isValidYouTubeUrl(url) {
@@ -2388,7 +2283,6 @@ export default {
         /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+/;
       return youtubeRegex.test(url);
     },
-
     async createRecipe() {
       if (!this.isFormValid) {
         alert("Por favor, completa todos los campos obligatorios");
@@ -2396,7 +2290,7 @@ export default {
       }
       try {
         // Preparar datos para enviar
-        const recipeData = { ...this.newRecipe };
+        const recipeData = { ...this.currentRecipe };
 
         // Las URLs de YouTube ya están en el array, no necesitamos procesarlas
 
@@ -2409,7 +2303,7 @@ export default {
           this.recipeCount = this.recipes.length;
 
           // Cerrar modal y mostrar mensaje de éxito
-          this.closeNewRecipeModal();
+          this.closeRecipeModal();
           alert("¡Receta creada exitosamente!");
         }
       } catch (error) {
@@ -2417,34 +2311,42 @@ export default {
         alert("Error al crear la receta. Por favor, intenta de nuevo.");
       }
     },
+
+    async updateRecipe() {
+      if (!this.isFormValid) {
+        alert("Por favor, completa todos los campos obligatorios");
+        return;
+      }
+      try {
+        // Preparar datos para enviar
+        const recipeData = { ...this.currentRecipe };
+        const recipeId = recipeData.id;
+        delete recipeData.id; // Remover ID del payload
+
+        // Actualizar la receta usando la API
+        const response = await api.actualizarReceta(recipeId, recipeData);
+
+        if (response.receta || response.success) {
+          // Actualizar la receta en la lista local
+          const recipeIndex = this.recipes.findIndex((r) => r.id === recipeId);
+          if (recipeIndex !== -1) {
+            this.recipes[recipeIndex] = response.receta || {
+              ...recipeData,
+              id: recipeId,
+            };
+          }
+
+          // Cerrar modal y mostrar mensaje de éxito
+          this.closeRecipeModal();
+          alert("¡Receta actualizada exitosamente!");
+        }
+      } catch (error) {
+        console.error("Error al actualizar receta:", error);
+        alert("Error al actualizar la receta. Por favor, intenta de nuevo.");
+      }
+    },
     editRecipe(recipe) {
-      // Clonar el objeto receta para editarlo
-      this.editingRecipe = {
-        id: recipe.id,
-        nombre: recipe.nombre || "",
-        descripcion: recipe.descripcion || "",
-        ingredientes: [...(recipe.ingredientes || [])],
-        instrucciones: [...(recipe.instrucciones || [])],
-        tiempo_preparacion: recipe.tiempo_preparacion || "",
-        dificultad: recipe.dificultad || "",
-        porciones: recipe.porciones || "",
-        categoria: recipe.categoria || "",
-        tipo_comida: recipe.tipo_comida || "",
-        nacionalidad: recipe.nacionalidad || "",
-        imagen: recipe.imagen || "",
-        calorias: recipe.calorias || "",
-        proteinas: recipe.proteinas || "",
-        carbohidratos: recipe.carbohidratos || "",
-        grasas: recipe.grasas || "",
-        fibra: recipe.fibra || "",
-        azucar: recipe.azucar || "",
-        sodio: recipe.sodio || "",
-        precio_ingredientes: recipe.precio_ingredientes || "",
-        tiempo_coccion: recipe.tiempo_coccion || "",
-        etiquetas: [...(recipe.etiquetas || [])],
-        es_premium: recipe.es_premium || false,
-      };
-      this.showEditRecipeModal = true;
+      this.openEditRecipeForm(recipe);
     },
     async deleteRecipe(recipe) {
       if (
@@ -2495,7 +2397,11 @@ export default {
   text-align: center;
   margin-bottom: 40px;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 159, 28, 1) 0%,
+    rgba(255, 191, 87, 1) 100%
+  );
   border-radius: 16px;
   color: white;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -2639,7 +2545,7 @@ export default {
 }
 
 .admin-btn.tertiary {
-  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  background: linear-gradient(135deg, #ffd700, #ffb347);
   color: white;
 }
 
@@ -4284,7 +4190,6 @@ export default {
 .ingredients-list,
 .steps-list,
 .youtube-list {
-  max-height: 200px;
   overflow-y: auto;
   border: 1px solid #e9ecef;
   border-radius: 8px;
