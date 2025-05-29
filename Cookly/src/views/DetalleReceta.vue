@@ -534,7 +534,11 @@
 
     <!-- Footer con acciones -->
     <footer class="recipe-actions">
-      <button class="action-button print-button" @click="downloadRecipePDF">
+      <button
+        class="action-button print-button"
+        @click="userIsPremium ? downloadRecipePDF($event) : showPremiumAlert()"
+        :class="{ 'premium-locked': !userIsPremium }"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
@@ -552,9 +556,26 @@
           ></path>
           <rect x="6" y="14" width="12" height="8"></rect>
         </svg>
-        Descargar PDF
+        {{ userIsPremium ? "Descargar PDF" : "Descargar PDF (Premium)" }}
+        <svg
+          v-if="!userIsPremium"
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="premium-lock-icon"
+        >
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <circle cx="12" cy="16" r="1"></circle>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
       </button>
-      <button class="action-button share-button">
+      <button class="action-button share-button" @click="shareRecipe">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
@@ -572,7 +593,7 @@
           <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
           <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
         </svg>
-        Compartir
+        {{ shareButtonText }}
       </button>
     </footer>
   </div>
@@ -606,6 +627,7 @@ export default {
       showLeftScroll: false,
       showRightScroll: true,
       videoDurations: [], // Change this to store individual durations per video
+      shareButtonText: "Compartir",
     };
   },
   methods: {
@@ -995,6 +1017,51 @@ export default {
         }
       });
     },
+
+    // Método para mostrar alerta de contenido premium
+    showPremiumAlert() {
+      alert(
+        "⭐ Esta función está disponible solo para usuarios Premium. ¡Actualiza tu cuenta para desbloquear todas las funciones!"
+      );
+    },
+
+    // Método para compartir la receta (copiar URL)
+    async shareRecipe() {
+      try {
+        const currentUrl = window.location.href;
+
+        // Intentar usar la API moderna del portapapeles
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(currentUrl);
+        } else {
+          // Fallback para navegadores más antiguos
+          const textArea = document.createElement("textarea");
+          textArea.value = currentUrl;
+          textArea.style.position = "fixed";
+          textArea.style.left = "-999999px";
+          textArea.style.top = "-999999px";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          document.execCommand("copy");
+          textArea.remove();
+        }
+
+        // Cambiar temporalmente el texto del botón
+        this.shareButtonText = "¡URL Copiada!";
+        setTimeout(() => {
+          this.shareButtonText = "Compartir";
+        }, 2000);
+      } catch (error) {
+        console.error("Error al copiar al portapapeles:", error);
+        // Fallback: mostrar el URL en un prompt
+        prompt(
+          "Copia esta URL para compartir la receta:",
+          window.location.href
+        );
+      }
+    },
+
     async downloadRecipePDF(event) {
       const originalText = event.target.textContent;
 
@@ -1872,6 +1939,38 @@ export default {
   color: var(--gray-color);
 }
 
+/* Estilos para botón premium bloqueado */
+.action-button.premium-locked {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  color: #6c757d;
+  opacity: 0.7;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.action-button.premium-locked:hover {
+  background: #f8f9fa;
+  border-color: #e9ecef;
+  transform: none;
+}
+
+.premium-lock-icon {
+  color: #ffc107;
+  margin-left: 4px;
+}
+
+/* Estilos para botón de compartir con feedback */
+.action-button.share-button {
+  transition: all 0.3s ease;
+}
+
+.action-button.share-button:hover {
+  background: #e3f2fd;
+  border-color: #2196f3;
+  color: #1976d2;
+}
+
 .save-recipe-button {
   width: 100%;
   background: #fac881;
@@ -2408,7 +2507,7 @@ export default {
 }
 
 .premium-icon {
-  color: var(--accent-color);
+  color: #ff9600;
   margin-bottom: 20px;
 }
 
@@ -2428,7 +2527,7 @@ export default {
 }
 
 .upgrade-button {
-  background: var(--accent-color);
+  background: #ff9600;
   color: white !important;
   border: none;
   padding: 12px 24px;

@@ -17,16 +17,23 @@ export default {
   },
   async buscarRecetasPorIngrediente(ingredients, filters) {
     try {
+      console.log("🔍 API: Buscando recetas por ingredientes");
+      console.log("📝 API: Ingredientes recibidos:", ingredients);
+      console.log("🔧 API: Filtros recibidos:", filters);
+
       const response = await api.get("/recetas/filtrar", {
         params: {
           ingredientes: ingredients.join(","),
         },
       });
 
+      console.log("📡 API: Respuesta del servidor:", response.status);
+      console.log("📊 API: Datos recibidos:", response.data?.length, "recetas");
+
       const recetas = response.data;
 
       // Aplicar los filtros localmente
-      return recetas.filter((receta) => {
+      const recetasFiltradas = recetas.filter((receta) => {
         // Filtro vegetariano
         if (filters.vegetariano && !receta.vegetariana) {
           return false;
@@ -52,8 +59,14 @@ export default {
 
         return true;
       });
+
+      console.log(
+        "✅ API: Recetas después de filtros:",
+        recetasFiltradas.length
+      );
+      return recetasFiltradas;
     } catch (error) {
-      console.error("Error al buscar recetas:", error);
+      console.error("❌ API: Error al buscar recetas:", error);
       return [];
     }
   },

@@ -30,9 +30,96 @@ const obtenerSiguienteId = () => {
   return maxId + 1;
 };
 
-// Función para normalizar ingredientes (quitar la "s" final y convertir a minúsculas)
+// Función para normalizar ingredientes y hacer búsquedas flexibles
 const normalizarIngrediente = (ingrediente) => {
   return ingrediente.toLowerCase().replace(/s$/, ""); // Quita la "s" final
+};
+
+// Función para buscar coincidencias parciales en ingredientes
+const buscarCoincidenciaIngrediente = (
+  ingredienteBuscado,
+  ingredienteReceta
+) => {
+  const buscadoNormalizado = normalizarIngrediente(ingredienteBuscado.trim());
+  const recetaNormalizada = normalizarIngrediente(ingredienteReceta);
+
+  // Búsqueda exacta primero
+  if (recetaNormalizada === buscadoNormalizado) {
+    return true;
+  }
+
+  // Búsqueda de palabra completa dentro del ingrediente
+  const palabrasBuscadas = buscadoNormalizado.split(/\s+/);
+  const palabrasReceta = recetaNormalizada.split(/\s+/);
+
+  // Buscar coincidencias más precisas
+  return palabrasBuscadas.some((palabraBuscada) => {
+    // Solo buscar si la palabra buscada tiene al menos 3 caracteres
+    if (palabraBuscada.length < 3) {
+      return palabrasReceta.some((palabra) => palabra === palabraBuscada);
+    }
+
+    return palabrasReceta.some((palabraReceta) => {
+      // Coincidencia exacta de palabras
+      if (palabraReceta === palabraBuscada) {
+        return true;
+      }
+
+      // Solo permitir coincidencias parciales si:
+      // 1. La palabra de la receta EMPIEZA con la palabra buscada (ej: "tomate" encuentra "tomates")
+      // 2. O la palabra buscada es suficientemente larga (5+ chars) y está contenida
+      if (palabraReceta.startsWith(palabraBuscada)) {
+        return true;
+      }
+
+      // Para palabras más largas, permitir contención pero con restricciones
+      if (
+        palabraBuscada.length >= 5 &&
+        palabraReceta.includes(palabraBuscada)
+      ) {
+        // Evitar falsos positivos: la coincidencia debe ser significativa
+        const porcentajeCoincidencia =
+          palabraBuscada.length / palabraReceta.length;
+        return porcentajeCoincidencia >= 0.6; // Al menos 60% de coincidencia
+      }
+
+      return false;
+    });
+  });
+};
+
+// Función para obtener sinónimos de ingredientes
+const obtenerSinonimos = (ingrediente) => {
+  const sinonimos = {
+    tomate: ["tomate", "jitomate"],
+    jitomate: ["tomate", "jitomate"],
+    papa: ["papa", "patata"],
+    patata: ["papa", "patata"],
+    frijol: ["frijol", "judía", "alubia", "frijole"],
+    judia: ["frijol", "judía", "alubia"],
+    alubia: ["frijol", "judía", "alubia"],
+    pimiento: ["pimiento", "chile", "chili", "ají", "morrón"],
+    chile: ["pimiento", "chile", "chili", "ají"],
+    chili: ["pimiento", "chile", "chili", "ají"],
+    aji: ["pimiento", "chile", "chili", "ají"],
+    ají: ["pimiento", "chile", "chili", "ají"],
+    maiz: ["maíz", "elote", "choclo"],
+    maíz: ["maíz", "elote", "choclo"],
+    elote: ["maíz", "elote", "choclo"],
+    choclo: ["maíz", "elote", "choclo"],
+    pollo: ["pollo", "gallina", "pechuga", "muslo"],
+    pechuga: ["pechuga", "pollo", "pechugas"],
+    pechugas: ["pechugas", "pechuga", "pollo"],
+    tortilla: ["tortilla", "tortillas"],
+    tortillas: ["tortillas", "tortilla"],
+    carne: ["carne", "res", "ternera", "beef"],
+    res: ["res", "carne", "ternera"],
+    cerdo: ["cerdo", "cochino", "chancho", "puerco"],
+    queso: ["queso", "quesillo", "requeson"],
+  };
+
+  const ingredienteNormalizado = normalizarIngrediente(ingrediente);
+  return sinonimos[ingredienteNormalizado] || [ingredienteNormalizado];
 };
 
 // Función para validar los datos de la receta
@@ -111,22 +198,7 @@ app.get("/recetas", (req, res) => {
   res.json(recetas);
 });
 
-// Endpoint para obtener una receta por ID
-app.get("/recetas/:id", (req, res) => {
-  const id = parseInt(req.params.id);
-  const receta = recetas.find((r) => r.id === id);
-
-  if (!receta) {
-    return res.status(404).json({
-      error: "Receta no encontrada",
-      message: `No se encontró una receta con ID ${id}`,
-    });
-  }
-
-  res.json(receta);
-});
-
-// Endpoint para filtrar recetas con múltiples parámetros
+// Endpoint para filtrar recetas con múltiples parámetros (DEBE IR ANTES de /recetas/:id)
 app.get("/recetas/filtrar", (req, res) => {
   const {
     ingredientes,
@@ -139,21 +211,32 @@ app.get("/recetas/filtrar", (req, res) => {
     dificultad,
   } = req.query;
 
-  let recetasFiltradas = [...recetas];
-
-  // Filtro por ingredientes (explícitos o implícitos)
+  let recetasFiltradas = [...recetas]; // Filtro por ingredientes (explícitos o implícitos)
   if (ingredientes) {
-    const ingredientesArray = ingredientes
-      .split(",")
-      .map((ing) => normalizarIngrediente(ing.trim())); // Normalizar ingredientes del usuario
+    const ingredientesArray = ingredientes.split(",").map((ing) => ing.trim());
 
     recetasFiltradas = recetasFiltradas.filter((receta) => {
-      const ingredientesReceta = receta.ingredientes.map(
-        (ing) => normalizarIngrediente(ing.nombre) // Normalizar ingredientes de la receta
-      );
-      return ingredientesArray.some((ingrediente) =>
-        ingredientesReceta.includes(ingrediente)
-      );
+      return ingredientesArray.some((ingredienteBuscado) => {
+        // Primero buscar por sinónimos exactos
+        const sinonimosBuscados = obtenerSinonimos(ingredienteBuscado);
+
+        return receta.ingredientes.some((ingredienteReceta) => {
+          const nombreIngrediente = ingredienteReceta.nombre;
+
+          // Buscar coincidencia directa con sinónimos
+          const coincidenciaSinonimo = sinonimosBuscados.some((sinonimo) =>
+            buscarCoincidenciaIngrediente(sinonimo, nombreIngrediente)
+          );
+
+          // Buscar coincidencia parcial directa
+          const coincidenciaDirecta = buscarCoincidenciaIngrediente(
+            ingredienteBuscado,
+            nombreIngrediente
+          );
+
+          return coincidenciaSinonimo || coincidenciaDirecta;
+        });
+      });
     });
   }
 
@@ -198,6 +281,21 @@ app.get("/recetas/filtrar", (req, res) => {
     );
   }
   res.json(recetasFiltradas);
+});
+
+// Endpoint para obtener una receta por ID (DEBE IR DESPUÉS de rutas específicas)
+app.get("/recetas/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const receta = recetas.find((r) => r.id === id);
+
+  if (!receta) {
+    return res.status(404).json({
+      error: "Receta no encontrada",
+      message: `No se encontró una receta con ID ${id}`,
+    });
+  }
+
+  res.json(receta);
 });
 
 // Endpoint POST para crear una nueva receta

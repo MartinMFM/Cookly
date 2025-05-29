@@ -176,7 +176,10 @@ export default {
     // Watch for changes in filters and trigger a new search
     filters: {
       handler() {
-        this.buscarRecetas();
+        // Solo buscar si hay ingredientes seleccionados
+        if (this.ingredientes.length > 0) {
+          this.buscarRecetas();
+        }
       },
       deep: true, // Watch nested properties in the filters object
     },
@@ -224,21 +227,39 @@ export default {
       return icons[ingredient] || "🌿";
     },
     async buscarRecetas() {
+      console.log("🔍 Iniciando búsqueda...");
+      console.log("📝 Ingredientes:", this.ingredientes);
+      console.log("🔧 Filtros:", this.filters);
+
+      // Verificar que hay ingredientes
+      if (this.ingredientes.length === 0) {
+        console.log("❌ No hay ingredientes para buscar");
+        this.error =
+          "Por favor agrega al menos un ingrediente para buscar recetas.";
+        return;
+      }
+
       this.carga = true;
       this.error = null;
 
       try {
+        console.log("📡 Realizando llamada a la API...");
         const recetasEncontradas = await api.buscarRecetasPorIngrediente(
           this.ingredientes,
           this.filters // Pasar los filtros al servicio API
         );
+        console.log("✅ Recetas encontradas:", recetasEncontradas.length);
+        console.log("📊 Datos de recetas:", recetasEncontradas);
+
         this.$emit("search", recetasEncontradas);
+        console.log("🚀 Evento 'search' emitido");
       } catch (error) {
-        console.error("Error al buscar recetas:", error);
+        console.error("❌ Error al buscar recetas:", error);
         this.error =
           "Ocurrió un error al buscar recetas. Por favor intenta nuevamente.";
       } finally {
         this.carga = false;
+        console.log("🏁 Búsqueda finalizada");
       }
     },
   },

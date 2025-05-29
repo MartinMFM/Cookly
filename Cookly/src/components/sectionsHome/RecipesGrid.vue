@@ -6,12 +6,14 @@
           <span class="results-count">{{ recetasFiltradas.length }}</span>
           {{ mostrandoTodas ? "Todas las recetas" : "Recetas encontradas" }}
         </h2>
-
         <div class="filters-container">
           <button
-            @click="toggleFilters"
+            @click="userIsPremium ? toggleFilters() : showPremiumAlert()"
             class="filter-toggle-btn"
-            :class="{ active: showFilters }"
+            :class="{
+              active: showFilters && userIsPremium,
+              'premium-locked': !userIsPremium,
+            }"
             aria-label="Mostrar filtros avanzados"
           >
             <svg
@@ -29,14 +31,34 @@
                 points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
               ></polygon>
             </svg>
-            Filtros
-            <span class="active-filters-badge" v-if="activeFiltersCount > 0">
+            Filtros {{ !userIsPremium ? "(Premium)" : "" }}
+            <svg
+              v-if="!userIsPremium"
+              class="premium-lock-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <circle cx="12" cy="7" r="4"></circle>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span
+              class="active-filters-badge"
+              v-if="activeFiltersCount > 0 && userIsPremium"
+            >
               {{ activeFiltersCount }}
             </span>
           </button>
 
           <transition name="slide-fade">
-            <div v-if="showFilters" class="filters-dropdown">
+            <div v-if="showFilters && userIsPremium" class="filters-dropdown">
               <div class="filters-header">
                 <h3>Filtros avanzados</h3>
                 <button @click="resetFilters" class="reset-filters-btn">
@@ -244,6 +266,8 @@
 
 <script>
 import RecipeCard from "../RecipeCard.vue";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
 
 export default {
   name: "RecipesGrid",
@@ -271,6 +295,9 @@ export default {
   data() {
     return {
       showFilters: false,
+      user: null,
+      userIsPremium: false,
+      authListener: null,
       filters: {
         quickMeal: false,
         mediumTime: false,
@@ -304,6 +331,33 @@ export default {
   },
   created() {
     this.initFilters();
+
+    // Set up authentication listener for premium status
+    const auth = getAuth();
+    this.authListener = onAuthStateChanged(auth, async (user) => {
+      this.user = user;
+      if (user) {
+        const db = getFirestore();
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        if (userDoc.exists()) {
+          this.userIsPremium = userDoc.data().isPremium || false;
+        } else {
+          await setDoc(doc(db, "users", user.uid), {
+            isPremium: false,
+            createdAt: new Date(),
+          });
+          this.userIsPremium = false;
+        }
+      } else {
+        this.userIsPremium = false;
+      }
+    });
+  },
+  beforeUnmount() {
+    // Clean up auth listener
+    if (this.authListener) {
+      this.authListener();
+    }
   },
   watch: {
     recetasFiltradas: {
@@ -362,6 +416,11 @@ export default {
     },
   },
   methods: {
+    showPremiumAlert() {
+      alert(
+        `🔒 Los filtros avanzados están disponibles solo para usuarios Premium.\n\n¡Actualiza tu cuenta para acceder a todas las características!`
+      );
+    },
     toggleFilters() {
       this.showFilters = !this.showFilters;
       console.log(
@@ -746,6 +805,28 @@ export default {
 
 .filter-toggle-btn.active svg {
   transform: rotate(180deg);
+}
+
+/* Premium locked styles */
+.premium-locked {
+  opacity: 0.7;
+  cursor: not-allowed !important;
+  position: relative;
+}
+
+.premium-locked:hover {
+  border-color: #ff9f1c !important;
+  color: #ff9f1c !important;
+  background-color: rgba(255, 159, 28, 0.05) !important;
+}
+
+.premium-lock-icon {
+  color: #999;
+  margin-left: 4px;
+}
+
+.premium-locked:hover .premium-lock-icon {
+  color: #ff9f1c;
 }
 
 .active-filters-badge {
